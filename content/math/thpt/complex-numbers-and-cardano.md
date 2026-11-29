@@ -46,6 +46,10 @@ Thời bấy giờ, căn bậc hai của số âm bị coi là điều vô nghĩ
 
 Tại sao cái tên "số ảo" (*imaginary number*) lại gây hiểu nhầm suốt hàng trăm năm? Bởi vì người ta cố gắng tìm số $i$ nằm ở đâu trên **trục số thực nằm ngang** — nơi chỉ có số dương ở bên phải và số âm ở bên trái. Khi nhân bất kỳ số thực nào với $-1$, nó lật ngược $180^\circ$ sang phía đối diện trên trục ngang. Một số bình phương lên bằng $-1$ đòi hỏi một phép biến đổi thực hiện **hai lần** thì thành quay $180^\circ$.
 
+:::visual complex-rotation | Mặt phẳng phức: nhân là xoay
+Kéo các điểm trên mặt phẳng Argand, thử nhân với $i$, nhân hai số phức và xoay theo $e^{i\theta}$.
+:::
+
 Câu trả lời đẹp đến ngỡ ngàng: **Phép nhân với $i$ chính là phép quay $90^\circ$ ngược chiều kim đồng hồ trong mặt phẳng hai chiều!**
 - Bắt đầu từ số $1$ trên trục ngang (hướng Đông).
 - Nhân với $i$ một lần: quay $90^\circ$ lên trục thẳng đứng (hướng Bắc) $\implies i$.
@@ -105,6 +109,9 @@ $$x = \sqrt[3]{2 + \sqrt{-121}} + \sqrt[3]{2 - \sqrt{-121}}$$
    $$\sqrt[3]{2 + 11i} + \sqrt[3]{2 - 11i} = (2 + i) + (2 - i) = 4$$
 
 Hai phần ảo $+i$ và $-i$ đã làm chiếc cầu nối trung gian trong không gian hai chiều rồi tự triệt tiêu hoàn toàn, trả lại nghiệm thực $x = 4$ chính xác tuyệt đối!
+:::
+
+:::diagram ex-complex-bombelli | Bombelli: phần ảo triệt tiêu, còn lại nghiệm x = 4
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

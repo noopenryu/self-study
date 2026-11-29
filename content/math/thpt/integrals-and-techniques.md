@@ -38,6 +38,10 @@ Gần hai thiên niên kỷ sau Archimedes, nhà toán học Đức **Bernhard R
 
 Nếu đạo hàm giống như nhìn công-tơ-mét để biết tốc độ tức thời, thì **Tích phân** giống như nhìn **đồng hồ đo lưu lượng nước** chảy vào bể theo từng giây $f(t)$ rồi tính xem sau khoảng thời gian từ $a$ đến $b$, trong bể có tổng cộng bao nhiêu lít nước: mỗi giây nước chảy thêm một cột $f(t)\Delta t$, cộng dồn hết lại chính là $\int_a^b f(t)\,dt$.
 
+:::visual riemann-and-revolution | Tổng Riemann và khối tròn xoay
+Kéo số hình chữ nhật $n$, đổi trái/phải/giữa, rồi xem lát đồng xu xếp thành khối tròn xoay.
+:::
+
 Tuy nhiên, tìm nguyên hàm khó hơn lấy đạo hàm rất nhiều — giống như cho bạn một đống bánh vụn và bảo lắp lại thành chiếc bánh nguyên vẹn. Để giải quyết, người ta dùng ba kỹ thuật đầy trực giác:
 
 1. **Đổi biến số ($u$-substitution) — Chạy ngược bánh răng Chain Rule:**
@@ -87,6 +91,9 @@ $$V = \pi \int_a^b [f(x)]^2\,dx$$
 3. **Lấy nguyên hàm và thay cận:**
    $$V = \pi \frac{R^2}{h^2} \left[\frac{x^3}{3}\right]_0^h = \pi \frac{R^2}{h^2} \cdot \frac{h^3}{3} = \frac{1}{3}\pi R^2 h$$
 Công thức hình học quen thuộc từ cấp 2 hiện ra hoàn toàn tự nhiên chỉ sau ba dòng xếp lát tích phân!
+:::
+
+:::diagram ex-integral-cone | Thể tích hình nón từ các lát đồng xu
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

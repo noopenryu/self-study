@@ -39,6 +39,10 @@ Nghịch lý này ám ảnh toán học mãi cho đến thế kỷ XIX. Khi Newt
 
 Hãy hình dung bạn đang đi trên một con đường lát đá, và ngay tại vị trí $x = 2$ có một chiếc hố nhỏ xíu (nơi hàm số bị lỗi chia cho $0$ nên không có giá trị). Nếu bạn hỏi: *"Đứng ngay tại $x = 2$ thì mặt đường cao bao nhiêu?"*, câu trả lời là **không xác định**. Nhưng nếu bạn lấy một chiếc **kính lúp** soi thật sát vùng lân cận $x = 1{,}999$ từ bên trái và $x = 2{,}001$ từ bên phải, bạn thấy mặt đường ở hai bên đều dẫn thẳng tới cùng một độ cao là $4$!
 
+:::visual limit-microscope | Kính hiển vi giới hạn $\varepsilon$–$\delta$
+Thu hẹp $\delta$ và $\varepsilon$ bằng thanh trượt để xem đầu ra bị kẹt trong dải sai số quanh giới hạn.
+:::
+
 Đó chính là tinh thần cốt lõi của **Giới hạn**:
 1. **Tiến sát chứ không cần chạm:** Khi viết $\lim_{x \to a} f(x) = L$, ta *không* quan tâm $f(a)$ bằng bao nhiêu (thậm chí $f(a)$ có thể không tồn tại!). Ta chỉ quan tâm khi $x$ tiến cực gần $a$ (từ cả hai phía), $f(x)$ bị ép tiến cực gần con số $L$ nào. Nhờ vậy, giới hạn hóa giải được bài toán $0/0$ vốn là trái tim của đạo hàm.
 2. **Trò chơi thử thách $\varepsilon - \delta$:** Tại sao định nghĩa của Weierstrass lại có ký hiệu $\varepsilon$ và $\delta$? Hãy coi đó như một trò chơi giữa hai người:
@@ -79,6 +83,9 @@ Cần chọn hằng số $k$ bằng bao nhiêu để hàm $f(x)$ liên tục t�
 - Từ Ví dụ 1, đường dẫn hai phía tiến về $\lim_{x \to 2} f(x) = 4$.
 - Giá trị tại điểm $x = 2$ là $f(2) = k$.
 - Để "vẽ không nhấc bút", điểm vá phải đặt đúng vào miệng hố: $\lim_{x \to 2} f(x) = f(2) \implies k = 4$.
+:::
+
+:::diagram ex-limit-hole-patch | Vá lỗ hổng tại x = 2 bằng k = 4
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

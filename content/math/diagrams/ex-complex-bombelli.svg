@@ -1,0 +1,25 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt phẳng phức: phần ảo triệt tiêu cho nghiệm x = 4">
+<title>Mặt phẳng phức: phần ảo triệt tiêu cho nghiệm x = 4</title>
+<text x="280" y="26" text-anchor="middle" class="k-ink" font-size="14">Bombelli: (2+i)³ = 2+11i nên ∛(2+11i) + ∛(2−11i) = 4</text>
+<line x1="40" y1="170" x2="330" y2="170" class="s-axis" stroke-width="1.5"/>
+<line x1="70" y1="50" x2="70" y2="290" class="s-axis" stroke-width="1.5"/>
+<text x="330" y="186" text-anchor="end" class="k-ink" font-size="11">Thực</text>
+<text x="76" y="56" text-anchor="start" class="k-ink" font-size="11">Ảo</text>
+<line x1="142" y1="134" x2="142" y2="206" class="s-grid" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="70" y1="170" x2="142" y2="134" class="s-a" stroke-width="2"/>
+<line x1="70" y1="170" x2="142" y2="206" class="s-b" stroke-width="2"/>
+<circle cx="142" cy="134" r="5" class="k-a"/>
+<circle cx="142" cy="206" r="5" class="k-b"/>
+<circle cx="214" cy="170" r="6" class="k-c"/>
+<text x="150" y="128" text-anchor="start" class="k-a" font-size="13">2 + i</text>
+<text x="150" y="222" text-anchor="start" class="k-b" font-size="13">2 − i</text>
+<text x="214" y="158" text-anchor="middle" class="k-c" font-size="15">4</text>
+<line x1="142" y1="134" x2="214" y2="170" class="s-ink" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="142" y1="206" x2="214" y2="170" class="s-ink" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="360" y="90" text-anchor="start" class="k-a" font-size="13">∛(2 + 11i) = 2 + i</text>
+<text x="360" y="116" text-anchor="start" class="k-b" font-size="13">∛(2 − 11i) = 2 − i</text>
+<text x="360" y="150" text-anchor="start" class="k-muted" font-size="12">Phần ảo +i và −i triệt tiêu,</text>
+<text x="360" y="168" text-anchor="start" class="k-muted" font-size="12">phần thực cộng lại: 2 + 2</text>
+<text x="360" y="206" text-anchor="start" class="k-c" font-size="18">x = 4</text>
+<text x="360" y="232" text-anchor="start" class="k-ink" font-size="13">4³ − 15·4 − 4 = 0 ✓</text>
+</svg>

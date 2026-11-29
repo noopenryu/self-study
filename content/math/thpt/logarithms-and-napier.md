@@ -40,6 +40,10 @@ John Napier xuất thân từ gia đình quý tộc Scotland và từng theo h�
 
 Để hiểu phép màu của logarit mà không cần bất kỳ công thức phức tạp nào, hãy đặt hai hàng số song song cạnh nhau:
 
+:::visual log-slide-rule | Thước logarit: nhân thành cộng
+Kéo thanh trượt để thấy $a \times b$ biến thành cộng hai đoạn dài $\log a + \log b$, rồi bật chế độ gương để thấy $2^x$ và $\log_2 x$ đối xứng qua đường $y=x$.
+:::
+
 | Hàng số cộng (Số mũ $k$) | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Hàng số nhân ($2^k$)** | $1$ | $2$ | $4$ | $8$ | $16$ | $32$ | $64$ | $128$ | $256$ |
@@ -95,6 +99,9 @@ Bạn gửi $100$ triệu đồng vào ngân hàng với lãi suất $8\%/\text{
 3. Chia hai vế để tìm $t$:
    $$t = \frac{\ln(2)}{\ln(1{,}08)} \approx \frac{0{,}6931}{0{,}07696} \approx 9{,}01 \text{ năm}$$
 Như vậy, sau khoảng $9$ năm, số tiền của bạn sẽ xấp xỉ gấp đôi (đây cũng là nguồn gốc của "quy tắc 72" nổi tiếng trong tài chính: $72 / 8 = 9$).
+:::
+
+:::diagram ex-log-compound | Lãi kép 8%/năm: tiền gấp đôi sau khoảng 9 năm
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

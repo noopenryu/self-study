@@ -38,6 +38,10 @@ Nói theo ngôn ngữ sau này của **Joseph-Louis Lagrange** (người đặt 
 
 Đừng học vẹt bảng công thức đạo hàm trước khi nhìn thấy bức tranh thực tế của nó. Hãy tưởng tượng đồ thị hàm số $y = f(x)$ là một **cung đường đèo núi** bạn đang đạp xe từ trái sang phải:
 
+:::visual optimization-gears-peak | Tiếp tuyến lăn và bánh răng đạo hàm
+Kéo điểm lăn dọc đường cong để thấy $f'=0$ ở đỉnh, rồi sang tab bánh răng để xem quy tắc dây chuyền.
+:::
+
 1. **Đạo hàm bậc nhất $f'(x)$ — La bàn độ dốc:**
    - Nếu $f'(x) > 0$: Bạn đang **leo dốc** (giá trị $y$ tăng khi $x$ tăng).
    - Nếu $f'(x) < 0$: Bạn đang **đổ dốc** (giá trị $y$ giảm khi $x$ tăng).
@@ -91,6 +95,9 @@ Từ một tấm bìa hình vuông cạnh $20\text{ cm}$, người ta cắt bỏ
    - Bánh răng trung gian theo $x$: $\dfrac{du}{dx} = 6x$.
 3. **Nhân hai tỉ số truyền lại:**
    $$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = 5u^4 \cdot 6x = 5(3x^2 + 1)^4 \cdot 6x = 30x(3x^2 + 1)^4$$
+:::
+
+:::diagram ex-opt-cardboard-box | Hộp bìa 20×20 cm đạt thể tích lớn nhất khi x = 10/3
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng
