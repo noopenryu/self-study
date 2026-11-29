@@ -9,7 +9,10 @@
   <title>Lý thuyết Nhóm &amp; Đêm định mệnh của Évariste Galois (Group Theory)</title>
   <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/math-visuals.css">
   <script defer src="/assets/wiki/reader/reader.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-core.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-uni.js"></script>
 </head>
 <body>
   <article class="vnoi-article">
@@ -67,6 +70,14 @@
 <li>Với phương trình bậc 2, 3, 4, nhóm đối xứng của chúng đủ &quot;hiền lành&quot; (có thể phân rã từng lớp thành các phép toán đơn giản gọi là <strong>nhóm giải được — solvable group</strong>), nên ta luôn bóc tách được nghiệm bằng các phép cộng, trừ, nhân, chia và khai căn.</li>
 <li>Nhưng từ bậc 5 trở lên, cấu trúc hoán vị của 5 phần tử (nhóm thay phiên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> gồm 60 phép đối xứng, giống hệt nhóm đối xứng của khối 20 mặt đều icosahedron) trở nên &quot;bện chặt&quot; không thể tách nhỏ hơn được nữa! Sự bất khả phân đó là bức tường toán học vĩnh viễn ngăn cản mọi công thức căn thức tổng quát.</li>
 </ul>
+<section class="math-visual" data-visual-id="square-symmetry-group">
+  <div class="math-visual-header"><span class="card-kicker">Trực quan hóa tương tác</span><div class="math-visual-title">Đối xứng của hình vuông và bảng Cayley</div></div>
+  <div class="mv-stage"></div>
+  <div class="mv-controls"></div>
+  <div class="mv-desc-wrap">
+<p>Bấm các phép xoay hoặc lật để xem hình vuông biến đổi và ô tương ứng trong bảng Cayley sáng lên.</p>
+  </div>
+</section>
 <section class="theorem-card">
   <div class="theorem-header">
     <span class="card-kicker">Định lý cốt lõi</span>
@@ -162,6 +173,66 @@
 <p>Hơn nữa, bảng đối xứng qua đường chéo chính nên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">G</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∗</span><span class="mclose">)</span></span></span></span> là một <strong>nhóm Abel</strong> đẳng cấu với nhóm cộng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbb">Z</span><span class="mord">/4</span><span class="mord mathbb">Z</span></span></span></span>. Tuy nhiên, nếu ta bổ sung thêm các phép <strong>lật đối xứng</strong> qua trục của hình vuông (tạo thành nhóm nhị diện <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> gồm 8 phần tử), thứ tự thao tác sẽ làm thay đổi kết quả — tạo ra một <strong>nhóm không giao hoán (non-Abelian group)</strong>!</p>
   </div>
 </section>
+<figure class="math-diagram" data-diagram-id="ex-group-cayley">
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+<text x="280" y="26" class="k-ink" text-anchor="middle" font-size="16">Bảng Cayley của nhóm xoay Z/4Z</text>
+<rect x="170" y="60" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="195.0" y="90.0" class="k-ink" text-anchor="middle" font-size="14">∗</text>
+<rect x="220" y="60" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="245.0" y="90.0" class="k-a" text-anchor="middle" font-size="14">r₀</text>
+<rect x="170" y="110" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="195.0" y="140.0" class="k-a" text-anchor="middle" font-size="14">r₀</text>
+<rect x="220" y="110" width="50" height="50" class="f-b s-ink" stroke-width="1.2"/>
+<text x="245.0" y="140.0" class="k-d" text-anchor="middle" font-size="14">r₀</text>
+<rect x="270" y="110" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="295.0" y="140.0" class="k-ink" text-anchor="middle" font-size="14">r₁</text>
+<rect x="320" y="110" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="345.0" y="140.0" class="k-ink" text-anchor="middle" font-size="14">r₂</text>
+<rect x="370" y="110" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="395.0" y="140.0" class="k-ink" text-anchor="middle" font-size="14">r₃</text>
+<rect x="270" y="60" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="295.0" y="90.0" class="k-a" text-anchor="middle" font-size="14">r₁</text>
+<rect x="170" y="160" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="195.0" y="190.0" class="k-a" text-anchor="middle" font-size="14">r₁</text>
+<rect x="220" y="160" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="245.0" y="190.0" class="k-ink" text-anchor="middle" font-size="14">r₁</text>
+<rect x="270" y="160" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="295.0" y="190.0" class="k-ink" text-anchor="middle" font-size="14">r₂</text>
+<rect x="320" y="160" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="345.0" y="190.0" class="k-ink" text-anchor="middle" font-size="14">r₃</text>
+<rect x="370" y="160" width="50" height="50" class="f-b s-ink" stroke-width="1.2"/>
+<text x="395.0" y="190.0" class="k-d" text-anchor="middle" font-size="14">r₀</text>
+<rect x="320" y="60" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="345.0" y="90.0" class="k-a" text-anchor="middle" font-size="14">r₂</text>
+<rect x="170" y="210" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="195.0" y="240.0" class="k-a" text-anchor="middle" font-size="14">r₂</text>
+<rect x="220" y="210" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="245.0" y="240.0" class="k-ink" text-anchor="middle" font-size="14">r₂</text>
+<rect x="270" y="210" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="295.0" y="240.0" class="k-ink" text-anchor="middle" font-size="14">r₃</text>
+<rect x="320" y="210" width="50" height="50" class="f-b s-ink" stroke-width="1.2"/>
+<text x="345.0" y="240.0" class="k-d" text-anchor="middle" font-size="14">r₀</text>
+<rect x="370" y="210" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="395.0" y="240.0" class="k-ink" text-anchor="middle" font-size="14">r₁</text>
+<rect x="370" y="60" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="395.0" y="90.0" class="k-a" text-anchor="middle" font-size="14">r₃</text>
+<rect x="170" y="260" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="195.0" y="290.0" class="k-a" text-anchor="middle" font-size="14">r₃</text>
+<rect x="220" y="260" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="245.0" y="290.0" class="k-ink" text-anchor="middle" font-size="14">r₃</text>
+<rect x="270" y="260" width="50" height="50" class="f-b s-ink" stroke-width="1.2"/>
+<text x="295.0" y="290.0" class="k-d" text-anchor="middle" font-size="14">r₀</text>
+<rect x="320" y="260" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="345.0" y="290.0" class="k-ink" text-anchor="middle" font-size="14">r₁</text>
+<rect x="370" y="260" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="395.0" y="290.0" class="k-ink" text-anchor="middle" font-size="14">r₂</text>
+<text x="280" y="332" class="k-muted" text-anchor="middle" font-size="13">r₀ (đơn vị) xuất hiện đúng 1 lần ở mỗi hàng, mỗi cột: r₁∗r₃ = r₀</text>
+<text x="280" y="352" class="k-ink" text-anchor="middle" font-size="13">Đối xứng qua đường chéo chính ⇒ nhóm Abel</text>
+</svg>
+<figcaption>Bảng Cayley của nhóm xoay Z/4Z: mỗi hàng và mỗi cột chứa đủ r₀, r₁, r₂, r₃ đúng một lần.</figcaption>
+</figure>
+<div class="mv-diagram-end">
+</div>
 <h2 id="ung-dung-ngay-nay-lien-ket-mo-rong">Ứng dụng ngày nay &amp; Liên kết mở rộng</h2>
 <p>Từ một câu hỏi thuần túy về nghiệm đa thức, Lý thuyết Nhóm đã trở thành bộ khung ẩn sau khoa học và công nghệ hiện đại:</p>
 <ul>

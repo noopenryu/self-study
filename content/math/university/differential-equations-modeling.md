@@ -46,6 +46,10 @@ Có 4 quy luật kinh điển xuất hiện ở khắp mọi nơi trong đời s
 3. **Tăng trưởng Logistic:** Trong môi trường tài nguyên hữu hạn, quần thể vi khuẩn hay dịch bệnh ban đầu tăng theo hàm mũ, nhưng khi chạm gần sức chứa tối đa của môi trường thì chậm lại thành hình chữ S.
 4. **Dao động điều hòa ($y'' + \omega^2 y = 0$):** Lò xo hay con lắc kéo lệch khỏi tâm một đoạn $y$ sẽ chịu lực kéo ngược về tâm tỉ lệ với $y$ (tạo gia tốc $y'' = -\omega^2 y$). Hàm nào lấy đạo hàm hai lần lại ra chính nó nhưng đổi dấu? Đó chính là sóng $\sin(\omega t)$ và $\cos(\omega t)$!
 
+:::visual ode-slope-field | Trường hướng của phương trình vi phân
+Chọn mô hình rồi kéo điểm ban đầu trên đồ thị để xem nghiệm uốn theo các mũi tên chỉ hướng.
+:::
+
 :::theorem Phương trình Vi phân tách biến & Các mô hình kinh điển
 **1. ODE tách biến (Separable ODE):** Phương trình dạng $\frac{dy}{dt} = g(t) h(y)$ được giải bằng cách dồn hết $y$ sang vế trái, $t$ sang vế phải rồi lấy tích phân hai vế:
 
@@ -82,6 +86,9 @@ Một ly cà phê mới pha có nhiệt độ $T_0 = 90^\circ\text{C}$ được 
 3. **Tính nhiệt độ tại $t = 10$ phút (chú ý $e^{-10k} = (e^{-5k})^2$ mà không cần tính số lẻ $\ln$):**
    $$T(10) = 25 + 65 e^{-10k} = 25 + 65 \left(\frac{8}{13}\right)^2 = 25 + 65 \cdot \frac{64}{169} = 25 + \frac{320}{13} \approx 25 + 24{,}62 = 49{,}62^\circ\text{C}$$
    Sau $10$ phút, ly cà phê đã nguội xuống còn khoảng **$49{,}6^\circ\text{C}$** — vừa đủ ấm để thưởng thức!
+:::
+
+:::diagram ex-ode-cooling | Ly cà phê nguội từ 90°C về nhiệt độ phòng 25°C: sau 5 phút còn 65°C, sau 10 phút còn khoảng 49,6°C.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

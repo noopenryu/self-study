@@ -9,7 +9,10 @@
   <title>Định lý Thales &amp; Tam giác đồng dạng (Thales&#39;s Theorem &amp; Similar Triangles)</title>
   <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/math-visuals.css">
   <script defer src="/assets/wiki/reader/reader.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-core.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-thcs.js"></script>
 </head>
 <body>
   <article class="vnoi-article">
@@ -66,6 +69,14 @@
 <li>Các phần đoạn thẳng bị chia trên hai cạnh bên có tỷ lệ y hệt nhau (ví dụ nếu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> cắt ở vị trí <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/3</span></span></span></span> từ đỉnh xuống, thì cả <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord">/</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> lẫn <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord">/</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> đều bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/3</span></span></span></span>).</li>
 <li>Nếu tam giác bị thu nhỏ bao nhiêu lần theo chiều dọc cạnh bên, thì cạnh đáy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> cũng bị thu nhỏ bấy nhiêu lần so với đáy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span>.</li>
 </ol>
+<section class="math-visual" data-visual-id="thales-sun-shadow">
+  <div class="math-visual-header"><span class="card-kicker">Trực quan hóa tương tác</span><div class="math-visual-title">Bóng nắng và Kim tự tháp</div></div>
+  <div class="mv-stage"></div>
+  <div class="mv-controls"></div>
+  <div class="mv-desc-wrap">
+<p>Kéo thanh trượt góc mặt trời để thấy bóng cây gậy và bóng Kim tự tháp đổi theo, nhưng tỉ số <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord">/</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord">/</span><span class="mord mathnormal">s</span></span></span></span> luôn giữ nguyên.</p>
+  </div>
+</section>
 <section class="theorem-card">
   <div class="theorem-header">
     <span class="card-kicker">Định lý cốt lõi</span>
@@ -114,6 +125,31 @@ Vì <span class="katex"><span class="katex-html" aria-hidden="true"><span class=
 <p>Vậy khúc sông rộng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">27</span><span class="mord text"><span class="mord"> m</span></span></span></span></span> — một phép đo chính xác mà không cần bất kỳ ai phải lội xuống nước!</p>
   </div>
 </section>
+<figure class="math-diagram" data-diagram-id="ex-thales-river">
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+<rect class="f-a" x="40" y="92" width="480" height="108"/>
+<text x="460" y="150" text-anchor="end" class="k-muted">Sông</text>
+<line class="s-ink" x1="40" y1="200" x2="520" y2="200" stroke-width="2"/>
+<line class="s-ink" x1="40" y1="92" x2="520" y2="92" stroke-width="2"/>
+<line class="s-b" x1="80" y1="200" x2="80" y2="92" stroke-width="3"/>
+<line class="s-ink" x1="80" y1="200" x2="360" y2="200" stroke-width="2"/>
+<line class="s-b" x1="360" y1="200" x2="360" y2="272" stroke-width="3"/>
+<line class="s-c" x1="80" y1="92" x2="360" y2="272" stroke-width="2.5" stroke-dasharray="7 4"/>
+<circle class="k-ink" cx="80" cy="200" r="4"/><circle class="k-ink" cx="360" cy="200" r="4"/>
+<circle class="k-d" cx="248" cy="200" r="5"/><circle class="k-ink" cx="80" cy="92" r="4"/><circle class="k-ink" cx="360" cy="272" r="4"/>
+<text x="66" y="216" text-anchor="end">A</text><text x="248" y="190" text-anchor="middle" class="k-d">M</text><text x="374" y="196">B</text>
+<text x="66" y="88" text-anchor="end">C (gốc cây)</text><text x="372" y="280">D</text>
+<text x="164" y="220" text-anchor="middle">AM = 12 m</text><text x="304" y="220" text-anchor="middle">MB = 8 m</text>
+<text x="372" y="240">BD = 18 m</text>
+<text x="66" y="150" text-anchor="end" class="k-b">AC = ?</text>
+<text x="400" y="110" class="k-ink">△MAC ∼ △MBD (g.g)</text>
+<text x="400" y="132" class="k-ink">AC / BD = AM / MB</text>
+<text x="400" y="154" class="k-c">AC = 18 · 12 / 8 = 27 m</text>
+</svg>
+<figcaption>Đo bề rộng sông: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">12</span></span></span></span> m, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span> m, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">18</span></span></span></span> m nên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">27</span></span></span></span> m.</figcaption>
+</figure>
+<div class="mv-diagram-end">
+</div>
 <h2 id="ung-dung-ngay-nay-lien-ket-mo-rong">Ứng dụng ngày nay &amp; Liên kết mở rộng</h2>
 <p>Tư duy về tỷ lệ đồng dạng của Thales là xương sống của mọi bản đồ địa lý, bản vẽ kiến trúc và kỹ thuật đồ họa máy tính hiện đại. Mỗi khi bạn phóng to một phông chữ vector trên màn hình hay kiến trúc sư dựng mô hình thu nhỏ tỷ lệ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span> của một tòa nhà chọc trời, họ đang trực tiếp áp dụng tính bất biến của góc và tỷ số đồng dạng. Trong quang học và nhiếp ảnh, định luật máy ảnh lỗ kim (pinhole camera) cũng dựa trên hai tam giác đồng dạng qua tiêu điểm ống kính: vật thể càng xa, ảnh thu được càng nhỏ theo đúng tỷ lệ khoảng cách. Hơn nữa, khái niệm tam giác vuông đồng dạng còn là nền tảng trực tiếp khai sinh ra ngành lượng giác học: chỉ cần cố định một góc nhọn <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>, tỷ số giữa cạnh đối và cạnh huyền (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>) luôn giữ nguyên bất kể tam giác to hay nhỏ.</p>
 <p>Khám phá thêm các chủ đề nối tiếp từ bài học này:</p>

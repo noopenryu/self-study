@@ -9,7 +9,10 @@
   <title>Đạo hàm &amp; Tích phân: Cuộc chiến Newton vs. Leibniz (Calculus)</title>
   <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/math-visuals.css">
   <script defer src="/assets/wiki/reader/reader.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-core.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-thpt.js"></script>
 </head>
 <body>
   <article class="vnoi-article">
@@ -60,6 +63,14 @@
 </section>
 <h2 id="hieu-ban-chat-that-don-gian">Hiểu bản chất thật đơn giản</h2>
 <p>Trước thế kỷ XVII, toán học giống như một <strong>bức ảnh chụp tĩnh</strong>: bạn có thể đo diện tích hình chữ nhật, độ dốc của một đường thẳng cố định hay vận tốc trung bình của một chiếc xe chạy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">100</span><span class="mord text"><span class="mord"> km</span></span></span></span></span> trong <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> giờ. Nhưng ngay khi bạn nhìn vào đồng hồ công-tơ-mét trên xe máy tại <em>một tích tắc cụ thể</em>, chiếc kim đang chỉ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">47</span><span class="mord text"><span class="mord"> km/h</span></span></span></span></span> dù tại đúng tích tắc đó thời gian trôi qua bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> và quãng đường đi thêm cũng bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>! Làm sao chia <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> cho <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> để ra được con số <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">47</span></span></span></span>?</p>
+<section class="math-visual" data-visual-id="secant-to-tangent-ftc">
+  <div class="math-visual-header"><span class="card-kicker">Trực quan hóa tương tác</span><div class="math-visual-title">Từ cát tuyến đến tiếp tuyến và Định lý Cơ bản</div></div>
+  <div class="mv-stage"></div>
+  <div class="mv-controls"></div>
+  <div class="mv-desc-wrap">
+<p>Chuyển giữa hai tab, kéo <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> để cát tuyến thành tiếp tuyến, rồi quét diện tích để thấy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span>.</p>
+  </div>
+</section>
 <p>Giải tích giải quyết nghịch lý này bằng hai ý tưởng đối xứng như hai mặt của một đồng xu:</p>
 <ol>
 <li><strong>Đạo hàm (Derivative) — Phóng đại vô cực:</strong> Nếu bạn phóng to một đường cong bất kỳ dưới kính hiển vi có độ phóng đại càng lúc càng lớn, đoạn cong cực nhỏ đó sẽ duỗi thẳng dần thành một đoạn thẳng! Đạo hàm tại điểm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> chính là <strong>độ dốc (hệ số góc) của tiếp tuyến</strong> tại điểm đó — đo <strong>tốc độ thay đổi tức thời</strong>. Trên xe máy, đạo hàm của quãng đường theo thời gian chính là số chỉ trên công-tơ-mét.</li>
@@ -104,6 +115,30 @@ Từ hàm vận tốc <span class="katex"><span class="katex-html" aria-hidden="
 Đạo hàm biến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">5</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> thành <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mord mathnormal">t</span></span></span></span>, còn tích phân trả <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mord mathnormal">t</span></span></span></span> về đúng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">45</span><span class="mord text"><span class="mord"> m</span></span></span></span></span> quãng đường rơi!</p>
   </div>
 </section>
+<figure class="math-diagram" data-diagram-id="ex-calculus-apple">
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị vận tốc táo rơi, diện tích bằng 45 m">
+<title>Đồ thị vận tốc táo rơi, diện tích bằng 45 m</title>
+<text x="280" y="26" text-anchor="middle" class="k-ink" font-size="15">Táo rơi: v(t) = 10t, quãng đường = diện tích dưới v</text>
+<line x1="70" y1="270" x2="490" y2="270" class="s-axis" stroke-width="1.5"/>
+<line x1="70" y1="270" x2="70" y2="50" class="s-axis" stroke-width="1.5"/>
+<polygon points="70,270 370,270 370,105" class="f-a"/>
+<line x1="70" y1="270" x2="470" y2="50" class="s-a" stroke-width="3"/>
+<line x1="370" y1="270" x2="370" y2="105" class="s-ink" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="370" y1="105" x2="70" y2="105" class="s-ink" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="370" cy="105" r="5" class="k-a"/>
+<text x="64" y="109" text-anchor="end" class="k-ink" font-size="13">30</text>
+<text x="370" y="288" text-anchor="middle" class="k-ink" font-size="13">t = 3 s</text>
+<text x="70" y="288" text-anchor="middle" class="k-ink" font-size="13">0</text>
+<text x="490" y="288" text-anchor="end" class="k-ink" font-size="11">t (s)</text>
+<text x="76" y="56" text-anchor="start" class="k-ink" font-size="11">v (m/s)</text>
+<text x="380" y="97" text-anchor="start" class="k-a" font-size="13">v(3) = s′(3) = 30 m/s</text>
+<text x="290" y="231.5" text-anchor="middle" class="k-ink" font-size="13">Diện tích = ½·3·30 = 45 m</text>
+<text x="380" y="193" text-anchor="start" class="k-b" font-size="13">s(3) = 5·3² = 45 m ✓</text>
+</svg>
+<figcaption>Táo rơi: vận tốc 30 m/s và quãng đường 45 m</figcaption>
+</figure>
+<div class="mv-diagram-end">
+</div>
 <h2 id="ung-dung-ngay-nay-lien-ket-mo-rong">Ứng dụng ngày nay &amp; Liên kết mở rộng</h2>
 <p>Không có quá lời khi nói thế giới công nghệ hiện đại được xây trên nền tảng giải tích của Newton và Leibniz:</p>
 <ul>

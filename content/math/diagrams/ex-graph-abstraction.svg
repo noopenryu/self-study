@@ -1,0 +1,28 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+<text x="280" y="26" class="k-ink" text-anchor="middle" font-size="16">Königsberg → đồ thị: 4 đỉnh, 7 cạnh</text>
+<path d="M280,160 Q294.0,115.0 280,70" class="nofill s-ink" stroke-width="2"/>
+<path d="M280,160 Q266.0,115.0 280,70" class="nofill s-ink" stroke-width="2"/>
+<path d="M280,160 Q266.0,205.0 280,250" class="nofill s-ink" stroke-width="2"/>
+<path d="M280,160 Q294.0,205.0 280,250" class="nofill s-ink" stroke-width="2"/>
+<line x1="280.0" y1="160.0" x2="440.0" y2="160.0" class="s-ink" stroke-width="2"/>
+<line x1="280.0" y1="70.0" x2="440.0" y2="160.0" class="s-ink" stroke-width="2"/>
+<line x1="280.0" y1="250.0" x2="440.0" y2="160.0" class="s-ink" stroke-width="2"/>
+<line x1="280.0" y1="70.0" x2="280.0" y2="250.0" class="s-c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="330" y="160" class="k-c" text-anchor="start" font-size="12">cầu thứ 8?</text>
+<circle cx="280.0" cy="160.0" r="20" class="k-d"/>
+<text x="280" y="165" class="k-ink" text-anchor="middle" font-size="16">A</text>
+<circle cx="280.0" cy="70.0" r="20" class="k-d"/>
+<text x="280" y="75" class="k-ink" text-anchor="middle" font-size="16">B</text>
+<circle cx="280.0" cy="250.0" r="20" class="k-d"/>
+<text x="280" y="255" class="k-ink" text-anchor="middle" font-size="16">C</text>
+<circle cx="440.0" cy="160.0" r="20" class="k-d"/>
+<text x="440" y="165" class="k-ink" text-anchor="middle" font-size="16">D</text>
+<text x="252" y="200" class="k-ink" text-anchor="end" font-size="13">deg A = 5</text>
+<text x="310" y="75" class="k-ink" text-anchor="start" font-size="13">deg B = 3</text>
+<text x="310" y="255" class="k-ink" text-anchor="start" font-size="13">deg C = 3</text>
+<text x="470" y="165" class="k-ink" text-anchor="start" font-size="13">deg D = 3</text>
+<text x="70" y="100" class="k-ink" text-anchor="start" font-size="13">5 + 3 + 3 + 3 = 14 = 2 × 7</text>
+<text x="70" y="125" class="k-d" text-anchor="start" font-size="13">4 đỉnh bậc lẻ ⇒ không có</text>
+<text x="70" y="143" class="k-d" text-anchor="start" font-size="13">đường đi Euler</text>
+<text x="280" y="296" class="k-b" text-anchor="middle" font-size="13">Thêm cầu B–C: B, C thành bậc 4 ⇒ còn 2 đỉnh lẻ A, D ⇒ giải được</text>
+</svg>
