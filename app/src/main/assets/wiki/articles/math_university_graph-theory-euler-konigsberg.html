@@ -9,7 +9,10 @@
   <title>Lý thuyết Đồ thị &amp; Bảy cây cầu Königsberg (Graph Theory)</title>
   <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/math-visuals.css">
   <script defer src="/assets/wiki/reader/reader.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-core.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-uni.js"></script>
 </head>
 <body>
   <article class="vnoi-article">
@@ -70,6 +73,14 @@
 <li>Mọi đỉnh trung gian bắt buộc phải có <strong>bậc chẵn</strong>, vì các cây cầu gắn vào nó phải ghép thành từng cặp &quot;vào – ra&quot;.</li>
 <li>Chỉ có hai đỉnh được phép có <strong>bậc lẻ</strong>: đỉnh xuất phát (có thêm 1 lượt &quot;ra&quot; ban đầu) và đỉnh kết thúc (có thêm 1 lượt &quot;vào&quot; cuối cùng). Nếu bạn muốn đi một vòng khép kín quay về đúng chỗ cũ, thì <strong>tất cả các đỉnh đều phải có bậc chẵn</strong>!</li>
 </ul>
+<section class="math-visual" data-visual-id="konigsberg-interactive">
+  <div class="math-visual-header"><span class="card-kicker">Trực quan hóa tương tác</span><div class="math-visual-title">Thử đi qua bảy cây cầu</div></div>
+  <div class="mv-stage"></div>
+  <div class="mv-controls"></div>
+  <div class="mv-desc-wrap">
+<p>Chạm vào từng cây cầu để đi qua nó, xem bậc các đỉnh, và bật nút thêm cây cầu thứ 8 để thấy câu đố trở nên giải được.</p>
+  </div>
+</section>
 <section class="theorem-card">
   <div class="theorem-header">
     <span class="card-kicker">Định lý cốt lõi</span>
@@ -123,6 +134,39 @@ Thành phố Königsberg có tới <strong><span class="katex"><span class="kate
 <p>Lúc này, theo Định lý Euler, bài toán bỗng trở nên <strong>giải được</strong>: người dân có thể đi qua tất cả <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span> cây cầu mỗi cầu đúng một lần, miễn là họ bắt đầu từ một hòn đảo (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> hoặc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span>) và kết thúc ở hòn đảo còn lại!</p>
   </div>
 </section>
+<figure class="math-diagram" data-diagram-id="ex-graph-abstraction">
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+<text x="280" y="26" class="k-ink" text-anchor="middle" font-size="16">Königsberg → đồ thị: 4 đỉnh, 7 cạnh</text>
+<path d="M280,160 Q294.0,115.0 280,70" class="nofill s-ink" stroke-width="2"/>
+<path d="M280,160 Q266.0,115.0 280,70" class="nofill s-ink" stroke-width="2"/>
+<path d="M280,160 Q266.0,205.0 280,250" class="nofill s-ink" stroke-width="2"/>
+<path d="M280,160 Q294.0,205.0 280,250" class="nofill s-ink" stroke-width="2"/>
+<line x1="280.0" y1="160.0" x2="440.0" y2="160.0" class="s-ink" stroke-width="2"/>
+<line x1="280.0" y1="70.0" x2="440.0" y2="160.0" class="s-ink" stroke-width="2"/>
+<line x1="280.0" y1="250.0" x2="440.0" y2="160.0" class="s-ink" stroke-width="2"/>
+<line x1="280.0" y1="70.0" x2="280.0" y2="250.0" class="s-c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="330" y="160" class="k-c" text-anchor="start" font-size="12">cầu thứ 8?</text>
+<circle cx="280.0" cy="160.0" r="20" class="k-d"/>
+<text x="280" y="165" class="k-ink" text-anchor="middle" font-size="16">A</text>
+<circle cx="280.0" cy="70.0" r="20" class="k-d"/>
+<text x="280" y="75" class="k-ink" text-anchor="middle" font-size="16">B</text>
+<circle cx="280.0" cy="250.0" r="20" class="k-d"/>
+<text x="280" y="255" class="k-ink" text-anchor="middle" font-size="16">C</text>
+<circle cx="440.0" cy="160.0" r="20" class="k-d"/>
+<text x="440" y="165" class="k-ink" text-anchor="middle" font-size="16">D</text>
+<text x="252" y="200" class="k-ink" text-anchor="end" font-size="13">deg A = 5</text>
+<text x="310" y="75" class="k-ink" text-anchor="start" font-size="13">deg B = 3</text>
+<text x="310" y="255" class="k-ink" text-anchor="start" font-size="13">deg C = 3</text>
+<text x="470" y="165" class="k-ink" text-anchor="start" font-size="13">deg D = 3</text>
+<text x="70" y="100" class="k-ink" text-anchor="start" font-size="13">5 + 3 + 3 + 3 = 14 = 2 × 7</text>
+<text x="70" y="125" class="k-d" text-anchor="start" font-size="13">4 đỉnh bậc lẻ ⇒ không có</text>
+<text x="70" y="143" class="k-d" text-anchor="start" font-size="13">đường đi Euler</text>
+<text x="280" y="296" class="k-b" text-anchor="middle" font-size="13">Thêm cầu B–C: B, C thành bậc 4 ⇒ còn 2 đỉnh lẻ A, D ⇒ giải được</text>
+</svg>
+<figcaption>Königsberg thành đồ thị: bậc A = 5, B = C = D = 3, tổng 14 = 2 × 7 nên có 4 đỉnh bậc lẻ.</figcaption>
+</figure>
+<div class="mv-diagram-end">
+</div>
 <h2 id="ung-dung-ngay-nay-lien-ket-mo-rong">Ứng dụng ngày nay &amp; Liên kết mở rộng</h2>
 <p>Hai thế kỷ sau cuộc dạo chơi ở Königsberg, toàn bộ hạ tầng số của nhân loại thực chất đang vận hành trên những đồ thị khổng lồ:</p>
 <ul>

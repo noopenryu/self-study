@@ -1,0 +1,23 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+<text x="280" y="26" class="k-ink" text-anchor="middle" font-size="16">100 lần tung xu: Z = (60 − 50) / 5 = 2</text>
+<line x1="40.0" y1="250.0" x2="520.0" y2="250.0" class="s-ink" stroke-width="1"/>
+<polygon points="400.0,250.0 400.0,227.4 406.0,231.6 412.0,235.2 418.0,238.2 424.0,240.6 430.0,242.7 436.0,244.3 442.0,245.6 448.0,246.7 454.0,247.5 460.0,248.1 466.0,248.6 472.0,249.0 478.0,249.3 484.0,249.5 490.0,249.6 496.0,249.7 502.0,249.8 508.0,249.9 514.0,249.9 520.0,249.9 520.0,250.0" class="f-b s-b" stroke-width="1"/>
+<polyline points="40.0,249.9 46.0,249.9 52.0,249.9 58.0,249.8 64.0,249.7 70.0,249.6 76.0,249.5 82.0,249.3 88.0,249.0 94.0,248.6 100.0,248.1 106.0,247.5 112.0,246.7 118.0,245.6 124.0,244.3 130.0,242.7 136.0,240.6 142.0,238.2 148.0,235.2 154.0,231.6 160.0,227.4 166.0,222.6 172.0,217.0 178.0,210.7 184.0,203.6 190.0,195.9 196.0,187.4 202.0,178.4 208.0,168.8 214.0,158.9 220.0,148.9 226.0,138.8 232.0,128.9 238.0,119.5 244.0,110.7 250.0,102.8 256.0,96.1 262.0,90.6 268.0,86.5 274.0,84.1 280.0,83.2 286.0,84.1 292.0,86.5 298.0,90.6 304.0,96.1 310.0,102.8 316.0,110.7 322.0,119.5 328.0,128.9 334.0,138.8 340.0,148.9 346.0,158.9 352.0,168.8 358.0,178.4 364.0,187.4 370.0,195.9 376.0,203.6 382.0,210.7 388.0,217.0 394.0,222.6 400.0,227.4 406.0,231.6 412.0,235.2 418.0,238.2 424.0,240.6 430.0,242.7 436.0,244.3 442.0,245.6 448.0,246.7 454.0,247.5 460.0,248.1 466.0,248.6 472.0,249.0 478.0,249.3 484.0,249.5 490.0,249.6 496.0,249.7 502.0,249.8 508.0,249.9 514.0,249.9 520.0,249.9" class="nofill s-a" stroke-width="3"/>
+<line x1="160.0" y1="250.0" x2="160.0" y2="256.0" class="s-ink" stroke-width="1"/>
+<text x="160.0" y="272" class="k-muted" text-anchor="middle" font-size="12">-2</text>
+<line x1="220.0" y1="250.0" x2="220.0" y2="256.0" class="s-ink" stroke-width="1"/>
+<text x="220.0" y="272" class="k-muted" text-anchor="middle" font-size="12">-1</text>
+<line x1="280.0" y1="250.0" x2="280.0" y2="256.0" class="s-ink" stroke-width="1"/>
+<text x="280.0" y="272" class="k-muted" text-anchor="middle" font-size="12">0</text>
+<line x1="340.0" y1="250.0" x2="340.0" y2="256.0" class="s-ink" stroke-width="1"/>
+<text x="340.0" y="272" class="k-muted" text-anchor="middle" font-size="12">1</text>
+<line x1="400.0" y1="250.0" x2="400.0" y2="256.0" class="s-ink" stroke-width="1"/>
+<text x="400.0" y="272" class="k-muted" text-anchor="middle" font-size="12">2</text>
+<text x="280.0" y="290" class="k-muted" text-anchor="middle" font-size="12">Z (số độ lệch chuẩn)</text>
+<line x1="400.0" y1="250.0" x2="400.0" y2="90.0" class="s-d" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="406.0" y="84" class="k-d" text-anchor="start" font-size="13">Z = 2 (60 ngửa)</text>
+<text x="280.0" y="73.24212679220113" class="k-a" text-anchor="middle" font-size="13">N(50; 5²)</text>
+<text x="472.0" y="190" class="k-b" text-anchor="middle" font-size="13">P ≈ 2,28%</text>
+<text x="100" y="60" class="k-ink" text-anchor="start" font-size="13">μ = 50, σ = √(100·0,5·0,5) = 5</text>
+<text x="100" y="80" class="k-muted" text-anchor="start" font-size="12">Bù liên tục: Z = 1,9 ⇒ 2,87%</text>
+</svg>

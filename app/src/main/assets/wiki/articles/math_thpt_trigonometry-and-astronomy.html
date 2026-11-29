@@ -9,7 +9,10 @@
   <title>Lượng giác: Từ bản đồ bầu trời đến sóng âm (Trigonometry)</title>
   <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/math-visuals.css">
   <script defer src="/assets/wiki/reader/reader.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-core.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-thpt.js"></script>
 </head>
 <body>
   <article class="vnoi-article">
@@ -60,6 +63,14 @@
 </section>
 <h2 id="hieu-ban-chat-that-don-gian">Hiểu bản chất thật đơn giản</h2>
 <p>Nhiều học sinh khi mới học lượng giác thường bị ngợp bởi hàng chục công thức <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mop">sin</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">tan</span></span></span></span> rời rạc. Thực chất, toàn bộ lượng giác đều bắt nguồn từ một hình ảnh duy nhất cực kỳ sống động: <strong>một điểm chạy vòng quanh chiếc bánh xe có bán kính bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></strong> (gọi là <em>đường tròn đơn vị</em> — Unit Circle).</p>
+<section class="math-visual" data-visual-id="unit-circle-wave">
+  <div class="math-visual-header"><span class="card-kicker">Trực quan hóa tương tác</span><div class="math-visual-title">Đường tròn đơn vị mở ra thành sóng</div></div>
+  <div class="mv-stage"></div>
+  <div class="mv-controls"></div>
+  <div class="mv-desc-wrap">
+<p>Kéo điểm trên đường tròn hoặc bấm chạy để xem độ cao <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span> và độ lệch <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span> được trải thành sóng.</p>
+  </div>
+</section>
 <p>Hãy tưởng tượng bạn gắn một chiếc đèn LED lên vành một bánh xe đu quay khổng lồ có tâm ở gốc tọa độ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span> và bán kính <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Khi bánh xe quay một góc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span> tính từ trục ngang bên phải (ngược chiều kim đồng hồ):</p>
 <ul>
 <li><strong><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">cos</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span></strong> đơn giản là <strong>độ lệch sang ngang</strong> (tọa độ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> — cái bóng của đèn LED chiếu thẳng xuống mặt đất).</li>
@@ -129,6 +140,29 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>Chỉ bằng thước ngắm góc và công thức của các nhà thiên văn cổ đại, kỹ sư đã đo được chính xác khoảng cách qua hẻm núi mà không phải giăng thước dây qua vực thẳm!</p>
   </div>
 </section>
+<figure class="math-diagram" data-diagram-id="ex-trig-canyon">
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tam giác đo khoảng cách qua hẻm núi">
+<title>Tam giác đo khoảng cách qua hẻm núi</title>
+<text x="280" y="26" text-anchor="middle" class="k-ink" font-size="15">Định lý Cosin: c² = a² + b² − 2ab·cos C</text>
+<polygon points="80,270 320,270 176,103.723" class="f-a s-a" stroke-width="2"/>
+<path d="M 110 270 A 30 30 0 0 0 95.0 244.0" class="nofill s-ink" stroke-width="1.5"/>
+<text x="125" y="258" text-anchor="start" class="k-ink" font-size="13">60°</text>
+<text x="72" y="288" text-anchor="start" class="k-ink" font-size="13">C(trạm đo)</text>
+<text x="320" y="288" text-anchor="middle" class="k-ink" font-size="13">B</text>
+<text x="168" y="97.7231" text-anchor="end" class="k-ink" font-size="13">A</text>
+<text x="200" y="292" text-anchor="middle" class="k-ink" font-size="13">a = 150 m</text>
+<text x="110" y="160" text-anchor="end" class="k-ink" font-size="13">b = 120 m</text>
+<text x="262" y="150" text-anchor="start" class="k-ink" font-size="15">c = ?</text>
+<text x="300" y="200" text-anchor="start" class="k-ink" font-size="13"></text>
+<text x="340" y="110" text-anchor="start" class="k-ink" font-size="13">c² = 22500 + 14400 − 18000</text>
+<text x="340" y="134" text-anchor="start" class="k-ink" font-size="13">c² = 18900</text>
+<text x="340" y="158" text-anchor="start" class="k-b" font-size="13">c = 30√21 ≈ 137,48 m</text>
+<text x="340" y="200" text-anchor="start" class="k-muted" font-size="12">(hẻm núi nằm giữa A và B)</text>
+</svg>
+<figcaption>Đo khoảng cách qua hẻm núi bằng Định lý Cosin</figcaption>
+</figure>
+<div class="mv-diagram-end">
+</div>
 <h2 id="ung-dung-ngay-nay-lien-ket-mo-rong">Ứng dụng ngày nay &amp; Liên kết mở rộng</h2>
 <p>Ngày nay, lượng giác hiện diện trong hầu hết mọi công nghệ quanh bạn:</p>
 <ul>

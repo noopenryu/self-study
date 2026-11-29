@@ -9,7 +9,10 @@
   <title>Xác suất &amp; Định lý Bayes: Từ bàn súc sắc đến AI (Probability)</title>
   <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/math-visuals.css">
   <script defer src="/assets/wiki/reader/reader.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-core.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-thpt.js"></script>
 </head>
 <body>
   <article class="vnoi-article">
@@ -64,6 +67,14 @@
 <li><strong>Xác suất xuôi (Pascal &amp; Fermat):</strong> Bạn biết trước quy luật của đồng xu hoặc súc sắc (ví dụ: đồng xu cân đối), và bạn dự đoán khả năng xuất hiện mặt ngửa ở các lần tung sắp tới.</li>
 <li><strong>Xác suất ngược (Thomas Bayes):</strong> Bạn <em>không biết chắc</em> chuyện gì đang xảy ra bên trong (ví dụ: bệnh nhân có thực sự mắc bệnh không, hay email kia có phải thư rác không), nhưng bạn quan sát thấy một <strong>dấu hiệu bên ngoài</strong> (xét nghiệm dương tính, hoặc email chứa chữ &quot;trúng thưởng&quot;). Câu hỏi đặt ra là: <em>Dấu hiệu mới này làm thay đổi niềm tin ban đầu của ta mạnh đến mức nào?</em></li>
 </ul>
+<section class="math-visual" data-visual-id="bayes-population-grid">
+  <div class="math-visual-header"><span class="card-kicker">Trực quan hóa tương tác</span><div class="math-visual-title">Lưới 1000 người và Định lý Bayes</div></div>
+  <div class="mv-stage"></div>
+  <div class="mv-controls"></div>
+  <div class="mv-desc-wrap">
+<p>Kéo các thanh trượt tỉ lệ mắc bệnh, độ nhạy, độ đặc hiệu để so sánh dương tính thật với dương tính giả.</p>
+  </div>
+</section>
 <p>Bí mật của <strong>Định lý Bayes</strong> là một nguyên tắc sinh tồn cực kỳ thông minh: <strong>Đừng bao giờ đánh giá bằng chứng mới mà quên mất tỉ lệ nền ban đầu (Base Rate)!</strong></p>
 <p>Hãy tưởng tượng bạn nhìn thấy một người đội mũ bảo hiểm và mặc áo phản quang. Khả năng người đó là công nhân xây dựng khá cao, nhưng nếu bạn đang đứng ngay trong một giải đua xe đạp chuyên nghiệp, tỉ lệ nền nói với bạn rằng họ nhiều khả năng là vận động viên hơn! Định lý Bayes biến trực giác &quot;cân nhắc cả tỉ lệ nền lẫn bằng chứng mới&quot; thành một công thức tính toán chính xác đến từng phần trăm.</p>
 <section class="theorem-card">
@@ -105,6 +116,29 @@
 <p>Kết quả gây choáng váng: dù máy chính xác <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">99%</span></span></span></span>, khả năng thực sự bạn mắc bệnh mới chỉ là <strong><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9444em;vertical-align:-0.1944em;"></span><span class="mord">16</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">67%</span></span></span></span></strong>! Lý do là vì số người khỏe mạnh đông gấp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">99</span></span></span></span> lần số người bệnh, nên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">5%</span></span></span></span> sai số trên đám đông khổng lồ ấy tạo ra số ca dương tính giả nhiều gấp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> lần số ca bệnh thật. Đó là lý do bác sĩ luôn yêu cầu xét nghiệm lần hai trước khi kết luận!</p>
   </div>
 </section>
+<figure class="math-diagram" data-diagram-id="ex-bayes-tree">
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cây xác suất cho xét nghiệm 99%">
+<title>Cây xác suất cho xét nghiệm 99%</title>
+<text x="280" y="22" text-anchor="middle" class="k-ink" font-size="15">Cây Bayes: 10.000 người đi xét nghiệm</text>
+<rect x="210" y="36" width="140" height="40" class="f-a s-ink"/><text x="280" y="54" text-anchor="middle" class="k-ink" font-size="13">10.000 người</text><text x="280" y="70" text-anchor="middle" class="k-muted" font-size="11"></text>
+<rect x="60" y="120" width="150" height="44" class="f-b s-ink"/><text x="135" y="140" text-anchor="middle" class="k-ink" font-size="13">Bệnh: 100</text><text x="135" y="156" text-anchor="middle" class="k-muted" font-size="11">(1%)</text>
+<rect x="350" y="120" width="150" height="44" class="nofill s-ink"/><text x="425" y="140" text-anchor="middle" class="k-ink" font-size="13">Khỏe: 9.900</text><text x="425" y="156" text-anchor="middle" class="k-muted" font-size="11">(99%)</text>
+<line x1="250" y1="76" x2="135" y2="120" class="s-ink" stroke-width="1.5"/>
+<line x1="310" y1="76" x2="425" y2="120" class="s-ink" stroke-width="1.5"/>
+<rect x="10" y="230" width="120" height="44" class="f-b s-ink"/><text x="70" y="250" text-anchor="middle" class="k-ink" font-size="13">Dương tính: 99</text><text x="70" y="266" text-anchor="middle" class="k-muted" font-size="11">(TP, độ nhạy 99%)</text>
+<rect x="140" y="230" width="120" height="44" class="nofill s-ink"/><text x="200" y="250" text-anchor="middle" class="k-ink" font-size="13">Âm tính: 1</text><text x="200" y="266" text-anchor="middle" class="k-muted" font-size="11">(âm tính giả)</text>
+<rect x="300" y="230" width="130" height="44" class="f-a s-ink"/><text x="365" y="250" text-anchor="middle" class="k-ink" font-size="13">Dương tính: 495</text><text x="365" y="266" text-anchor="middle" class="k-muted" font-size="11">(FP, 5% × 9.900)</text>
+<rect x="440" y="230" width="110" height="44" class="nofill s-ink"/><text x="495" y="250" text-anchor="middle" class="k-ink" font-size="13">Âm tính: 9.405</text><text x="495" y="266" text-anchor="middle" class="k-muted" font-size="11"></text>
+<line x1="110" y1="164" x2="70" y2="230" class="s-ink" stroke-width="1.5"/>
+<line x1="160" y1="164" x2="200" y2="230" class="s-ink" stroke-width="1.5"/>
+<line x1="400" y1="164" x2="365" y2="230" class="s-ink" stroke-width="1.5"/>
+<line x1="450" y1="164" x2="495" y2="230" class="s-ink" stroke-width="1.5"/>
+<text x="280" y="300" text-anchor="middle" class="k-c" font-size="14">P(Bệnh | +) = 99 / (99 + 495) = 99/594 = 1/6 ≈ 16,67%</text>
+</svg>
+<figcaption>Cây Bayes: chỉ khoảng 16,67% dương tính là thật bệnh</figcaption>
+</figure>
+<div class="mv-diagram-end">
+</div>
 <h2 id="ung-dung-ngay-nay-lien-ket-mo-rong">Ứng dụng ngày nay &amp; Liên kết mở rộng</h2>
 <p>Từ một cuộc trao đổi thư tay về trò chơi may rủi, xác suất và Định lý Bayes đã trở thành bộ não của khoa học dữ liệu hiện đại:</p>
 <ul>

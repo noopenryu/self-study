@@ -46,6 +46,10 @@ Hãy hình dung một bề mặt $z = f(x, y)$ là một **ngọn núi 3D**: $x$
 3. **Tích phân kép $\iint f(x, y)\,dx\,dy$ — Xếp cột đất vuông đo thể tích núi:**
    Thay vì lát chữ nhật mảnh như trong 2D, hãy chia bản đồ đáy thành lưới các ô vuông nhỏ diện tích $dx\,dy$. Trên mỗi ô vuông dựng một **cột đất hình hộp đứng** có chiều cao $f(x, y)$. Cộng thể tích tất cả các cột đất dọc theo hàng rồi cộng tất cả các hàng lại (Định lý Fubini), ta thu được toàn bộ thể tích phần không gian nằm dưới bề mặt quả núi!
 
+:::visual gradient-descent-contour | Leo xuống thung lũng bằng Gradient Descent
+Chạm vào bản đồ đường mức để chọn điểm xuất phát, chỉnh tốc độ học rồi bấm Chạy để xem từng bước đi ngược chiều gradient.
+:::
+
 :::theorem Đạo hàm riêng, Vector Gradient, Đạo hàm theo hướng & Tích phân kép
 **1. Vector Gradient** của hàm hai biến $f(x, y)$ khả vi:
 
@@ -87,6 +91,9 @@ Hàm $f(x, y) = x^2 + 3y^2$ giống như một chiếc bát elip có đáy thấ
 3. **Tính tiếp tích phân lớp ngoài theo $x$:**
    $$I = \int_0^2 (x + 1)\,dx = \left[ \frac{x^2}{2} + x \right]_0^2 = \left(\frac{4}{2} + 2\right) - 0 = 4$$
    Thể tích khối trụ vát nằm dưới mặt phẳng trên miền $[0,2]\times[0,1]$ bằng đúng $4$ đơn vị thể tích.
+:::
+
+:::diagram ex-grad-step | Một bước Gradient Descent từ (2, 1) xuống (1,6; 0,4): độ cao giảm từ 7 xuống 3,04.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

@@ -48,6 +48,10 @@ Vậy chuyện này liên quan gì đến phương trình bậc năm? Galois nh�
 - Với phương trình bậc 2, 3, 4, nhóm đối xứng của chúng đủ "hiền lành" (có thể phân rã từng lớp thành các phép toán đơn giản gọi là **nhóm giải được — solvable group**), nên ta luôn bóc tách được nghiệm bằng các phép cộng, trừ, nhân, chia và khai căn.
 - Nhưng từ bậc 5 trở lên, cấu trúc hoán vị của 5 phần tử (nhóm thay phiên $A_5$ gồm 60 phép đối xứng, giống hệt nhóm đối xứng của khối 20 mặt đều icosahedron) trở nên "bện chặt" không thể tách nhỏ hơn được nữa! Sự bất khả phân đó là bức tường toán học vĩnh viễn ngăn cản mọi công thức căn thức tổng quát.
 
+:::visual square-symmetry-group | Đối xứng của hình vuông và bảng Cayley
+Bấm các phép xoay hoặc lật để xem hình vuông biến đổi và ô tương ứng trong bảng Cayley sáng lên.
+:::
+
 :::theorem Định nghĩa Nhóm (Group) và Điều kiện Đối xứng
 Một tập hợp khác rỗng $G$ đi kèm một phép toán hai ngôi $*$ (ký hiệu $a * b$) được gọi là một **nhóm (group)** nếu thỏa mãn đủ 4 tiên đề sau:
 
@@ -97,6 +101,9 @@ Xét tập hợp $G = \{r_0, r_1, r_2, r_3\}$ gồm 4 phép xoay một hình vu�
    - Nghịch đảo của $r_3$ là $r_1$ ($270^\circ + 90^\circ = 360^\circ$).
 
 Hơn nữa, bảng đối xứng qua đường chéo chính nên $(G, *)$ là một **nhóm Abel** đẳng cấu với nhóm cộng $\mathbb{Z}/4\mathbb{Z}$. Tuy nhiên, nếu ta bổ sung thêm các phép **lật đối xứng** qua trục của hình vuông (tạo thành nhóm nhị diện $D_4$ gồm 8 phần tử), thứ tự thao tác sẽ làm thay đổi kết quả — tạo ra một **nhóm không giao hoán (non-Abelian group)**!
+:::
+
+:::diagram ex-group-cayley | Bảng Cayley của nhóm xoay Z/4Z: mỗi hàng và mỗi cột chứa đủ r₀, r₁, r₂, r₃ đúng một lần.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

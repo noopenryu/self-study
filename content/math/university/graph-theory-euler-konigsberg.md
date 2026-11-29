@@ -49,6 +49,10 @@ Từ nhận xét mộc mạc này, toàn bộ bí mật lập tức lộ diện.
 - Mọi đỉnh trung gian bắt buộc phải có **bậc chẵn**, vì các cây cầu gắn vào nó phải ghép thành từng cặp "vào – ra".
 - Chỉ có hai đỉnh được phép có **bậc lẻ**: đỉnh xuất phát (có thêm 1 lượt "ra" ban đầu) và đỉnh kết thúc (có thêm 1 lượt "vào" cuối cùng). Nếu bạn muốn đi một vòng khép kín quay về đúng chỗ cũ, thì **tất cả các đỉnh đều phải có bậc chẵn**!
 
+:::visual konigsberg-interactive | Thử đi qua bảy cây cầu
+Chạm vào từng cây cầu để đi qua nó, xem bậc các đỉnh, và bật nút thêm cây cầu thứ 8 để thấy câu đố trở nên giải được.
+:::
+
 :::theorem Bổ đề Bắt tay và Định lý Euler về Đường đi Euler
 Cho một đa đồ thị vô hướng $G = (V, E)$ gồm tập đỉnh $V$ và tập cạnh $E$, với $\deg(v)$ là bậc của đỉnh $v$.
 
@@ -88,6 +92,9 @@ Thành phố Königsberg có tới **$4$ đỉnh bậc lẻ** ($4 > 2$). Dù ch�
 - Chỉ còn lại đúng $2$ đỉnh bậc lẻ là $\deg(A) = 5$ và $\deg(D) = 3$.
 
 Lúc này, theo Định lý Euler, bài toán bỗng trở nên **giải được**: người dân có thể đi qua tất cả $8$ cây cầu mỗi cầu đúng một lần, miễn là họ bắt đầu từ một hòn đảo ($A$ hoặc $D$) và kết thúc ở hòn đảo còn lại!
+:::
+
+:::diagram ex-graph-abstraction | Königsberg thành đồ thị: bậc A = 5, B = C = D = 3, tổng 14 = 2 × 7 nên có 4 đỉnh bậc lẻ.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

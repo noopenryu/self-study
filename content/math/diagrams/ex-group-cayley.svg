@@ -1,0 +1,55 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+<text x="280" y="26" class="k-ink" text-anchor="middle" font-size="16">Bảng Cayley của nhóm xoay Z/4Z</text>
+<rect x="170" y="60" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="195.0" y="90.0" class="k-ink" text-anchor="middle" font-size="14">∗</text>
+<rect x="220" y="60" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="245.0" y="90.0" class="k-a" text-anchor="middle" font-size="14">r₀</text>
+<rect x="170" y="110" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="195.0" y="140.0" class="k-a" text-anchor="middle" font-size="14">r₀</text>
+<rect x="220" y="110" width="50" height="50" class="f-b s-ink" stroke-width="1.2"/>
+<text x="245.0" y="140.0" class="k-d" text-anchor="middle" font-size="14">r₀</text>
+<rect x="270" y="110" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="295.0" y="140.0" class="k-ink" text-anchor="middle" font-size="14">r₁</text>
+<rect x="320" y="110" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="345.0" y="140.0" class="k-ink" text-anchor="middle" font-size="14">r₂</text>
+<rect x="370" y="110" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="395.0" y="140.0" class="k-ink" text-anchor="middle" font-size="14">r₃</text>
+<rect x="270" y="60" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="295.0" y="90.0" class="k-a" text-anchor="middle" font-size="14">r₁</text>
+<rect x="170" y="160" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="195.0" y="190.0" class="k-a" text-anchor="middle" font-size="14">r₁</text>
+<rect x="220" y="160" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="245.0" y="190.0" class="k-ink" text-anchor="middle" font-size="14">r₁</text>
+<rect x="270" y="160" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="295.0" y="190.0" class="k-ink" text-anchor="middle" font-size="14">r₂</text>
+<rect x="320" y="160" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="345.0" y="190.0" class="k-ink" text-anchor="middle" font-size="14">r₃</text>
+<rect x="370" y="160" width="50" height="50" class="f-b s-ink" stroke-width="1.2"/>
+<text x="395.0" y="190.0" class="k-d" text-anchor="middle" font-size="14">r₀</text>
+<rect x="320" y="60" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="345.0" y="90.0" class="k-a" text-anchor="middle" font-size="14">r₂</text>
+<rect x="170" y="210" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="195.0" y="240.0" class="k-a" text-anchor="middle" font-size="14">r₂</text>
+<rect x="220" y="210" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="245.0" y="240.0" class="k-ink" text-anchor="middle" font-size="14">r₂</text>
+<rect x="270" y="210" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="295.0" y="240.0" class="k-ink" text-anchor="middle" font-size="14">r₃</text>
+<rect x="320" y="210" width="50" height="50" class="f-b s-ink" stroke-width="1.2"/>
+<text x="345.0" y="240.0" class="k-d" text-anchor="middle" font-size="14">r₀</text>
+<rect x="370" y="210" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="395.0" y="240.0" class="k-ink" text-anchor="middle" font-size="14">r₁</text>
+<rect x="370" y="60" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="395.0" y="90.0" class="k-a" text-anchor="middle" font-size="14">r₃</text>
+<rect x="170" y="260" width="50" height="50" class="f-a s-ink" stroke-width="1.2"/>
+<text x="195.0" y="290.0" class="k-a" text-anchor="middle" font-size="14">r₃</text>
+<rect x="220" y="260" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="245.0" y="290.0" class="k-ink" text-anchor="middle" font-size="14">r₃</text>
+<rect x="270" y="260" width="50" height="50" class="f-b s-ink" stroke-width="1.2"/>
+<text x="295.0" y="290.0" class="k-d" text-anchor="middle" font-size="14">r₀</text>
+<rect x="320" y="260" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="345.0" y="290.0" class="k-ink" text-anchor="middle" font-size="14">r₁</text>
+<rect x="370" y="260" width="50" height="50" class="nofill s-ink" stroke-width="1.2"/>
+<text x="395.0" y="290.0" class="k-ink" text-anchor="middle" font-size="14">r₂</text>
+<text x="280" y="332" class="k-muted" text-anchor="middle" font-size="13">r₀ (đơn vị) xuất hiện đúng 1 lần ở mỗi hàng, mỗi cột: r₁∗r₃ = r₀</text>
+<text x="280" y="352" class="k-ink" text-anchor="middle" font-size="13">Đối xứng qua đường chéo chính ⇒ nhóm Abel</text>
+</svg>

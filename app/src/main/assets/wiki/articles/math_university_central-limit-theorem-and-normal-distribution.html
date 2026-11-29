@@ -9,7 +9,10 @@
   <title>Định lý Giới hạn Trung tâm &amp; Đường cong hình chuông (Central Limit Theorem)</title>
   <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/math-visuals.css">
   <script defer src="/assets/wiki/reader/reader.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-core.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-uni.js"></script>
 </head>
 <body>
   <article class="vnoi-article">
@@ -78,6 +81,14 @@ H400000v40H845.2724
 s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2341em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.538em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></strong>. Đây là lý do vì sao các hãng thăm dò dư luận chỉ cần khảo sát khoảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span></span></span></span> cử tri ngẫu nhiên là đã có thể dự đoán kết quả bầu cử của hàng chục triệu người với sai số chỉ quanh mức <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.0833em;"></span><span class="mord">±</span><span class="mord">3%</span></span></span></span>.</p>
+<section class="math-visual" data-visual-id="clt-galton-simulator">
+  <div class="math-visual-header"><span class="card-kicker">Trực quan hóa tương tác</span><div class="math-visual-title">Máy Galton và Định lý Giới hạn Trung tâm</div></div>
+  <div class="mv-stage"></div>
+  <div class="mv-controls"></div>
+  <div class="mv-desc-wrap">
+<p>Chọn loại phân phối, tăng n rồi bấm +1, +100 hoặc Tự động để xem biểu đồ cột tiến dần về đường cong chuông.</p>
+  </div>
+</section>
 <section class="theorem-card">
   <div class="theorem-header">
     <span class="card-kicker">Định lý cốt lõi</span>
@@ -187,6 +198,34 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p><em>(Nếu áp dụng thêm hiệu chỉnh liên tục tại ranh giới <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">59.5</span></span></span></span> lần ngửa, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">59.5</span><span class="mbin mtight">−</span><span class="mord mtight">50</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.9</span></span></span></span>, cho xác suất xấp xỉ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">2.87%</span></span></span></span> — cực kỳ sát với giá trị nhị thức chính xác <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">2.84%</span></span></span></span> mà không cần tính tổng tổ hợp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2451em;vertical-align:-0.35em;"></span><span class="mord"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8951em;"><span style="top:-2.355em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">60</span></span></span></span><span style="top:-3.144em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">100</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.2451em;vertical-align:-0.35em;"></span><span class="mord"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8951em;"><span style="top:-2.355em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">100</span></span></span></span><span style="top:-3.144em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">100</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span></span></span></span>!)</em> Như vậy, xác suất chỉ chưa tới <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">3%</span></span></span></span> — đủ nhỏ để người chơi tinh ý bắt đầu đặt dấu hỏi về độ công bằng của đồng xu.</p>
   </div>
 </section>
+<figure class="math-diagram" data-diagram-id="ex-clt-coin-zscore">
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+<text x="280" y="26" class="k-ink" text-anchor="middle" font-size="16">100 lần tung xu: Z = (60 − 50) / 5 = 2</text>
+<line x1="40.0" y1="250.0" x2="520.0" y2="250.0" class="s-ink" stroke-width="1"/>
+<polygon points="400.0,250.0 400.0,227.4 406.0,231.6 412.0,235.2 418.0,238.2 424.0,240.6 430.0,242.7 436.0,244.3 442.0,245.6 448.0,246.7 454.0,247.5 460.0,248.1 466.0,248.6 472.0,249.0 478.0,249.3 484.0,249.5 490.0,249.6 496.0,249.7 502.0,249.8 508.0,249.9 514.0,249.9 520.0,249.9 520.0,250.0" class="f-b s-b" stroke-width="1"/>
+<polyline points="40.0,249.9 46.0,249.9 52.0,249.9 58.0,249.8 64.0,249.7 70.0,249.6 76.0,249.5 82.0,249.3 88.0,249.0 94.0,248.6 100.0,248.1 106.0,247.5 112.0,246.7 118.0,245.6 124.0,244.3 130.0,242.7 136.0,240.6 142.0,238.2 148.0,235.2 154.0,231.6 160.0,227.4 166.0,222.6 172.0,217.0 178.0,210.7 184.0,203.6 190.0,195.9 196.0,187.4 202.0,178.4 208.0,168.8 214.0,158.9 220.0,148.9 226.0,138.8 232.0,128.9 238.0,119.5 244.0,110.7 250.0,102.8 256.0,96.1 262.0,90.6 268.0,86.5 274.0,84.1 280.0,83.2 286.0,84.1 292.0,86.5 298.0,90.6 304.0,96.1 310.0,102.8 316.0,110.7 322.0,119.5 328.0,128.9 334.0,138.8 340.0,148.9 346.0,158.9 352.0,168.8 358.0,178.4 364.0,187.4 370.0,195.9 376.0,203.6 382.0,210.7 388.0,217.0 394.0,222.6 400.0,227.4 406.0,231.6 412.0,235.2 418.0,238.2 424.0,240.6 430.0,242.7 436.0,244.3 442.0,245.6 448.0,246.7 454.0,247.5 460.0,248.1 466.0,248.6 472.0,249.0 478.0,249.3 484.0,249.5 490.0,249.6 496.0,249.7 502.0,249.8 508.0,249.9 514.0,249.9 520.0,249.9" class="nofill s-a" stroke-width="3"/>
+<line x1="160.0" y1="250.0" x2="160.0" y2="256.0" class="s-ink" stroke-width="1"/>
+<text x="160.0" y="272" class="k-muted" text-anchor="middle" font-size="12">-2</text>
+<line x1="220.0" y1="250.0" x2="220.0" y2="256.0" class="s-ink" stroke-width="1"/>
+<text x="220.0" y="272" class="k-muted" text-anchor="middle" font-size="12">-1</text>
+<line x1="280.0" y1="250.0" x2="280.0" y2="256.0" class="s-ink" stroke-width="1"/>
+<text x="280.0" y="272" class="k-muted" text-anchor="middle" font-size="12">0</text>
+<line x1="340.0" y1="250.0" x2="340.0" y2="256.0" class="s-ink" stroke-width="1"/>
+<text x="340.0" y="272" class="k-muted" text-anchor="middle" font-size="12">1</text>
+<line x1="400.0" y1="250.0" x2="400.0" y2="256.0" class="s-ink" stroke-width="1"/>
+<text x="400.0" y="272" class="k-muted" text-anchor="middle" font-size="12">2</text>
+<text x="280.0" y="290" class="k-muted" text-anchor="middle" font-size="12">Z (số độ lệch chuẩn)</text>
+<line x1="400.0" y1="250.0" x2="400.0" y2="90.0" class="s-d" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="406.0" y="84" class="k-d" text-anchor="start" font-size="13">Z = 2 (60 ngửa)</text>
+<text x="280.0" y="73.24212679220113" class="k-a" text-anchor="middle" font-size="13">N(50; 5²)</text>
+<text x="472.0" y="190" class="k-b" text-anchor="middle" font-size="13">P ≈ 2,28%</text>
+<text x="100" y="60" class="k-ink" text-anchor="start" font-size="13">μ = 50, σ = √(100·0,5·0,5) = 5</text>
+<text x="100" y="80" class="k-muted" text-anchor="start" font-size="12">Bù liên tục: Z = 1,9 ⇒ 2,87%</text>
+</svg>
+<figcaption>100 lần tung đồng xu: Z = (60 − 50)/5 = 2, xác suất ≥ 60 mặt ngửa chỉ khoảng 2,28%.</figcaption>
+</figure>
+<div class="mv-diagram-end">
+</div>
 <h2 id="ung-dung-ngay-nay-lien-ket-mo-rong">Ứng dụng ngày nay &amp; Liên kết mở rộng</h2>
 <p>Không quá lời khi nói rằng Định lý Giới hạn Trung tâm là trụ cột của toàn bộ khoa học thực nghiệm hiện đại:</p>
 <ul>

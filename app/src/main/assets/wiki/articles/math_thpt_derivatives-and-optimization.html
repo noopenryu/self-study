@@ -9,7 +9,10 @@
   <title>Đạo hàm &amp; Tối ưu hóa: Leo núi và hệ bánh răng (Derivatives &amp; Optimization)</title>
   <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/math-visuals.css">
   <script defer src="/assets/wiki/reader/reader.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-core.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-thpt.js"></script>
 </head>
 <body>
   <article class="vnoi-article">
@@ -58,6 +61,14 @@
 </section>
 <h2 id="hieu-ban-chat-that-don-gian">Hiểu bản chất thật đơn giản</h2>
 <p>Đừng học vẹt bảng công thức đạo hàm trước khi nhìn thấy bức tranh thực tế của nó. Hãy tưởng tượng đồ thị hàm số <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span> là một <strong>cung đường đèo núi</strong> bạn đang đạp xe từ trái sang phải:</p>
+<section class="math-visual" data-visual-id="optimization-gears-peak">
+  <div class="math-visual-header"><span class="card-kicker">Trực quan hóa tương tác</span><div class="math-visual-title">Tiếp tuyến lăn và bánh răng đạo hàm</div></div>
+  <div class="mv-stage"></div>
+  <div class="mv-controls"></div>
+  <div class="mv-desc-wrap">
+<p>Kéo điểm lăn dọc đường cong để thấy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> ở đỉnh, rồi sang tab bánh răng để xem quy tắc dây chuyền.</p>
+  </div>
+</section>
 <ol>
 <li><strong>Đạo hàm bậc nhất <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span> — La bàn độ dốc:</strong>
 <ul>
@@ -139,6 +150,35 @@ Vì <span class="katex"><span class="katex-html" aria-hidden="true"><span class=
 </ol>
   </div>
 </section>
+<figure class="math-diagram" data-diagram-id="ex-opt-cardboard-box">
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cắt góc tấm bìa để hộp có thể tích lớn nhất">
+<title>Cắt góc tấm bìa để hộp có thể tích lớn nhất</title>
+<text x="280" y="26" text-anchor="middle" class="k-ink" font-size="15">Hộp bìa 20×20 cm: V(x) = x(20 − 2x)²</text>
+<rect x="30" y="70" width="150" height="150" class="nofill s-ink"/>
+<rect x="30" y="70" width="25" height="25" class="f-b s-b"/>
+<rect x="155" y="70" width="25" height="25" class="f-b s-b"/>
+<rect x="30" y="195" width="25" height="25" class="f-b s-b"/>
+<rect x="155" y="195" width="25" height="25" class="f-b s-b"/>
+<rect x="55" y="95" width="100" height="100" class="f-a"/>
+<text x="105" y="149" text-anchor="middle" class="k-ink" font-size="13">đáy 20 − 2x</text>
+<text x="105" y="167" text-anchor="middle" class="k-muted" font-size="12">≈ 13,33 cm</text>
+<text x="105" y="240" text-anchor="middle" class="k-b" font-size="12">cắt góc x = 10/3 ≈ 3,33 cm</text>
+<line x1="300" y1="290" x2="520" y2="290" class="s-axis" stroke-width="1.5"/>
+<line x1="300" y1="290" x2="300" y2="60" class="s-axis" stroke-width="1.5"/>
+<polyline points="300.0,290.0 302.2,275.6 304.4,261.8 306.6,248.6 308.8,235.9 311.0,223.8 313.2,212.2 315.4,201.2 317.6,190.7 319.8,180.7 322.0,171.2 324.2,162.2 326.4,153.7 328.6,145.7 330.8,138.1 333.0,131.1 335.2,124.4 337.4,118.2 339.6,112.5 341.8,107.2 344.0,102.3 346.2,97.8 348.4,93.7 350.6,90.0 352.8,86.7 355.0,83.8 357.2,81.2 359.4,79.0 361.6,77.1 363.8,75.6 366.0,74.4 368.2,73.5 370.4,73.0 372.6,72.7 374.8,72.8 377.0,73.1 379.2,73.7 381.4,74.6 383.6,75.8 385.8,77.2 388.0,78.8 390.2,80.7 392.4,82.8 394.6,85.1 396.8,87.6 399.0,90.4 401.2,93.3 403.4,96.4 405.6,99.6 407.8,103.1 410.0,106.7 412.2,110.4 414.4,114.3 416.6,118.3 418.8,122.4 421.0,126.7 423.2,131.0 425.4,135.4 427.6,139.9 429.8,144.5 432.0,149.2 434.2,153.9 436.4,158.7 438.6,163.5 440.8,168.3 443.0,173.2 445.2,178.1 447.4,183.0 449.6,187.9 451.8,192.7 454.0,197.6 456.2,202.4 458.4,207.2 460.6,211.9 462.8,216.6 465.0,221.2 467.2,225.8 469.4,230.3 471.6,234.6 473.8,238.9 476.0,243.1 478.2,247.1 480.4,251.0 482.6,254.8 484.8,258.5 487.0,261.9 489.2,265.3 491.4,268.4 493.6,271.4 495.8,274.2 498.0,276.8 500.2,279.2 502.4,281.4 504.6,283.3 506.8,285.0 509.0,286.5 511.2,287.7 513.4,288.7 515.6,289.4 517.8,289.9 520.0,290.0" class="nofill s-a" stroke-width="3"/>
+<line x1="373.333" y1="72.716" x2="373.333" y2="290" class="s-ink" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="373.333" cy="72.716" r="5" class="k-c"/>
+<text x="373.333" y="306" text-anchor="middle" class="k-ink" font-size="13">x = 10/3</text>
+<text x="383.333" y="64.716" text-anchor="start" class="k-c" font-size="12">V_max = 16000/27 ≈ 592,59 cm³</text>
+<text x="520" y="306" text-anchor="middle" class="k-ink" font-size="13">10</text>
+<text x="296" y="74" text-anchor="end" class="k-ink" font-size="11">600</text>
+<text x="410" y="132.716" text-anchor="middle" class="k-muted" font-size="12">V′ = 12x² − 160x + 400 = 0</text>
+<text x="410" y="150.716" text-anchor="middle" class="k-muted" font-size="12">V″(10/3) = −80 &lt; 0: cực đại</text>
+</svg>
+<figcaption>Hộp bìa 20×20 cm đạt thể tích lớn nhất khi x = 10/3</figcaption>
+</figure>
+<div class="mv-diagram-end">
+</div>
 <h2 id="ung-dung-ngay-nay-lien-ket-mo-rong">Ứng dụng ngày nay &amp; Liên kết mở rộng</h2>
 <p>Tối ưu hóa bằng đạo hàm và quy tắc bánh răng Chain Rule là xương sống của kỹ thuật và công nghệ hiện đại:</p>
 <ul>

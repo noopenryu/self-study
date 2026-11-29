@@ -45,6 +45,10 @@ Hãy tưởng tượng bạn đang ngồi nghe một dàn nhạc giao hưởng c
 
 Bí mật toán học đứng sau khả năng "lọc riêng từng nốt nhạc" này đẹp đến ngỡ ngàng: đó là **tính trực giao (orthogonality)** của các hàm sin và cosin. Khi bạn lấy một tín hiệu hỗn hợp nhân với sóng thử ở tần số $f$ rồi lấy trung bình (tích phân) trên một chu kỳ, mọi thành phần ở tần số *khác* $f$ sẽ tự triệt tiêu về $0$ vì chúng đẩy lên và kéo xuống cân bằng nhau; duy chỉ có thành phần đúng tần số $f$ mới cộng hưởng và hiện hình nguyên vẹn!
 
+:::visual fourier-epicycles-wave | Vòng tròn xoay dựng sóng vuông
+Kéo thanh số hài để thêm các vòng tròn xoay; càng nhiều sóng sin, sóng vuông càng sắc cạnh. Bấm Chạy để xem chuyển động.
+:::
+
 :::theorem Chuỗi Fourier và Biến đổi Fourier
 Cho một hàm số tuần hoàn $f(x)$ với chu kỳ $2\pi$ thỏa mãn các điều kiện Dirichlet. Hàm $f(x)$ có thể khai triển thành **Chuỗi Fourier (Fourier Series)**:
 
@@ -93,6 +97,9 @@ $$f(x) = \frac{4}{\pi}\left( \sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \f
 Thử thay $x = \frac{\pi}{2}$ (nơi $f(\pi/2) = 1$) vào chuỗi trên, ta bất ngờ thu được công thức Leibniz huyền thoại tính số $\pi$:
 
 $$\frac{\pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots$$
+:::
+
+:::diagram ex-fourier-harmonics | Sóng vuông là tổng các sóng sin bậc lẻ với biên độ 4/(nπ).
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

@@ -9,7 +9,10 @@
   <title>Tích phân &amp; Kỹ thuật tính: Đổi biến, Từng phần &amp; Thể tích (Integrals)</title>
   <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/math-visuals.css">
   <script defer src="/assets/wiki/reader/reader.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-core.js"></script>
+  <script defer src="/assets/wiki/reader/math-visuals-thpt.js"></script>
 </head>
 <body>
   <article class="vnoi-article">
@@ -58,6 +61,14 @@
 </section>
 <h2 id="hieu-ban-chat-that-don-gian">Hiểu bản chất thật đơn giản</h2>
 <p>Nếu đạo hàm giống như nhìn công-tơ-mét để biết tốc độ tức thời, thì <strong>Tích phân</strong> giống như nhìn <strong>đồng hồ đo lưu lượng nước</strong> chảy vào bể theo từng giây <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span> rồi tính xem sau khoảng thời gian từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>, trong bể có tổng cộng bao nhiêu lít nước: mỗi giây nước chảy thêm một cột <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span></span>, cộng dồn hết lại chính là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.3998em;vertical-align:-0.3558em;"></span><span class="mop"><span class="mop op-symbol small-op" style="margin-right:0.1945em;position:relative;top:-0.0006em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.044em;"><span style="top:-2.3442em;margin-left:-0.1945em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span><span style="top:-3.2579em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3558em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span></span></span></span>.</p>
+<section class="math-visual" data-visual-id="riemann-and-revolution">
+  <div class="math-visual-header"><span class="card-kicker">Trực quan hóa tương tác</span><div class="math-visual-title">Tổng Riemann và khối tròn xoay</div></div>
+  <div class="mv-stage"></div>
+  <div class="mv-controls"></div>
+  <div class="mv-desc-wrap">
+<p>Kéo số hình chữ nhật <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>, đổi trái/phải/giữa, rồi xem lát đồng xu xếp thành khối tròn xoay.</p>
+  </div>
+</section>
 <p>Tuy nhiên, tìm nguyên hàm khó hơn lấy đạo hàm rất nhiều — giống như cho bạn một đống bánh vụn và bảo lắp lại thành chiếc bánh nguyên vẹn. Để giải quyết, người ta dùng ba kỹ thuật đầy trực giác:</p>
 <ol>
 <li><strong>Đổi biến số (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>-substitution) — Chạy ngược bánh răng Chain Rule:</strong>
@@ -116,6 +127,45 @@ Công thức hình học quen thuộc từ cấp 2 hiện ra hoàn toàn tự nh
 </ol>
   </div>
 </section>
+<figure class="math-diagram" data-diagram-id="ex-integral-cone">
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chứng minh thể tích hình nón bằng xếp lát đồng xu">
+<title>Chứng minh thể tích hình nón bằng xếp lát đồng xu</title>
+<text x="280" y="26" text-anchor="middle" class="k-ink" font-size="14">Hình nón = chồng vô số lát đồng xu: V = π∫₀ʰ (Rx/h)² dx</text>
+<line x1="40" y1="170" x2="490" y2="170" class="s-axis" stroke-width="1.5"/>
+<rect x="73" y="165" width="12" height="10" class="f-a s-a"/>
+<rect x="92" y="160" width="12" height="20" class="f-a s-a"/>
+<rect x="111" y="155" width="12" height="30" class="f-a s-a"/>
+<rect x="130" y="150" width="12" height="40" class="f-a s-a"/>
+<rect x="149" y="145" width="12" height="50" class="f-a s-a"/>
+<rect x="168" y="140" width="12" height="60" class="f-a s-a"/>
+<rect x="187" y="135" width="12" height="70" class="f-a s-a"/>
+<rect x="206" y="130" width="12" height="80" class="f-a s-a"/>
+<rect x="225" y="125" width="12" height="90" class="f-a s-a"/>
+<rect x="244" y="120" width="12" height="100" class="f-b s-b"/>
+<rect x="263" y="115" width="12" height="110" class="f-a s-a"/>
+<rect x="282" y="110" width="12" height="120" class="f-a s-a"/>
+<rect x="301" y="105" width="12" height="130" class="f-a s-a"/>
+<rect x="320" y="100" width="12" height="140" class="f-a s-a"/>
+<rect x="339" y="95" width="12" height="150" class="f-a s-a"/>
+<rect x="358" y="90" width="12" height="160" class="f-a s-a"/>
+<rect x="377" y="85" width="12" height="170" class="f-a s-a"/>
+<rect x="396" y="80" width="12" height="180" class="f-a s-a"/>
+<rect x="415" y="75" width="12" height="190" class="f-a s-a"/>
+<line x1="60" y1="170" x2="440" y2="70" class="s-ink" stroke-width="2.5"/>
+<line x1="60" y1="170" x2="440" y2="270" class="s-ink" stroke-width="2.5"/>
+<line x1="440" y1="70" x2="440" y2="270" class="s-ink" stroke-width="2"/>
+<text x="250" y="90" text-anchor="middle" class="k-b" font-size="13">y = (R/h)·x</text>
+<text x="448" y="74" text-anchor="start" class="k-ink" font-size="13">R</text>
+<text x="250" y="292" text-anchor="middle" class="k-ink" font-size="13">h</text>
+<text x="60" y="190" text-anchor="middle" class="k-ink" font-size="13">O</text>
+<line x1="60" y1="278" x2="440" y2="278" class="s-ink" stroke-width="1"/>
+<text x="280" y="262" text-anchor="middle" class="k-ink" font-size="14">V = π·(R²/h²)·[x³/3]₀ʰ = π·(R²/h²)·h³/3</text>
+<text x="280" y="288" text-anchor="middle" class="k-a" font-size="18">V = ⅓·π·R²·h</text>
+</svg>
+<figcaption>Thể tích hình nón từ các lát đồng xu</figcaption>
+</figure>
+<div class="mv-diagram-end">
+</div>
 <h2 id="ung-dung-ngay-nay-lien-ket-mo-rong">Ứng dụng ngày nay &amp; Liên kết mở rộng</h2>
 <p>Tích phân là công cụ không thể thiếu mỗi khi ta cần cộng dồn một đại lượng thay đổi liên tục:</p>
 <ul>

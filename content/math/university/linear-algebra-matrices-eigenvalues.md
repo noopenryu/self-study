@@ -49,6 +49,10 @@ Bây giờ hãy hình dung một tình huống thú vị: khi bạn vặn xoay v
 
 Nắm được trị riêng và vector riêng giống như nhìn thấu "bộ khung xương" của phép biến đổi không gian: thay vì bối rối trước những con số pha trộn phức tạp, bạn tìm ra đúng các trục tự nhiên nơi hành động của ma trận trở nên cực kỳ đơn giản — chỉ là phép nhân với một con số.
 
+:::visual matrix-eigen-transform | Ma trận biến dạng tấm lưới
+Kéo thanh biến đổi hoặc chọn mẫu ma trận để xem lưới bị kéo giãn; vector thử quay quanh sẽ thẳng hàng với các hướng riêng.
+:::
+
 :::theorem Phép biến đổi tuyến tính, Trị riêng và Vector riêng
 Cho ma trận vuông $A$ kích thước $n \times n$ tác động lên không gian vector $\mathbb{R}^n$ (hoặc $\mathbb{C}^n$). Một vector khác không $\mathbf{v} \neq \mathbf{0}$ được gọi là **vector riêng (eigenvector)** ứng với **trị riêng (eigenvalue)** $\lambda$ nếu:
 
@@ -97,6 +101,9 @@ Thay $\lambda_2 = 2$ vào $(A - 2I)\mathbf{v} = \mathbf{0}$:
 $$\begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies 2x + y = 0 \implies y = -2x$$
 
 Chọn $x = 1$, ta được vector riêng $\mathbf{v}_2 = \begin{pmatrix} 1 \\ -2 \end{pmatrix}$. Thử lại: $A\mathbf{v}_2 = \begin{pmatrix} 4 - 2 \\ 2 - 6 \end{pmatrix} = \begin{pmatrix} 2 \\ -4 \end{pmatrix} = 2\mathbf{v}_2$. Trục này không đổi hướng và chỉ giãn dài gấp đôi!
+:::
+
+:::diagram ex-eigen-directions | Ma trận A có hai hướng bất biến: v₁ = (1, 1) giãn 5 lần, v₂ = (1, −2) giãn 2 lần.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

@@ -48,6 +48,10 @@ Nhưng bây giờ, hãy tung cùng lúc $2$ viên xúc xắc rồi lấy điểm
 
 Và kỳ diệu hơn nữa, khi bạn gom $n$ mẫu lại để lấy trung bình, sự dao động (độ lệch chuẩn) không đứng yên mà **thu hẹp lại theo tỷ lệ $\frac{1}{\sqrt{n}}$**. Đây là lý do vì sao các hãng thăm dò dư luận chỉ cần khảo sát khoảng $1\,000$ cử tri ngẫu nhiên là đã có thể dự đoán kết quả bầu cử của hàng chục triệu người với sai số chỉ quanh mức $\pm 3\%$.
 
+:::visual clt-galton-simulator | Máy Galton và Định lý Giới hạn Trung tâm
+Chọn loại phân phối, tăng n rồi bấm +1, +100 hoặc Tự động để xem biểu đồ cột tiến dần về đường cong chuông.
+:::
+
 :::theorem Định lý Giới hạn Trung tâm & Phân phối Chuẩn
 Cho dãy các biến ngẫu nhiên độc lập và có cùng phân phối (i.i.d.) $X_1, X_2, \dots, X_n$ với kỳ vọng (mean) $\mu = \mathbb{E}[X_i]$ và phương sai (variance) hữu hạn $\sigma^2 = \operatorname{Var}(X_i) > 0$. Đặt $\bar{X}_n = \frac{1}{n}\sum_{i=1}^{n} X_i$ là giá trị trung bình mẫu.
 
@@ -91,6 +95,9 @@ Theo quy tắc **68 – 95 – 99.7**, khoảng $95.45\%$ kết quả nằm tron
 $$P(\bar{X}_{100} \ge 0.60) \approx \frac{4.55\%}{2} \approx 2.28\%$$
 
 *(Nếu áp dụng thêm hiệu chỉnh liên tục tại ranh giới $59.5$ lần ngửa, $Z = \frac{59.5 - 50}{5} = 1.9$, cho xác suất xấp xỉ $2.87\%$ — cực kỳ sát với giá trị nhị thức chính xác $2.84\%$ mà không cần tính tổng tổ hợp $\binom{100}{60} + \dots + \binom{100}{100}$!)* Như vậy, xác suất chỉ chưa tới $3\%$ — đủ nhỏ để người chơi tinh ý bắt đầu đặt dấu hỏi về độ công bằng của đồng xu.
+:::
+
+:::diagram ex-clt-coin-zscore | 100 lần tung đồng xu: Z = (60 − 50)/5 = 2, xác suất ≥ 60 mặt ngửa chỉ khoảng 2,28%.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

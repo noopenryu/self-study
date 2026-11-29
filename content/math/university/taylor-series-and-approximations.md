@@ -44,6 +44,10 @@ Hãy tưởng tượng bạn muốn chế tạo một **chiếc xe tự lái đa
 
 Càng thêm nhiều số hạng bậc cao, đa thức $P(x)$ càng ôm sát đường cong gốc $f(x)$ trên một khoảng rộng hơn. Và kỳ diệu hơn nữa: năm 1748, **Leonhard Euler** nhìn vào chuỗi Maclaurin của $e^x, \cos x$ và $\sin x$, nhận ra chúng giống hệt nhau nếu thay $x$ bằng $i\theta$ (với $i^2 = -1$): toàn bộ các số hạng mũ chẵn gom thành $\cos\theta$, toàn bộ các số hạng mũ lẻ gom thành $i\sin\theta$. Bốn hằng số vĩ đại nhất toán học ($e, i, \pi, 1, 0$) bỗng nhiên bắt tay nhau trong một phương trình duy nhất!
 
+:::visual taylor-poly-fit | Ghép đa thức Taylor vào đường cong
+Chọn hàm sin, cos hoặc e^x rồi kéo thanh bậc từ 0 đến 11 để xem đa thức bám sát đường cong thật đến đâu. Bấm Chạy để bậc tăng dần.
+:::
+
 :::theorem Chuỗi Taylor, Chuỗi Maclaurin & Công thức Euler
 **1. Chuỗi Taylor** của hàm $f(x)$ khả vi vô hạn lần tại lân cận điểm $x = a$:
 
@@ -82,6 +86,9 @@ $$e^{i\theta} = \cos\theta + i\sin\theta \quad \xrightarrow{\theta = \pi} \quad 
 3. **Ước lượng sai số Lagrange:** Số hạng dư bậc 4 có dạng $R_3(x) = \frac{e^c}{4!}x^4$ với $0 < c < 0{,}1$. Vì $e^{0{,}1} < 2$, ta có:
    $$|R_3(0{,}1)| < \frac{2 \cdot (0{,}1)^4}{24} = \frac{0{,}0002}{24} \approx 8{,}3 \times 10^{-6}$$
    Sai số chưa tới một phần trăm nghìn, hoàn toàn chỉ bằng những phép cộng nhân sơ đẳng!
+:::
+
+:::diagram ex-taylor-cos-error | Sai số khi tính gần đúng cos(0,2) giảm cực nhanh theo bậc đa thức.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng
