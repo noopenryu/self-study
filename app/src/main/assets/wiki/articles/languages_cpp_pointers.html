@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Con trỏ trong C/C++</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="con-tro-trong-c-c">Con trỏ trong C/C++</h1>
+<p><strong>Tác giả</strong>: <a class="external-link" data-external="true" href="https://github.com/skyvn97/resume/blob/master/PhamVanHanh.pdf">Phạm Văn Hạnh</a> (<em>skyvn97, prof.PVH, I_love_tigersugar</em>)</p>
+<p>Con trỏ là một trong những tính năng quan trọng của mỗi ngôn ngữ lập trình. Thực tế, để được gọi là sử dụng thành thạo một ngôn ngữ lập trình như C/C++, lập trình viên cần biết cách sử dụng con trỏ. Tuy nhiên, do ít được sử dụng trong các bài toán lập trình ở các kỳ thi học sinh giỏi, nhiều bạn học sinh chuyên tin cấp ba không nắm chắc cách dùng con trỏ, hoặc thậm chỉ bỏ qua phần kiến thức này. Vì vậy, bài viết này giúp các bạn hiểu qua cách sử dụng con trỏ và các ý nghĩa của nó.</p>
+<p>Cần nói thêm rằng, để có cái nhìn toàn diện về con trỏ trong các ngôn ngữ lập trình, bạn cần có các kiến thức về kiến trúc máy tính, hệ điều hành, cách lưu trữ biến trong bộ nhớ máy tính. Bài viết dưới đây bỏ qua các khía cạnh này, chủ yếu nhắc đến cách sử dụng con trỏ, các lỗi hay mắc, lợi ích của con trỏ trong các bài toán lập trình thi đấu.</p>
+<p>Bởi thế, bạn có thể yên tâm rằng bài viết dưới đây không khiến các bạn hại não, chỉ cần uống chút <strong>sữa tươi chân trâu đường hổ</strong> rồi bắt đầu đọc thôi :)</p>
+<h1 id="1-con-tro-la-gi">1. Con trỏ là gì?</h1>
+<h2 id="a-bien-thong-thuong">a. Biến &quot;thông thường&quot;</h2>
+<p>Chúng ta đã quá quen thuộc với các biến (<em>variables</em>) trong C++. Một biến có thể mang một giá trị, ví dụ như biến dạng <code>bool</code>, <code>int</code> hay <code>double</code>. Mỗi biến thuộc các kiểu này dùng để lưu một <strong>giá trị</strong> nào đó. Các biến còn có thể là một đối tượng phức tạp hơn, ví dụ như các cấu trúc dữ liệu <code>vector&lt;int&gt;</code>, <code>queue&lt;string&gt;</code> hay <code>map&lt;int, string&gt;</code>. Các biến thuộc loại này có thể chứa một tập hợp nhiều giá trị nào đó. Dù đơn giản hay phức tạp, các biến thuộc một trong các dạng kể trên luôn giúp chúng ta lưu trữ dữ liệu. Tác giả tạm gọi những kiểu biến này là biến &quot;thông thường&quot;.</p>
+<p>Như vậy, các biến &quot;thông thường&quot; là các biến <strong>có thể lưu trữ dữ liệu</strong>. Chúng có hai tính chất cơ bản sau:</p>
+<ul>
+<li>Dữ liệu của các biến này <strong>hoàn toàn độc lập</strong> với nhau: Giá trị của biến <code>a</code> không phụ thuộc vào giá trị của biến <code>b</code> và <strong>ngược lại</strong>.</li>
+<li>Mỗi khi ta khai báo một biến &quot;thông thường&quot; <code>int x; string s; vector&lt;double&gt; v;...</code> ta có thêm một biến mới, và biến đó cho ta <strong>thêm không gian lưu trữ dữ liệu</strong>.</li>
+</ul>
+<h2 id="b-bien-tham-chieu-reference">b. Biến tham chiếu (<em>reference</em>)</h2>
+<p>Giờ chúng ta sang tới một loại biến khác, có tên chính thức là <em>biếu tham chiến</em> (<em>reference</em>). Có thể các bạn đã biết, đã sử dụng nhưng không để ý, hoặc chưa từng sử dụng biến tham chiếu. Đầu tiên, ta hãy cùng chạy thử một đoạn code đơn giản sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code><span class="hljs-type">int</span> a = <span class="hljs-number">1</span>;
+<span class="hljs-type">int</span> &amp;b = a;
+b = <span class="hljs-number">2</span>;
+cout &lt;&lt; a &lt;&lt; endl; <span class="hljs-comment">// it prints 2, not 1 (!)</span>
+a = <span class="hljs-number">3</span>;
+cout &lt;&lt; b &lt;&lt; endl; <span class="hljs-comment">// it prints 3, not 2 (!)</span>
+</code></pre></div>
+</div>
+<p>Trong đoạn code này, biến <code>b</code> được gọi là <em>biến tham chiếu</em> kiểu <code>int</code>. Nó được khai báo bằng việc thêm một dấu <code>&amp;</code> vào sau tên kiểu <code>int</code>. Chú ý rằng hai cách khai báo <code>int&amp; a = b</code> và <code>int &amp;a = b</code> đều hợp lệ và có ý nghĩa như nhau. Qua thí nghiệm này, ta thấy rằng lệnh gán biến <code>a</code> cũng làm thay đổi giá trị của <code>b</code> và lệnh gán biến <code>b</code> cũng lam thay đổi giá trị của <code>a</code>. Thực tế, hai biến <code>a</code> và <code>b</code> này chỉ là một biến, nghĩa là <code>a</code> và <code>b</code> <strong>luôn mang cùng một giá trị</strong>, và mọi lệnh làm thay đổi giá trị của <code>a</code> <strong>cũng làm thay đổi giá trị của</strong> <code>b</code> và <strong>ngược lại</strong>.</p>
+<p>Ta xét thêm một ví dụ nữa - một trường hợp điển hình cho việc sử dụng biến tham chiếu trong lập trình thi đấu: Quy hoạch động đệ quy có nhớ.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-cpp"><code><span class="hljs-type">int</span> cacheDPResults[<span class="hljs-number">2207</span>][<span class="hljs-number">1997</span>] = {<span class="hljs-number">-1</span>};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">dp</span><span class="hljs-params">(<span class="hljs-type">int</span> i, <span class="hljs-type">int</span> j)</span> </span>{
+    <span class="hljs-type">int</span> &amp;result = cacheDPResults[i][j];
+    <span class="hljs-keyword">if</span> (result &gt;= <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">return</span> result;
+
+    <span class="hljs-keyword">if</span> (i == <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">return</span> result = <span class="hljs-number">0</span>;
+    result = <span class="hljs-built_in">dp</span>(i - <span class="hljs-number">1</span>, j);
+    <span class="hljs-keyword">if</span> (j &gt;= weight[i])
+        result = <span class="hljs-built_in">max</span>(result, <span class="hljs-built_in">dp</span>(i - <span class="hljs-number">1</span>, j - weight[i]) + value[i]);
+
+    <span class="hljs-keyword">return</span> result;
+}
+</code></pre></div>
+</div>
+<p>Chắc các bạn lờ mờ đoán ra đoạn code trên mô phỏng công thức quy hoạch động của bài toán cái túi (<em>knapsack</em>). Tất nhiên không ai cài bài toán cái túi bằng đệ quy có nhớ cả :)</p>
+<p>Giờ ta để ý dòng code thứ 3 trong đoạn ví dụ trên: <code>int &amp;result = cacheDPResults[i][j]</code>. Dù dòng code này dùng để khai báo biến <code>result</code>, nhưng do có ký tự <code>&amp;</code> ở trước, kết quả của biến <code>result</code> này được &quot;đồng bộ&quot; với biến <code>cacheDPResult[i][j]</code>. Biến <code>result</code> và <code>cacheDPResult[i][j]</code> <strong>luôn mang cùng giá trị</strong>, và khi giá trị một biến thay đổi, <strong>biến kia cũng thay đổi theo</strong>.</p>
+<p>Như vậy, biến <code>result</code> này (và biến <code>b</code> ở ví dụ trước) có hai điểm khác với các biến &quot;thông thường&quot; được đề cập ở phần 1a:</p>
+<ul>
+<li>Giá trị của biến <code>result</code> <strong>không độc lập</strong> với giá trị của biến <code>cacheDPResult[i][j]</code>: Hai giá trị này luôn bằng nhau.</li>
+<li>Khi khai báo biến <code>result</code>, ta <strong>không có thêm không gian lưu trữ dữ liệu</strong>.</li>
+</ul>
+<p>Do đó, nếu giữ định nghĩa về biến &quot;thông thường&quot; như ở phần 1a, ta không coi <code>result</code> là biến, mà nó chỉ như một tên gọi khác của biến <code>cacheDPResults[i][j]</code>. Thực tế, cách đặt biến <code>result</code> chỉ giúp cho đoạn code của bạn trong sáng hơn. Nếu bạn thay lệnh khai báo <code>int &amp;result = cacheDPResults[i][j]</code> bằng lệnh <code>#define result cacheDPResults[i][j]</code>, hiệu ứng của đoạn code không đổi. Thậm chí, bạn có thể không sử dụng biến result và tạo ra đoạn code tuy không được trong sáng, nhưng có kết quả hoàn toàn giống đoạn code phía trên:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-cpp"><code><span class="hljs-type">int</span> cacheDPResults[<span class="hljs-number">2207</span>][<span class="hljs-number">1997</span>] = {<span class="hljs-number">-1</span>};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">dp</span><span class="hljs-params">(<span class="hljs-type">int</span> i, <span class="hljs-type">int</span> j)</span> </span>{
+    <span class="hljs-keyword">if</span> (cacheDPResults[i][j] &gt;= <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">return</span> cacheDPResults[i][j];
+    <span class="hljs-keyword">if</span> (i == <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    cacheDPResults[i][j] = <span class="hljs-built_in">dp</span>(i - <span class="hljs-number">1</span>, j);
+    <span class="hljs-keyword">if</span> (j &gt;= weight[i])
+        cacheDPResults[i][j] = <span class="hljs-built_in">max</span>(cacheDPResults[i][j], <span class="hljs-built_in">dp</span>(i - <span class="hljs-number">1</span>, j - weight[i]) + value[i]);
+    <span class="hljs-keyword">return</span> cacheDPResults[i][j];
+}
+</code></pre></div>
+</div>
+<p>Biếu tham chiến này cho ta ý tưởng về một dạng biến đặc biệt trong ngôn ngữ lập trình, ở đó dù biến được tạo ra nhưng bản chất chỉ là &quot;đặt một tên khác&quot; cho một biến đã có sẵn từ trước. Tuy nhiên, biến tham chiếu này có hai nhược điểm: Biến tham chiếu <strong>luôn tham chiếu vào một biến cố định</strong> và đối tượng được tham chiếu <strong>phải được xác định ngay lúc khai báo</strong>. Có nghĩa là, nếu bạn có hai biến &quot;thông thường&quot; <code>int a, b</code> và một biến tham chiếu <code>int &amp;c = a</code>, bạn không thể nào làm cho <code>b</code> và <code>c</code> đồng bộ nhau được. Đồng thời, nếu bạn chỉ khai bảo <code>int &amp;c</code> mà không có vế phải, trình biên dịch sẽ báo lỗi.</p>
+<p>Những thông tin trên cho chúng ta ý tưởng về <strong>con trỏ</strong>.</p>
+<h2 id="c-con-tro-pointer">c. Con trỏ (<em>pointer</em>)</h2>
+<p>Con trỏ sử dụng ý tưởng của biến tham chiếu: Biến con trỏ được tạo ra <em>thường</em> không để có thêm không gian lưu trữ dữ liệu, mà là để tạo ra &quot;tên khác&quot; hoặc &quot;nhãn mác mới&quot; cho một biến đã có từ trước. Điều này giải thích tên gọi &quot;con trỏ&quot;: &quot;trỏ&quot; trong từ &quot;chỉ trỏ&quot; có nghĩa là chỉ vào, hướng vào một cái gì đó. Nhưng khác với biến tham chiếu, một con trỏ ở những thời điểm khác nhau có thể <em>trỏ vào</em> (hay &quot;là tên biến khác&quot; hoặc &quot;đại diện cho&quot;) các biến khác nhau. Biến con trỏ có thể không trỏ vào cái gì (gọi là con trỏ rỗng - <em>NULL</em> mà ta sẽ nghiên cứu ở phần sau) và không cần thiết phải được khởi tạo lúc khai báo.</p>
+<p>Tóm lại, sau phần này, bạn cần nắm được sự khác biệt của con trỏ với những loại biến mà các bạn hay sử dụng: Các biến &quot;thông thường&quot; dùng để <strong>lưu trữ thông tin</strong> và <strong>có tính độc lập</strong>. Các biến tham chiếu và con trỏ dùng để &quot;đặt lại tên&quot; hoặc &quot;tạo một tên mới&quot; cho các biến đã có từ trước.</p>
+<p><em>Ghi chú: Ý tưởng phân tích ở phần này có thể KHÔNG phải là ý tưởng để người sáng lập ngôn ngữ lập trình C/C++ đưa con trỏ vào ngôn ngữ; nhưng theo quan điểm của tác giả, góc nhìn này giúp các bạn học lập trình ở phổ thông hiểu được khái niệm của con trỏ.</em></p>
+<h1 id="2-cach-su-dung-con-tro">2. Cách sử dụng con trỏ</h1>
+<h2 id="a-cac-cu-phap-co-ban">a. Các cú pháp cơ bản</h2>
+<p>Phần này chủ yếu giới thiệu cho các bạn các cú pháp cơ bản để sử dụng con trỏ một cách chính xác. Bạn có thể coi những đoạn code dưới đây như là cú pháp, chỉ học thuộc lòng mà không cần quan tâm quá nhiều về ý nghĩa.</p>
+<h3 id="khai-bao-con-tro">Khai báo con trỏ</h3>
+<p>Dù con trỏ có thể <em>trỏ vào</em> (đại diện cho/là một tên khác của) <strong>nhiều biến khác nhau</strong> trong những thời điểm khác nhau, các đối tượng được trỏ vào phải có <strong>cùng một kiểu dữ liệu</strong>. Kiểu dữ liệu chung này cần được xác định khi khai báo.</p>
+<p>Để khai báo một con trỏ <em>trỏ vào</em> các biến có kiểu dữ liệu <code>int</code>, ta khai báo <code>int *p</code> hoặc <code>int* p</code> (hai cách này như nhau về mặt cú pháp). Tương tự, nếu bạn muốn con trỏ của bạn trỏ vào các biến có kiểu <code>string</code> hoặc <code>queue&lt;char&gt;</code>, ta khai báo <code>string *s</code> hoặc <code>queue&lt;char&gt; *q</code>.</p>
+<p>Tổng quát, nếu <code>T</code> là một kiểu dữ liệu nào đó (có thể là kiểu <em>nguyên thủy</em> như <code>int</code>, <code>char</code>, <code>double</code> hoặc các struct, class như <code>vector&lt;string&gt;</code>, <code>queue&lt;pair&lt;int, int&gt;&gt;</code>) thì <code>T*</code> là một <strong>con trỏ trỏ vào các biến thuộc kiểu T</strong>. Do con trỏ cũng là một kiểu dữ liệu, con trỏ cũng có thể trỏ vào một con trỏ khác. Ví dụ, <code>int **p</code> là một <em>con trỏ trỏ vào một con trỏ trỏ vào một biến kiểu <code>int</code></em> hay <code>char *******just_to_troll</code> là một con trỏ trỏ vào một con trỏ trỏ vào một con trỏ trỏ vào một con trỏ trỏ vào một con trỏ trỏ vào một con trỏ trỏ vào một con trỏ trỏ vào một biến kiểu <code>char</code>.</p>
+<p>Theo kinh nghiệm của mình, <em>con trỏ trỏ vào một con trỏ</em> là thứ rất ít khi sử dụng trong lập trình thi đấu. Vì vậy, để đơn giản, trong phần lớn thời lượng còn lại của bài viết, mình chỉ xét trường hợp con trỏ trỏ vào một biến &quot;thông thường&quot;.</p>
+<h3 id="thay-doi-gan-bien-duoc-con-tro-tro-vao">Thay đổi (gán) biến được con trỏ trỏ vào</h3>
+<p>Bạn có thể cho một con trỏ trỏ vào một biến &quot;thông thường&quot; hoặc trỏ vào nơi mà <em>một con trỏ khác đang trỏ tới</em>. Ví dụ</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-cpp"><code><span class="hljs-type">int</span> normal;
+<span class="hljs-type">int</span> *first;
+<span class="hljs-type">int</span> *second;
+first = &amp;normal;
+second = first;
+</code></pre></div>
+</div>
+<p>Trong ví dụ trên, ta có <code>normal</code> là một biến &quot;thông thường&quot; kiểu <code>int</code>. <code>first</code> và <code>second</code> là các con trỏ mà đối tượng (biến) được trỏ tới có kiểu <code>int</code>. Dòng số 4 <code>first = &amp;normal</code> giúp con trỏ first trỏ vào biến normal. Dòng số 5 <code>second = first</code> mang ý nghĩa rằng <em>con trỏ <code>second</code> trỏ vào nơi mà <code>first</code> đang trỏ vào, nghĩa là biến <code>normal</code></em>.</p>
+<p>Chú ý rằng nếu bạn muốn trỏ vào một biến &quot;thông thường&quot;, trước tên biến phải có dấu <code>&amp;</code>. Còn nếu muốn một con trỏ trỏ vào đối tượng của một con trỏ khác, vế phải không cần có dấu <code>&amp;</code>. Đồng thời, các con trỏ trỏ vào các đối tượng khác kiểu nhau không thể bị gán ghép với nhau. Do đó, các dòng code dưới đây đều gặp lỗi khi biên dịch:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-cpp"><code><span class="hljs-type">int</span> normal;
+<span class="hljs-type">int</span> *pointer_1, *pointer_2;
+string *pointer_string;
+
+pointer_1 = normal;        <span class="hljs-comment">// ERROR!!! should be pointer_1 = &amp;normal</span>
+pointer_2 = &amp;pointer_1;    <span class="hljs-comment">// ERROR!!! should be pointer_2 = pointer_1;</span>
+pointer_2 = pointer_string <span class="hljs-comment">// ERROR!!! type mismatches: string* vs int*</span>
+</code></pre></div>
+</div>
+<p>Tới đây các bạn sẽ thắc mắc: Dấu <code>&amp;</code> xuất hiện trong <code>&amp;normal</code> có mối quan hệ biện chứng nào với dấu <code>&amp;</code> ở phần biến tham chiếu hay không. Câu trả lời là có, nhưng nó hơi phức tạp với các bạn. Nhắc lại lần nữa, mình khuyên các bạn coi các đoạn code ở phần này là những <strong>cú pháp cố định</strong> và <strong>phải học thuộc lòng</strong> thay vì cố phân tích các quy tắc.</p>
+<h3 id="truy-cap-vao-bien-duoc-con-tro-tro-toi">Truy cập vào biến được con trỏ trỏ tới</h3>
+<p>Như đã nói ở trên, ngoại trừ trường hợp con trỏ trỏ vào một con trỏ, các con trỏ được dùng để &quot;đặt tên khác&quot; cho một biến &quot;thông thường&quot; nào đó. Để truy cập vào một biến được con trỏ <code>p</code> trỏ tới, bạn dùng <code>*p</code>. Các bạn hãy coi <code>*p</code> ở đây <strong>như một biến &quot;thông thường&quot;</strong>, nghĩa là nếu các biến &quot;thông thường&quot; cùng kiểu có thể xuất hiện thế nào, <code>*p</code> có thể sử dụng hoàn toàn tương tự như vậy:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-5">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-5" class="hljs language-cpp"><code><span class="hljs-type">int</span> *p_int = ...;       <span class="hljs-comment">// something which does not matter</span>
+string *p_string = ...; <span class="hljs-comment">// something which does not matter</span>
+
+*p_int = <span class="hljs-number">5</span>;
+(*p_int)++;
+cout &lt;&lt; *p_int &lt;&lt; endl;
+<span class="hljs-keyword">if</span> (!(*p_string).<span class="hljs-built_in">empty</span>())
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; (*p_string).<span class="hljs-built_in">size</span>(); i++)
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c&quot;</span>, (*p_string)[i]);
+</code></pre></div>
+</div>
+<p>Việc một con trỏ <em>là một tên khác</em> của một biến &quot;thông thường&quot; được thể hiện dưới đây:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-6">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-6" class="hljs language-cpp"><code><span class="hljs-type">int</span> normal_1, normal_2;
+<span class="hljs-type">int</span> *pointer;
+
+normal_1 = normal_2 = <span class="hljs-number">100</span>;
+pointer = &amp;normal_1;
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, *pointer); <span class="hljs-comment">// 100</span>
+*pointer = <span class="hljs-number">200</span>;
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, normal_1); <span class="hljs-comment">// 200;</span>
+
+pointer = &amp;normal_2;
+*pointer = <span class="hljs-number">300</span>;
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %d\n&quot;</span>, normal_1, normal_2); <span class="hljs-comment">// 200 300</span>
+
+<span class="hljs-type">int</span> *another_pointer = pointer;
+normal_2 = <span class="hljs-number">400</span>;
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, *another_pointer); <span class="hljs-comment">// 400</span>
+</code></pre></div>
+</div>
+<p>Trong ví dụ trên:</p>
+<ul>
+<li>Đầu tiên con trỏ <code>pointer</code> trỏ vào biến &quot;thông thường&quot; <code>normal_1</code>. Do đó, <code>normal_1</code> và <code>*pointer</code> lúc này <strong>cùng là một biến</strong>: Khi một lệnh làm thay đổi giá trị <code>normal_1</code>, giá trị của <code>*pointer</code> cũng thay đổi theo và ngược lại.</li>
+<li>Sau lệnh gán <code>pointer = &amp;normal_2</code>, <code>pointer</code> lúc này trỏ vào <code>normal_2</code> và <strong>không còn trỏ vào</strong> <code>normal_1</code> nữa. Vì vậy, lện gán <code>*pointer_2 = 300</code> <strong>làm thay đổi</strong> <code>normal_2</code> nhưng <strong>không làm thay đổi</strong> <code>normal_1</code>.</li>
+<li>Cuối cùng, con trỏ <code>another_pointer</code> được cho trỏ vào <em>nơi <code>pointer</code> đang trỏ vào</em>, tức là biến &quot;thông thường&quot; <code>normal_2</code>. Do đó lệnh gán <code>normal_2</code> làm thay đổi <code>*another_pointer</code>.</li>
+</ul>
+<p><strong>Chú ý</strong>: Các lệnh gán các biến &quot;thông thường&quot; <code>normal_1</code> và <code>normal_2</code> ở trên kia làm thay đổi <code>*pointer</code>, <strong>nhưng không thay đổi</strong> <code>pointer</code>. Các bạn cần <strong>phân biệt rất cẩn thận</strong> hai lệnh <code>*another_pointer = *pointer</code> và <code>another_pointer = pointer</code>. Lệnh thứ nhất chỉ là phép gán giá trị giữa hai biến &quot;thông thường&quot;, trong khi lệnh thứ hai làm thay đổi đối tượng mà <code>another_pointer</code> đại diện cho.</p>
+<h3 id="con-tro-null-con-tro-khong-tro-vao-mot-doi-tuong-nao">Con trỏ <em>NULL</em> - con trỏ không trỏ vào một đối tượng nào.</h3>
+<p><strong>Chú thích: Nếu bạn dùng C++11 hoặc các phiên bản mới hơn, bạn được khuyến khích sử dụng từ khóa</strong> <em><strong>nullptr</strong></em> <strong>thay cho từ</strong> <em><strong>NULL</strong></em> <strong>được nêu ở đây. Tuy việc dùng từ</strong> <em><strong>NULL</strong></em> <strong>là tương đối an toàn,</strong> <em><strong>nullptr</strong></em> <strong>vẫn thích hợp hơn trong trường hợp này. Chi tiết các bạn có thể xem tại <a class="external-link" data-external="true" href="https://embeddedartistry.com/blog/2017/03/08/migrating-from-c-to-c-null-vs-nullptr">đây</a>. Phần còn lại vẫn sẽ sử dụng</strong> <em><strong>NULL</strong></em> <strong>bởi chỉ từ khóa này tương thích với C và các bản C++ trước 11.</strong></p>
+<p>Một con trỏ có thể không trỏ vào một đối tượng nào, khi đó con trỏ mang một giá trị mặc định <em>NULL</em>. Khi bạn cố gắng truy cập vào đối tượng của một con trỏ mang gía trị <em>NULL</em>, chương trình bạn <strong>bị crash ngay lập tức</strong> (bị <em>crash</em> chứ không bị <em>crush</em>) và bạn sẽ gặp phải lỗi <em>run-time error</em> (hoặc <em>non-zero exit code</em>, <em>segmentation fault</em>):</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-7">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-7" class="hljs language-cpp"><code><span class="hljs-type">int</span> *p = <span class="hljs-literal">NULL</span>;
+cout &lt;&lt; *p &lt;&lt; endl; <span class="hljs-comment">// ERROR!!!</span>
+</code></pre></div>
+</div>
+<p>Do đó, kinh nghiệm ở đây là luôn kiểm tra một con trỏ có phải <em>NULL</em> hay không trước khi truy cập vào. Khi biết chương trình của bạn chạy sinh lỗi (khi chạy thử test đề hoặc nộp lên hệ thống bị run-time error), bạn nên rà soát lại toàn bộ code, và xem các con trỏ đã được kiểm tra <em>NULL</em> trước khi truy cập hay chưa:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-8">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-8" class="hljs language-cpp"><code><span class="hljs-type">int</span> *p...;
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, *p);                 <span class="hljs-comment">// DANGEROUS!!! p might be NULL</span>
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, p != <span class="hljs-literal">NULL</span> ? *p : <span class="hljs-number">0</span>); <span class="hljs-comment">// SAFE :)</span>
+</code></pre></div>
+</div>
+<h3 id="lenh-new-tao-bien-thong-thuong">Lệnh <em>new</em> tạo biến &quot;thông thường&quot;:</h3>
+<p>Dù một con trỏ thường được dùng để trỏ vào (&quot;tạo tên biến khác&quot;) cho một biến đã có trước đó, có những trường hợp chúng ta muốn con trỏ trỏ vào một biến hoàn toàn mới. Khi đó lệnh <code>new</code> (từ khóa của C/C++) giúp chúng tạo ra một biến mới:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-9">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-9" class="hljs language-cpp"><code><span class="hljs-type">int</span> normal_1 = <span class="hljs-number">100</span>, normal_2 = <span class="hljs-number">200</span>, normal_3 = <span class="hljs-number">300</span>;
+<span class="hljs-type">int</span> *pointer = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>;
+*pointer = <span class="hljs-number">400</span>;
+<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %d %d %d\n&quot;</span>, normal_1, normal_2, normal_3, *pointer); <span class="hljs-comment">// 100 200 300</span>
+</code></pre></div>
+</div>
+<p>Ở đây, rõ ràng biến <code>*pointer</code> là một biến &quot;thông thường&quot; kiểu <code>int</code>. Nhưng biến này không trùng với bất kỳ biến &quot;thông thường&quot; kiểu <code>int</code> nào đã khai báo trước đó. Do đó lệnh <code>*pointer = 400</code> không ảnh hưởng tới <code>normal_1</code>, <code>normal_2</code> hay <code>normal_3</code>.</p>
+<p>Nếu các bạn đã quen với <em>constructor</em> của struct/class hay các thư viện STL (một cách truyền tham só để khởi tạo các đối tượng), bạn có thể truyền các tham số một cách hoàn toàn tương tự để khởi tạo các đối tượng của lệnh <code>new</code>. Dưới đây, ta có một biến thông thường <code>vec</code> là một <code>vector&lt;int&gt;</code> có 10 số 1, và một con trỏ <code>vec_pointer</code> trỏ vào một <code>vector&lt;int&gt;</code> có 10 số 1. Tuy nhiên, hai vector này <strong>không liên quan đến nhau</strong>.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-10">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-10" class="hljs language-cpp"><code><span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">vec</span><span class="hljs-params">(<span class="hljs-number">10</span>, <span class="hljs-number">1</span>)</span></span>;
+vector&lt;<span class="hljs-type">int</span>&gt; *vec_pointer = <span class="hljs-keyword">new</span> <span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(<span class="hljs-number">10</span>, <span class="hljs-number">1</span>);
+cerr &lt;&lt; (*vec_pointer).<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; (*vec_pointer)[<span class="hljs-number">0</span>] &lt;&lt; endl; <span class="hljs-comment">// 10 1</span>
+</code></pre></div>
+</div>
+<h3 id="truy-cap-cac-truong-cua-mot-con-tro-tro-vao-doi-tuong">Truy cập các trường của một con trỏ trỏ vào đối tượng.</h3>
+<p>Nếu một con trỏ trỏ vào một đối tượng (struct/class) hoặc các biến có kiểu là các kiểu dữ liệu trong STL, ta có thể dùng mũi tên <code>-&gt;</code> để truy cập vào các trường và hàm của chúng. Về mặt ý nghĩa, <code>(*p).x</code> và <code>p-&gt;x</code> <strong>hoàn toàn giống nhau</strong>, nhưng cách viết sau ngắn gọn và dễ nhìn hơn.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-11">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-11" class="hljs language-cpp"><code>vector&lt;<span class="hljs-type">int</span>&gt; *p = <span class="hljs-keyword">new</span> <span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(); <span class="hljs-comment">// an empty vector</span>
+p-&gt;<span class="hljs-built_in">push_back</span>(<span class="hljs-number">2</span>);
+cerr &lt;&lt; p-&gt;<span class="hljs-built_in">size</span>() &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; p-&gt;<span class="hljs-built_in">front</span>() &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>; <span class="hljs-comment">// 1 2</span>
+</code></pre></div>
+</div>
+<h2 id="b-cac-cu-phap-nang-cao">b. Các cú pháp nâng cao</h2>
+<p>Phần này nói về các kiến thức nâng cao hơn về con trỏ, dù khó hiểu hơn nhưng vẫn nói đến cú pháp là chính. Đây là các tình huống sử dụng con trỏ ít khi gặp trong lập trình thi đấu. Nếu các bạn cảm thấy phần trên khó hiểu với bạn, có thể cân nhắc bỏ qua phần này. Thành thật xin lỗi các bạn :(</p>
+<h3 id="lay-con-tro-lam-tham-so-cua-ham">Lấy con trỏ làm tham số của hàm</h3>
+<p>Trước tiên, ta nhắc lại 3 loại tham số đối với các biến &quot;thông thường&quot;: <em>tham trị</em>, <em>tham biến</em> và <em>hằng tham biến</em>:</p>
+<div class="table-wrap"><table>
+<tr>
+<th>Kiểm tham số</th>
+<th>Cú pháp</th>
+<th>Giá trị truyền vào</th>
+<th>Chi phí truyền tham số</th>
+<th>Thay đổi giá trị tham số</th>
+</tr>
+<tr>
+<td>Tham trị</td>
+<td>`int a`</td>
+<td>Biến, biểu thức hoặc hằng số</td>
+<td>Chi phí lớn nếu kiểu dữ liệu truyền vào là vector, set... do phải copy giá trị của biến</td>
+<td>Có thể gán lại trong hàm, nhưng giá trị ngoài hàm của biến không đổi</td>
+</tr>
+<tr>
+<td>Tham biến</td>
+<td>`int &a`</td>
+<td>Chỉ có thể là biến</td>
+<td>Chi phí rất nhỏ do không phải copy giá trị của biến</td>
+<td>Lệnh gán trong hàm làm thay đổi giá trị của biến ở ngoài hàm</td>
+</tr>
+<tr>
+<td>Hằng tham biến</td>
+<td>`const int &a`</td>
+<td>Biến, biểu thức hoặc hằng số</td>
+<td>Chi phí lớn nếu đối tượng truyền vào là biểu thức, chi phí nhỏ nếu đối tượng truyền vào là biến</td>
+<td>Không thể làm thay đổi giá trị của biến trong hàm</td>
+</tr>
+</table></div>
+<p>Ví dụ:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-12">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-12" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> &amp;b, <span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;c)</span> </span>{
+    a = <span class="hljs-number">10</span>; <span class="hljs-comment">// OK but has no effect</span>
+    b = <span class="hljs-number">20</span>; <span class="hljs-comment">// OK and has effect</span>
+    c = <span class="hljs-number">30</span>; <span class="hljs-comment">// COMPILATION ERROR</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> </span>{
+    <span class="hljs-type">int</span> a = <span class="hljs-number">1</span>, b = <span class="hljs-number">2</span>, c = <span class="hljs-number">3</span>;
+    <span class="hljs-built_in">update</span>(a, b, c);
+    cout &lt;&lt; a &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; b &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; c &lt;&lt; endl; <span class="hljs-comment">// 1 20 3</span>
+
+    <span class="hljs-built_in">update</span>(<span class="hljs-number">1</span> + <span class="hljs-number">1</span>, b, c); <span class="hljs-comment">// OK</span>
+    <span class="hljs-built_in">update</span>(a, <span class="hljs-number">1</span> + <span class="hljs-number">1</span>, c); <span class="hljs-comment">// COMPILATION ERROR</span>
+    <span class="hljs-built_in">update</span>(a, b, <span class="hljs-number">1</span> + <span class="hljs-number">1</span>); <span class="hljs-comment">// OK</span>
+}
+</code></pre></div>
+</div>
+<p>Trong đoạn code trên, lệnh <code>c = 30</code> gặp lỗi vì hằng tham biến không thể bị gán lại trong hàm. Nếu xóa dòng <code>c = 30</code> này đi, hàm update chỉ làm thay đổi giá trị biến <code>b</code> vì <code>a</code> là tham trị còn <code>b</code> là tham biến. Do đó khi in ra, biến <code>a</code> vẫn có giá trị là <code>1</code>, còn biến <code>b</code> bị gán lại thành <code>20</code>, biến <code>c</code> không thay đổi giá trị do được truyền vào là hằng tham biến và không thể gán lại.</p>
+<p>Nếu ta thử truyền một biểu thức (ví dụ, <code>1 + 1</code> như ở trên), tham số thứ nhất và thứ ba của hàm <code>update</code> (tham trị và hằng tham biến) cho phép làm điều này, còn tham số thứ hai (tham biến) chỉ chấp nhận truyền vào một biến.</p>
+<p><strong>Với con trỏ</strong>, bạn có thể truyền vào ba loại tham số tương tự. Tuy nhiên, do kích thước của một biến con trỏ là rất nhỏ (4 bytes (bằng một biến <code>int</code>) với các máy tính dùng HĐH 32-bit, hoặc 8 bytes (bằng một biến <code>long long</code>) với các máy tính dùng HĐH 64-bit); mình thấy việc dùng hằng tham biến với con trỏ là <strong>không cần thiết</strong> (Hằng tham biến chỉ được sử dụng khi bạn truyền các tham số có kích thước lớn như vector, map, set...). Với con trỏ được truyền theo kiểu tham trị hoặc tham biến, có các điểm cần chú ý sau đây:</p>
+<ul>
+<li>Chi phí truyền vào <strong>luôn rất nhỏ</strong>, bất kể là tham trị hay tham biến, bất kể đối tượng được trỏ vào là <code>int</code> hay <code>vector</code>.</li>
+<li>Giá trị của con trỏ (biến &quot;thông thường&quot; được con trỏ trỏ vào) <strong>không đổi</strong> với tham trị, và <strong>có thể thay đổi</strong> với tham biến.</li>
+<li>Giá trị của biến được đối tượng trỏ vào <strong>luôn bị thay đổi</strong> nếu có các lệnh gán hoặc gọi hàm làm thay đổi giá trị của chúng.</li>
+</ul>
+<p>Ví dụ:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-13">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-13" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">int</span> normal_1, normal_2;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> *pointer)</span> </span>{
+    *pointer = <span class="hljs-number">10</span>;
+    pointer = &amp;normal_2;
+    *pointer = <span class="hljs-number">20</span>;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> </span>{
+    normal_1 = <span class="hljs-number">1</span>;
+    normal_2 = <span class="hljs-number">2</span>;
+    <span class="hljs-type">int</span> *pointer = &amp;normal_1;
+    <span class="hljs-built_in">update</span>(pointer);
+    cout &lt;&lt; normal_1 &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; normal_2 &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; *pointer &lt;&lt; endl; <span class="hljs-comment">// 10 20 10;</span>
+}
+</code></pre></div>
+</div>
+<p>Trong ví dụ trên:</p>
+<ul>
+<li>Khi hàm <code>update</code> được gọi, tham số <code>pointer</code> đang trỏ vào biến <code>normal_1</code>. Do đó, lệnh <code>*pointer = 10</code> mang ý nghĩa <code>normal_1 = 10</code>;</li>
+<li>Sau hai lệnh <code>pointer = &amp;normal_2</code> và <code>*pointer = 20</code>, biến <code>pointer</code> này trỏ vào biến <code>normal_2</code> và gán biến này thành <code>20</code>.</li>
+<li>Kết quả in ra cho thấy <code>*pointer = 10</code>, tức là <code>pointer</code> trỏ vào <code>normal_1</code>. Tức là đối tượng bị <code>pointer</code> trỏ vào <strong>không đổi</strong> sau khi gọi hàm update.</li>
+</ul>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-14">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-14" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">int</span> normal_1, normal_2;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> *&amp;pointer)</span> </span>{
+    *pointer = <span class="hljs-number">10</span>;
+    pointer = &amp;normal_2;
+    *pointer = <span class="hljs-number">20</span>;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> </span>{
+    normal_1 = <span class="hljs-number">1</span>;
+    normal_2 = <span class="hljs-number">2</span>;
+    <span class="hljs-type">int</span> *pointer = &amp;normal_1;
+    <span class="hljs-built_in">update</span>(pointer);
+    cout &lt;&lt; normal_1 &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; normal_2 &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; *pointer &lt;&lt; endl; <span class="hljs-comment">// 10 20 20;</span>
+}
+</code></pre></div>
+</div>
+<p>Đoạn code này chỉ khác ở đoạn code trên ở chỗ tham số <code>pointer</code> của hàm <code>update</code> là <strong>tham biến</strong> thay vì <strong>tham trị</strong>.  Gía trị của hai biến <code>normal_1</code> và <code>normal_2</code> giống hệt đoạn code trên, nhưng <code>pointer</code> lúc này trỏ vào <code>normal_2</code>. Sở dĩ có điều này là vì trong hàm <code>update</code>, <code>pointer</code> bị gán lại thành <code>&amp;normal_2</code>, và vì <code>pointer</code> là tham biến, lệnh gán này giữ nguyên giá trị khi ra khỏi hàm.</p>
+<h3 id="tao-mang-dong">Tạo mảng động</h3>
+<p>Các bạn đã biết, trong một số trường hợp bạn không thể khai báo mảng tĩnh vì như vậy kích thước mảng cần thiết sẽ quá lớn, vượt quá giới hạn bộ nhớ cho phép và thực tế không cần thiết tới vậy.</p>
+<p>Ví dụ, khi bạn cần nhập vào một bảng hai chiều kích thước <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span>, ta biết rằng cả <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> đều có thể lên tới <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span>. Tuy nhiên, khai báo mảng tĩnh <code>int a[1e5][1e5]</code> là không khả thi vì kích thước mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span></span></span></span> là quá to.</p>
+<p>Một trường hợp khác khá quen thuộc với các bạn: Các bạn cần lưu mảng danh sách kề của một đồ thị có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span> đỉnh và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span> cạnh. Ta biết rằng một đỉnh có thể kề với tối đa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> đỉnh khác, do đó nếu dùng mảng tĩnh ta phải khai báo <code>int adj[1e5][1e5]</code>, nhưng điều này một lần nữa không khả thi. Nhưng chúng ta biết rằng, thực tế chỉ có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span> cạnh, tức là tổng kích thước của danh sách kề ứng với các đỉnh là không quá <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span>, đó là lý do chúng ta sử dụng <code>vector&lt;int&gt; adj[1e5]</code>.</p>
+<p>Theo quan điểm của mình, việc tạo mảng động bằng con trỏ không cần thiết, do <code>vector</code> của C++ cũng khá tiện lợi. Hơn nữa, việc khai báo vector <strong>có kích thước cố định</strong> không khiến vector chậm hơn hoặc dùng nhiều bộ nhớ hơn mảng (chỉ việc <code>push_back</code> quá nhiền lần với những vector có kích thước nhỏ mới khiến vector bị chậm). Vì vậy, nếu bạn không thạo con trỏ, lời khuyên là hãy dùng vector.</p>
+<p>Để hiểu cách tạo mảng bằng con trỏ, bạn cần hiểu về nguyên lý hoạt động của mảng, và vì sao truy cập phần tử thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> của mảng lại mất độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>. Điều này nói chi tiết ra sẽ khá dài dòng và cũng hơi khó hiểu, vì vậy mình sẽ bỏ qua (các bạn khi lên đại học sẽ được học thêm về phần này, và mình cảnh báo trước, đây là phần rất rất khó. Bản thân mình ko đạt điểm tối đa bài kiểm tra môn lập trình cơ bản phần con trỏ).</p>
+<p>Nói vắn tắt, một mảng các số nguyên kiểu <code>int</code> có bản chất giống như một <strong>con trỏ</strong> trỏ vào <strong>phần tử đầu tiên</strong> của mảng. Tức là, nếu ta khai báo <code>int a[100]</code> thì biến  <code>a</code> có kiểu <code>int*</code> (dù <code>a[0]</code>, <code>a[1]</code>,... có kiểu là <code>int</code>). Do <code>a</code> là con trỏ kiểu <code>int*</code>, <code>*a</code> là một biến &quot;thông thường&quot; kiểu <code>int</code>, và vì <code>a</code> trỏ vào phần tử đầu tiên <code>a[0]</code>, <code>*a</code> và <code>a[0]</code> <strong>là cùng một biến</strong> (gán <code>*a = 4</code> và <code>a[0] = 4</code> là như nhau).</p>
+<p>Tương tự, do mảng hai chiều là <strong>mảng các mảng một chiều</strong>, mảng hai chiều giống như **con trỏ trỏ vào một con trỏ. Nếu ta khai báo <code>int b[100][100]</code>, biến <code>b</code> có kiểu <code>int**</code>.</p>
+<p>Để tạo ra mảng một chiều có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span> phần tử <code>int</code>, ta khai báo như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-15">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-15" class="hljs language-cpp"><code><span class="hljs-type">int</span> *a = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>[<span class="hljs-number">100</span>];
+</code></pre></div>
+</div>
+<p>Để tạo ra các mảng nhiều chiều, ý tưởng là ta sẽ tạo ra từng chiều một. Ví dụ dưới đây đọc vào 3 số m, n, p và tạo ra một mảng hai chiều kích thước <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> cùng một mảng ba chiều kích thước <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-16">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-16" class="hljs language-cpp"><code><span class="hljs-type">int</span> **array_2d, ***array_3d;
+<span class="hljs-type">int</span> m, n, p;
+cin &gt;&gt; m &gt;&gt; n &gt;&gt; p;
+
+array_2d = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span> *[m];
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++)
+    array_2d[i] = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>[n];
+
+array_3d = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span> **[m];
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) {
+    array_3d[i] = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span> *[n];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; j++)
+        array_3d[i][j] = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>[p];
+}
+</code></pre></div>
+</div>
+<p>Việc dùng vector để tạo mảng động được khuyến khích do sự dễ dàng và thuận tiện. Tuy nhiên, có hai ưu điểm của việc dùng mảng động bằng con trỏ: <strong>Tốn ít bộ nhớ</strong> và <strong>code ngắn gọn hơn.</strong></p>
+<p>Ví dụ, nếu ta cần một mảng 4 chiều kích thước <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>, có hai cách khai báo mà mình biết:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-17">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-17" class="hljs language-cpp"><code><span class="hljs-type">int</span> m = (<span class="hljs-type">int</span>)<span class="hljs-number">1e5</span>, n = (<span class="hljs-type">int</span>)<span class="hljs-number">1e2</span>;
+
+vector&lt;vector&lt;vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&gt;&gt; <span class="hljs-built_in">dynamic_vector</span>(
+    m, vector&lt;vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&gt;(n, vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;(<span class="hljs-number">2</span>, <span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(<span class="hljs-number">2</span>))));
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) {
+    dynamic_vector[i].<span class="hljs-built_in">resize</span>(n);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; j++) {
+        dynamic_vector[i][j].<span class="hljs-built_in">resize</span>(<span class="hljs-number">2</span>);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>; k &lt; <span class="hljs-number">2</span>; k++)
+            dynamic_vector[i][j][k].<span class="hljs-built_in">resize</span>(<span class="hljs-number">2</span>);
+    }
+}
+
+<span class="hljs-comment">/**OR**/</span>
+<span class="hljs-type">int</span> ****dynamic_array = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span> ***[m];
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) {
+    dynamic_array[i] = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span> **[n];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; j++) {
+        dynamic_array[i][j] = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span> *[<span class="hljs-number">2</span>];
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>; k &lt; <span class="hljs-number">2</span>; k++) {
+            dynamic_array[i][j][k] = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>[<span class="hljs-number">2</span>];
+        }
+    }
+}
+</code></pre></div>
+</div>
+<p>Một vector cần 24 bytes để lưu, còn một con trỏ chỉ cần 8 bytes. Ở mỗi cách, ta cần lưu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">30.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span> vector/con trỏ và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">7</span></span></span></span></span></span></span></span></span></span></span></span> biến <code>int</code>. Do đó dùng vector sẽ tốn <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">882.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span> bytes ~ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">841.5</span></span></span></span>MB, nhưng dùng con trỏ chỉ tốn ~400MB.</p>
+<p>Sau đây là hai lời khuyên cuối cùng về việc tạo mảng động:</p>
+<ul>
+<li>Bất kể sử dụng vector hay con trỏ để khai báo mảng động, bạn cố gắng <strong>chỉ tạo một chiều động</strong>, còn các chiều còn lại tĩnh.</li>
+<li>Trường hợp bắt buộc phải dùng mảng động nhiều chiều, dùng con trỏ sẽ tốt hơn vector.</li>
+</ul>
+<p>Giả sử bạn có một bài quy hoạch động 4 chiều với hàm qhđ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mclose">)</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7955em;vertical-align:-0.136em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span> chỉ là các giá trị <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> hoặc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Nếu đề bài ràng buộc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span>, ta biết rằng kích thước của ba chiều <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>, và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span> không quá <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span>. Do đó mình khuyên các bạn nên biểu diễn trạng thái dưới dạng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span> thay vì <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mclose">)</span></span></span></span> (đảo thứ tự các chiều):</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-18">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-18" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">define</span> MAX 100100</span>
+<span class="hljs-type">int</span> *f[<span class="hljs-number">2</span>][<span class="hljs-number">2</span>][MAX];
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> </span>{
+    <span class="hljs-type">int</span> m, n;
+    cin &gt;&gt; m &gt;&gt; n;
+    ...
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>; k &lt; <span class="hljs-number">2</span>; k++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> l = <span class="hljs-number">0</span>; l &lt; <span class="hljs-number">2</span>; l++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= m; i++)
+                f[k][l][i] = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>[n + <span class="hljs-number">1</span>]; <span class="hljs-comment">// note that 0 &lt;= j &lt;= n so the array size is n+1.</span>
+}
+</code></pre></div>
+</div>
+<h3 id="lenh-delete-de-giai-phong-bo-nho">Lệnh <em>delete</em> để giải phóng bộ nhớ</h3>
+<p><code>delete</code> là lệnh trái ngược với <code>new</code>. Nếu như <code>new</code> là lệnh dùng để &quot;xin&quot; bộ nhớ máy tính cho một biến mới, thì <code>delete</code> dùng để trả lại bộ nhớ biến này. Khi bạn gọi lệnh <code>new</code>: <code>int *p = new int</code> hay <code>int *arr = new int[100]</code>, bạn tiêu tốn một phần tài nguyên của máy tính để lưu các biến <code>int</code> được tạo thêm này. Đến lúc bạn không cần chúng nữa, bạn không muốn tiêu tốn tài nguyên, bạn gọi lệnh <code>delete p</code> hoặc <code>delete[] arr</code>. Khi đó, các biến bạn vừa &quot;xin&quot; thêm sẽ biến mất.</p>
+<p>Lệnh <code>delete</code> này rất thiết thực trong lập trình thực tế, do bạn không muốn sử dụng tài nguyên khi không cần thiết. Nhưng nhìn chung, bạn không cần <code>delete</code> trong lập trình thi đấu, do một khi đã <code>new</code> được thì nghĩa là bạn không bị quá giới hạn bộ nhớ cho phép.</p>
+<h2 id="c-cac-loi-thuong-gap-ve-con-tro">c. Các lỗi thường gặp về con trỏ</h2>
+<h3 id="sai-cu-phap">Sai cú pháp</h3>
+<p>Lỗi này bao gồm việc gõ thiếu hoặc thừa các dấu <code>*</code> hoặc các dấu <code>&amp;</code>. Trong một phép gán hoặc phép tính, nếu bạn chỉ gõ sai ở một trong hai vế, bạn sẽ có một phép gán <strong>không hợp lệ</strong> và trình biên dịch sẽ <strong>báo lỗi</strong>. Khi đó bạn biết mình mắc lỗi và phải sửa, nhưng việc sửa là không dễ dàng do các thông điệp báo lỗi của C++ trong trường hợp này thường khó hiểu. Lời khuyên khi gặp phải trường hợp này đó là bạn hãy nhìn kỹ lại hai vế xem kiểu dữ liệu ở hai vế có tương ứng nhau hay không:</p>
+<ul>
+<li>Nếu <code>a</code> là một biến &quot;thông thường&quot; kiểu <code>int</code>, <code>&amp;a</code> là một con trỏ kiểu <code>int*</code> và <code>*a</code> là một biểu thức vô nghĩa.</li>
+<li>Nếu <code>a</code> là một con trỏ kiểu <code>int*</code>, <code>*a</code> là một biến &quot;thông thường&quot; kiểu <code>int</code> và <code>&amp;a</code> là một con trỏ kiểu <code>int**</code>.</li>
+<li>Một phép gán chỉ hợp lệ khi kiểu dữ liệu của hai vế <strong>giống nhau</strong> (đều là <code>int</code> hay đều là <code>int*</code>).</li>
+</ul>
+<p>Tuy nhiên, có những trường hợp khó phát hiện hơn do lỗi sai <strong>không gây lỗi biên dịch</strong> (giống như các bệnh nhân nhiễm virus Corona nhưng không triệu chứng), vì vậy bạn phải thật cẩn thận. Giả sử ta có hai con trỏ <code>int *p</code> và <code>int *q</code>:</p>
+<ul>
+<li>Lệnh <code>printf(&quot;%d\n&quot;, p)</code> dù không gây lỗi biên dịch nhưng <strong>tạo ra cảnh báo</strong>. Để nhận được cảnh báo này, bạn cần <strong>bật chế độ -O2, -Wall và -Wextra</strong> trong Codeblocks/Dev-Cpp.</li>
+<li><code>cout &lt;&lt; p</code> thay vì <code>cout &lt;&lt; *p</code>: Lệnh không gây ra lỗi biên dịch hay cảnh báo.</li>
+<li><code>p &lt; q</code> thay vì <code>*p &lt; *q</code>: Lệnh không gây ra lỗi biên dịch hay cảnh báo.</li>
+<li><code>p = q</code> thay vì <code>*p = *q</code> hoặc ngược lại: Lệnh không gây ra lỗi biên dịch hay cảnh báo.</li>
+</ul>
+<h3 id="khai-bao-sai-cach">Khai báo sai cách</h3>
+<p>Để khai báo các biến &quot;thông thường&quot; cùng một kiểu, thay vì bạn khai báo <code>int a; int b; int c</code> bạn sẽ gộp lại thành <code>int a, b, c;</code>. Với con trỏ, để có 3 con trỏ trỏ vào các biến kiểu <code>int</code>, bạn cần khai báo là <code>int *a, *b, *c</code> (có dấu <code>*</code> trước <strong>mỗi</strong> biến), thay vì <code>int* a, b, c</code> hoặc <code>int *a, b, c</code>. Nếu bạn chỉ có một dấu <code>*</code>, chỉ biến <code>a</code> là con trỏ (kiểu <code>int*</code>), còn các biến <code>b</code> và <code>c</code> vẫn là biến &quot;thông thường&quot; kiểu <code>int</code>. Tất nhiên, bạn sẽ phát hiện lỗi này dễ dàng do trình biên dịch sẽ báo lỗi. Nhưng trình biên dịch chỉ báo lỗi ở dòng bạn gán/sử dụng con trỏ, còn dòng khai báo là chỗ bạn phải sửa thì trình biên dịch không bao giờ báo lỗi ở đây.</p>
+<p>Bởi thế, khi cần khai báo nhiều con trỏ cùng một lúc, bạn phải khai báo là <code>int *a, *b, *c</code>. Còn khi chỉ có một con trỏ (lúc khai báo biến hoặc khai báo tham số của hàm), bạn nên viết là <code>int *a</code> thay vì <code>int* a</code>. Thực lòng thì mình thích cách <code>int* a</code> hơn, và khi đi làm ở Google mình nhớ là mọi người cũng viết thế, bởi vì khi xét <code>int*</code> là một kiểu dữ liệu thì <code>int* a</code> là một cách viết rất trong sáng. Tuy nhiên mình không hiểu sao C++ lại không hiểu <code>int* a, b, c</code> là 3 con trỏ, mình thật sự thấy hơi vô lý ở đây.</p>
+<h3 id="con-tro-tro-lung-tung">Con trỏ trỏ lung tung</h3>
+<p>Lỗi này có triệu chứng là việc bạn bị <em>run-time-error</em>, do bạn truy cập vào vùng nhớ (biến &quot;thông thường&quot; được trỏ tới) của một con trỏ trỏ vào nơi &quot;lung tung&quot;, không xác định.</p>
+<p>Đây là lỗi hay gặp nhất, có ba lý do chính dẫn đến lỗi này:</p>
+<ul>
+<li>Chưa xét trường hợp con trỏ hiện tại là con trỏ NULL. Lỗi này đã được nói đến ở phần trên. Để khác phục, bạn cần xét cẩn thận từng trường hợp, khi gọi vào <code>*p</code> hay <code>p-&gt;</code>, bạn cần nghĩ xem liệu <code>p</code> có thể là <code>NULL</code> không. Nếu có, bạn cần thêm các lệnh <code>if</code> (ví dụ, <code>if (p != NULL) p-&gt;push_back(1)</code>) hay phép toán điều kiện (ví dụ, <code>cout &lt;&lt; (p == NULL ? 0 : *p)</code>).</li>
+<li>Chưa khởi tạo con trỏ trước khi truy cập. Chú ý, các con trỏ nếu được khai báo là <strong>biến cục bộ</strong> (khai báo trong hàm), nó <strong>không tự động khởi tạo là NULL</strong>. Do đó, nếu bạn kiểm tra điều kiện <code>p == NULL</code>, nó sai, nhưng khi truy cập vào <code>*p</code>, bạn vẫn bị chạy sinh lỗi như khi truy cập vào con trỏ NULL. Lời khuyên đưa ra: Giống như bất kỳ biến cục bộ nào khác, bạn phải khởi tạo trước khi sử dụng.</li>
+<li>Truy cập sau khi <code>delete</code>: Khi bạn xóa vùng nhớ của một con trỏ bằng <code>delete p</code> hoặc <code>delete[] arr</code>, các vùng nhớ tương ứng với các con trỏ bị xóa, nhưng con trỏ <strong>không được gán lại thành NULL</strong>. Khi đó, nếu bạn vô tình truy cập vào <code>*p</code> bạn vẫn bị chạy sinh lỗi, và kiểm tra <code>p == NULL</code> không giúp bạn tránh được lỗi này.</li>
+</ul>
+<h3 id="sizeof-khong-hoat-dong-voi-con-tro-va-mang-dong"><em>sizeof</em> không hoạt động với con trỏ và mảng động.</h3>
+<p>Các bạn đã biết, ta có thể dùng <code>memset</code> để khởi tạo một mảng với cú pháp thông thường: <code>memset(arr, ..., sizeof arr)</code>. Điều này đúng với mảng tĩnh các bạn hay dùng, nhưng với mảng động được tạo ra bởi thao tác <code>new</code>, bạn không thể dùng <code>sizeof</code> mà phải tự truyền kích cỡ thực của chúng.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-19">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-19" class="hljs language-cpp"><code><span class="hljs-type">int</span> m = <span class="hljs-number">100</span>, n = <span class="hljs-number">10000</span>;
+<span class="hljs-type">int</span> *int_array;
+int_array = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>[m];
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> *ll_array;
+ll_array = <span class="hljs-keyword">new</span> <span class="hljs-type">long</span> <span class="hljs-type">long</span>[n];
+
+<span class="hljs-comment">// INCORRECT</span>
+<span class="hljs-built_in">memset</span>(int_array, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span> int_array);
+<span class="hljs-built_in">memset</span>(ll_array, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span> ll_array);
+
+<span class="hljs-comment">// CORRECT</span>
+<span class="hljs-built_in">memset</span>(int_array, <span class="hljs-number">0</span>, m * <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));
+<span class="hljs-built_in">memset</span>(ll_array, <span class="hljs-number">0</span>, n * <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">long</span> <span class="hljs-type">long</span>));
+</code></pre></div>
+</div>
+<p>Tương tự, nếu một mảng được truyền vào một hàm, kể cả <strong>nếu mảng đó là mảng tĩnh</strong>, bạn không thể khởi tạo theo cách thông thường.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-20">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-20" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">define</span> MAX 100100</span>
+<span class="hljs-type">int</span> arr[MAX];
+
+<span class="hljs-comment">// INCORRECT</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">do_something_funny</span><span class="hljs-params">(<span class="hljs-type">int</span> arr[MAX])</span> </span>{ <span class="hljs-comment">// &quot;int arr[MAX]&quot;, &quot;int arr[]&quot; or &quot;int *arr&quot; are the same here</span>
+    <span class="hljs-built_in">memset</span>(arr, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span> arr);
+}
+
+<span class="hljs-comment">// CORRECT</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">do_something_funny</span><span class="hljs-params">(<span class="hljs-type">int</span> arr[MAX])</span> </span>{
+    <span class="hljs-built_in">memset</span>(arr, <span class="hljs-number">0</span>, MAX * <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));
+}
+</code></pre></div>
+</div>
+<p>Dù cách thứ hai trong phần trên là chính xác, mình khuyên các bạn không nên dùng. Tốt nhất là nếu <code>memset</code> thì không nên truyền mảng vào hàm</p>
+<h3 id="cac-con-tro-tro-khong-dung-thu-can-tro">Các con trỏ trỏ không đúng thứ cần trỏ.</h3>
+<p>Các bạn thử nghĩ xem hai đoạn code dưới đây khác nhau như thế nào. Sau khi nhận ra được sự khác biệt, bạn sẽ có cách khác phục cho riêng mình.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-21">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-21" class="hljs language-cpp"><code><span class="hljs-function">vector&lt;<span class="hljs-type">int</span> *&gt; <span class="hljs-title">v</span><span class="hljs-params">(<span class="hljs-number">10</span>)</span></span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++)
+    v[i] = <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>;
+</code></pre></div>
+</div>
+<p>và</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-22">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-22" class="hljs language-cpp"><code><span class="hljs-function">vector&lt;<span class="hljs-type">int</span> *&gt; <span class="hljs-title">v</span><span class="hljs-params">(<span class="hljs-number">10</span>, <span class="hljs-keyword">new</span> <span class="hljs-type">int</span>)</span></span>;
+</code></pre></div>
+</div>
+<h1 id="3-mot-so-ung-dung-cua-con-tro-trong-lap-trinh-thi-dau">3. Một số ứng dụng của con trỏ trong lập trình thi đấu</h1>
+<p>Phần này điểm qua một số cấu trúc dữ liệu và thuật toán mà việc dùng con trỏ cài đặt sẽ hữu ích. Tất nhiên, các bạn có thể &quot;né tránh&quot; con trỏ bằng nhiều cách cài đặt khác; nhưng bạn sẽ phải trả giá bằng một đoạn code rất xấu và lằng nhằng.</p>
+<h2 id="a-cay-tien-to-trie">a. Cây tiền tố (<em>trie</em>)</h2>
+<p>Ứng dụng phổ biến nhất của con trỏ là để biểu diễn các cấu trúc dữ liệu dạng cây. Ý tưởng chung là ta sẽ viết một <code>struct Node</code> để mô tả một nút trên cây. Khi ta vẽ một cây lên giấy, ta thường mô tả các quan hệ cha con bằng cách vẽ một đường có mũi tên nối từ cha xuống con. Nói cách khác, mũi tên này chỉ việc chả &quot;trỏ&quot; vào con. Việc biểu diễn các cấu trúc dữ liệu cây bằng con trỏ dựa trên ý tưởng này: Trong <code>struct Node</code>, ta có các trường để lưu các con trỏ <code>Node*</code> trỏ vào các con.</p>
+<p>Giả sử ta chỉ làm việc trên các xâu ký tự gồm các chữ cái latin in thường. Khi đó, trong <code>struct Node</code> cần có một mảng gồm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">26</span></span></span></span> phần tử có kiểu <code>Node *</code>, để lưu lại <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">26</span></span></span></span> con trỏ trỏ đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">26</span></span></span></span> con của một nút ứng với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">26</span></span></span></span> ký tự 'a' - 'z'.</p>
+<p>Ta xét bài toán ví dụ đơn giản: <em>Cho <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> xâu ký tự <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, tính tổng độ dài các tiền tố phân biệt của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> xâu kí tự này.</em></p>
+<p>Để làm được bài này, đầu tiên ta sẽ dựng cây tiền tố. Sau đó, với mỗi nút ta sẽ tính hai giá trị:</p>
+<ul>
+<li>Độ cao của nút này</li>
+<li>Tổng độ cao của các nút nằm trong cây con có gốc là nút này.</li>
+</ul>
+<p>Đoạn code mẫu:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-23">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-23" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> REP(i, n) for (int i = 0, _n = (n); i &lt; _n; i++)</span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> {
+    Node *child[<span class="hljs-number">26</span>];
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> high, totHigh;
+
+    <span class="hljs-built_in">Node</span>() {
+        high = totHigh = <span class="hljs-number">0</span>;
+        <span class="hljs-built_in">REP</span>(i, <span class="hljs-number">26</span>)
+        child[i] = <span class="hljs-literal">NULL</span>;
+    }
+};
+Node *root;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">addString</span><span class="hljs-params">(<span class="hljs-type">const</span> string &amp;s)</span> </span>{
+    Node *p = root;
+    <span class="hljs-built_in">REP</span>(i, s.<span class="hljs-built_in">size</span>()) {
+        <span class="hljs-keyword">if</span> (p-&gt;child[s[i] - <span class="hljs-string">&#x27;a&#x27;</span>] == <span class="hljs-literal">NULL</span>)
+            p-&gt;child[s[i] - <span class="hljs-string">&#x27;a&#x27;</span>] = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>();
+        p = p-&gt;child[s[i] - <span class="hljs-string">&#x27;a&#x27;</span>];
+        p-&gt;high = i + <span class="hljs-number">1</span>;
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(Node *p)</span> </span>{
+    p-&gt;totHigh = p-&gt;high;
+    <span class="hljs-built_in">REP</span>(i, <span class="hljs-number">26</span>)
+    <span class="hljs-keyword">if</span> (p-&gt;child[i] != <span class="hljs-literal">NULL</span>) {
+        <span class="hljs-built_in">dfs</span>(p-&gt;child[i]);
+        p-&gt;totHigh += p-&gt;child[i]-&gt;totHigh;
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> </span>{
+    <span class="hljs-type">int</span> n;
+    cin &gt;&gt; n;
+    root = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>();
+
+    <span class="hljs-built_in">REP</span>(love, n) {
+        string s;
+        cin &gt;&gt; s;
+        <span class="hljs-built_in">addString</span>(s);
+    }
+
+    <span class="hljs-built_in">dfs</span>(root);
+    cout &lt;&lt; root-&gt;totHigh &lt;&lt; endl;
+}
+</code></pre></div>
+</div>
+<p>Đoạn code trên có ba phần chính:</p>
+<ul>
+<li>Phần mô tả <code>struct Node</code>: Ở đây, ta thấy trong Node lưu lại một mảng <code>Node *child[26]</code> là mảng con trỏ trỏ vào các con như đã nói ở trên. Ngoài ra, ta còn dùng thêm biến <code>high</code> để lưu lại độ cao của cây và <code>totHigh</code> để lưu lại tổng độ cao của tất cả các nút trong cây con. Đoạn code trong <code>Node() { ... }</code> được gọi là <em>constructor</em>, giúp ta khởi tạo mảng child bằng NULL.</li>
+<li>Hàm <code>addString(string s)</code>: Dùng để thêm một xâu ký tự vào cây trie. Trong hàm này ta có một con trỏ <code>Node *p</code>. Ban đầu con trỏ trỏ vào gốc cây. Ta lần lượt duyệt qua các kí tự của xâu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span>, mỗi kí tự duyệt qua ta &quot;đi&quot; xuống một bước trên cây, duy trì sao cho con trỏ <code>p</code> luôn trỏ vào nút ứng với tiền tố kết thúc bởi kí tự đang xét. Lệnh <code>if (p-&gt;child[...] == NULL) p-&gt;child[...] = new Node()</code> có nghĩa là <em>nếu nút cần đi tới chưa tồn tại trên cây, ta phải tạo ra nút đó</em>. Lệnh <code>p = p-&gt;child[...]</code> chính là ta đã &quot;nhảy&quot; một bước xuống lớp xâu hơn của cây.</li>
+<li>Hàm <code>dfs</code> làm quá trình DFS và tính các giá trị. Hàm này có logic giống hệt DFS trên cây bình thường. Chỉ khác rằng, mọi khi bạn đánh số các nút từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> tới <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>, do đó ta có hàm <code>void dfs(int u)</code>. Còn ở đây ta không đánh số mà dùng con trỏ, do đó ta dùng <code>void dfs(Node *p)</code>.</li>
+</ul>
+<p>Các lỗi hay mắc khi cài đặt trie:</p>
+<ul>
+<li>Thiếu constructor trong <code>struct Node</code>: Nếu không có constructor khởi tạo mảng <code>Node *child[26]</code> bằng NULL, các con trỏ <strong>không mang giá trị NULL</strong> và do đó bạn <strong>sẽ bị run-time error</strong>.</li>
+<li>Quên khởi tạo gốc cây <code>root = new Node()</code> (dòng thứ 2 ở hàm <code>main</code>). Nếu thiếu dòng này, bạn <strong>chắc chắn bị run-time error</strong> do cây của bạn chưa có gốc thì chưa thể thêm các nút khác được.</li>
+<li>Viết sai hàm <code>addString</code>. Sẽ có nhiều bạn khi mới code sẽ bị sai nhu dưới đây. Các bạn thử đoán xem lỗi sai là gì:</li>
+</ul>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-24">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-24" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">addString</span><span class="hljs-params">(<span class="hljs-type">const</span> string &amp;s)</span> </span>{
+    Node *p = root;
+    <span class="hljs-built_in">REP</span>(i, s.<span class="hljs-built_in">size</span>()) {
+        p = p-&gt;child[s[i] - <span class="hljs-string">&#x27;a&#x27;</span>];
+        <span class="hljs-keyword">if</span> (p == <span class="hljs-literal">NULL</span>)
+            p = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>();
+        p-&gt;high = i + <span class="hljs-number">1</span>;
+    }
+}
+</code></pre></div>
+</div>
+<p>Một số bài tập dùng trie cho các bạn luyện tập:</p>
+<ul>
+<li><a class="external-link" data-external="true" href="https://code.google.com/codejam/contest/3014486/dashboard#s=p3">Trie Sharding, Google Code Jam 2014 round 2, problem D</a>. Xem code tại <a class="external-link" data-external="true" href="https://ideone.com/EwHSOF">đây</a></li>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/contest/965/problem/E">Short Code, CF 476 div.2, problem E</a>. Xem code tại <a class="external-link" data-external="true" href="https://codeforces.com/contest/965/submission/37609430">đây</a></li>
+<li><a class="external-link" data-external="true" href="https://atcoder.jp/contests/code-festival-2016-qualb/tasks/codefestival_2016_qualB_e">Lexicographical Disorder, AtCoder - CODE FESTIVAL 2016 round B, problem E</a>. Xem code tại <a class="external-link" data-external="true" href="https://ideone.com/46ONEE">đây</a></li>
+</ul>
+<h2 id="b-ky-thuat-gop-set-tren-cay">b. Kỹ thuật gộp set trên cây</h2>
+<h2 id="c-persistent-segment-tree">c. Persistent Segment Tree</h2>
+<p>Sử dụng con trỏ để cài đặt Persistent Segment Tree khá phổ biến, do đây là một loại cây nhị phân mà bạn cần cài đặt nhiều &quot;phiên bản&quot; khác nhau. Do việc cài đặt rất phức tạp, mình chỉ cho các bạn xem code chứ không thể phân tích chi tiết được. Khi đọc code của mình, bạn chỉ cần đọc phần <code>class PersistentSegmentTree</code>. Các phần còn lại không liên quan trực tiếp đến CTDL, chỉ là để giải bài toán.</p>
+<p>Bài tập liên quan:</p>
+<ul>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/contest/707/problem/D">Persistent Bookcase, CF 368 Div.2, problem D</a>. Xem code tại <a class="external-link" data-external="true" href="https://codeforces.com/contest/707/submission/19992150">đây</a></li>
+<li><a class="external-link" data-external="true" href="https://hanoi18.kattis.com/problems/lazylearner">Lazy Learner, The 2018 ICPC Hanoi Regional Contest, problem L</a>.</li>
+</ul>
+<h2 id="d-balanced-binary-search-tree-red-black-tree-avl-splay-tree">d. Balanced Binary Search Tree (Red-black Tree, AVL, Splay Tree...)</h2>
+
+  </article>
+</body>
+</html>

@@ -1,0 +1,101 @@
+{
+  "subjectId": "math",
+  "categories": [
+    {
+      "id": "math-thcs-geometry",
+      "name": "Hình học & Đo lường",
+      "groupName": "Toán THCS (Lớp 6–9)",
+      "sortOrder": 1,
+      "iconKey": "pentagon"
+    },
+    {
+      "id": "math-thcs-algebra",
+      "name": "Số học & Đại số cơ bản",
+      "groupName": "Toán THCS (Lớp 6–9)",
+      "sortOrder": 2,
+      "iconKey": "calculate"
+    },
+    {
+      "id": "math-thpt-algebra-trig",
+      "name": "Logarit, Lượng giác & Số phức",
+      "groupName": "Toán THPT (Lớp 10–12)",
+      "sortOrder": 3,
+      "iconKey": "functions"
+    },
+    {
+      "id": "math-thpt-calculus-prob",
+      "name": "Giải tích & Xác suất",
+      "groupName": "Toán THPT (Lớp 10–12)",
+      "sortOrder": 4,
+      "iconKey": "show_chart"
+    },
+    {
+      "id": "math-uni-calculus",
+      "name": "Giải tích Đại học",
+      "groupName": "Toán Đại học",
+      "sortOrder": 5,
+      "iconKey": "show_chart"
+    },
+    {
+      "id": "math-uni-linear-algebra",
+      "name": "Đại số Tuyến tính & Nhóm",
+      "groupName": "Toán Đại học",
+      "sortOrder": 6,
+      "iconKey": "grid_on"
+    },
+    {
+      "id": "math-uni-analysis-discrete",
+      "name": "Fourier, Đồ thị & Thống kê",
+      "groupName": "Toán Đại học",
+      "sortOrder": 7,
+      "iconKey": "waves"
+    }
+  ],
+  "roadmapSections": [
+    {
+      "id": "math-stage-thcs",
+      "title": "Chặng 1: Nền tảng THCS (Lớp 6–9)",
+      "subtitle": "Từ dây thừng sông Nile, bóng Kim tự tháp đến sự ra đời của Đại số & Số nguyên tố",
+      "sortOrder": 1,
+      "articleSlugs": [
+        "math/thcs/pythagorean-theorem",
+        "math/thcs/thales-and-similar-triangles",
+        "math/thcs/pi-and-archimedes",
+        "math/thcs/euclid-and-prime-numbers",
+        "math/thcs/al-khwarizmi-and-algebra"
+      ]
+    },
+    {
+      "id": "math-stage-thpt",
+      "title": "Chặng 2: Tư duy THPT (Lớp 10–12)",
+      "subtitle": "Logarit, lượng giác bầu trời, số phức, giải tích Newton–Leibniz & xác suất Bayes",
+      "sortOrder": 2,
+      "articleSlugs": [
+        "math/thpt/logarithms-and-napier",
+        "math/thpt/trigonometry-and-astronomy",
+        "math/thpt/complex-numbers-and-cardano",
+        "math/thpt/limits-and-continuity",
+        "math/thpt/calculus-newton-leibniz",
+        "math/thpt/derivatives-and-optimization",
+        "math/thpt/integrals-and-techniques",
+        "math/thpt/probability-pascal-fermat-bayes"
+      ]
+    },
+    {
+      "id": "math-stage-university",
+      "title": "Chặng 3: Khám phá Đại học",
+      "subtitle": "Giải tích đại học, không gian vector, đối xứng Galois, sóng Fourier, đồ thị Euler & đường cong hình chuông",
+      "sortOrder": 3,
+      "articleSlugs": [
+        "math/university/taylor-series-and-approximations",
+        "math/university/multivariable-calculus-gradients",
+        "math/university/differential-equations-modeling",
+        "math/university/linear-algebra-matrices-eigenvalues",
+        "math/university/group-theory-galois",
+        "math/university/fourier-analysis",
+        "math/university/graph-theory-euler-konigsberg",
+        "math/university/central-limit-theorem-and-normal-distribution"
+      ]
+    }
+  ]
+}

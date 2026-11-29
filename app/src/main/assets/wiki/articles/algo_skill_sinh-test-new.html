@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Kỹ thuật sinh test, tự kiểm tra code</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="ky-thuat-sinh-test-tu-kiem-tra-code">Kỹ thuật sinh test, tự kiểm tra code</h1>
+<p><strong>Người viết:</strong></p>
+<ul>
+<li>Nguyễn Quang Minh - Michigan State University.</li>
+</ul>
+<p><strong>Reviewer:</strong></p>
+<ul>
+<li>Lê Minh Hoàng - Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM.</li>
+<li>Võ Đức Đoàn - THPT Chuyên Nguyễn Tất Thành, Quảng Ngãi.</li>
+<li>Nguyễn Tiến Mạnh - Đại học Bách khoa Hà Nội.</li>
+<li>Nguyễn Tấn Minh - Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM.</li>
+</ul>
+<h2 id="gioi-thieu">Giới thiệu</h2>
+<p>Khi làm bài, mình chắc hẳn ai trong chúng ta cũng thích những việc như nghĩ thuật toán, biến thuật toán mà mình vừa nghĩ ra thành hiện thực (code). Tuy nhiên, một việc cũng quan trọng không kém, thậm chí là quan trọng hơn nhiều trong những kì thi offline (thí sinh chỉ được nộp đúng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> lần khi hết giờ, chẳng hạn như VOI), đó chính là sinh test.</p>
+<p>Bài viết này sẽ giúp các bạn biết được những bước cơ bản của việc sinh test.</p>
+<h2 id="vi-sao-lai-can-sinh-test">Vì sao lại cần sinh test</h2>
+<p>Khi đi thi một kì thi offline, các bạn không thể tránh được những sai sót trong lúc làm bài. Một vài test được đưa ra trong đề bài hay do bạn tự nghĩ ra chưa chắc đã có thể giúp bản thân phát hiện ra được tất cả những lỗi sai này. Việc sinh test có thể giúp bạn phát hiện ra những lỗi chính trong code của mình, và từ đó đảm bảo một số điểm tốt.</p>
+<p>Việc sinh test còn có thể giúp các bạn rất nhiều trong những kì thi online. Khi thi những kì thi này, tuy biết được điểm số bài làm của mình, nhưng các bạn cũng không hề biết được test sai, lý do sai, v.v. Việc sinh test khi đó là vô cùng cấp thiết.</p>
+<p>Một tác dụng khác của sinh test là kiểm tra thời gian chạy của code với trường hợp xấu nhất. Với việc sinh test, bạn không chỉ biết đuợc thời gian chạy của code, mà cũng có thể đo lường thời gian chạy của một số đoạn code để có thể tập trung vào cải tiến những phần code chiếm phần lớn thời gian, không gian cho phép.</p>
+<p>Thoạt nhìn thì có vẻ việc sinh test khá tốn thời gian. Tuy nhiên, khi đã quen với việc sinh test thì việc sinh test sẽ chỉ mất <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span> phút - một cái giá quá hời với những lợi ích mà việc này mang lại.</p>
+<h2 id="trinh-cham-va-nhung-thanh-phan-thuong-thay">Trình chấm và những thành phần thường thấy</h2>
+<p><strong>Lưu ý</strong>:</p>
+<ul>
+<li>Trình chấm được nêu ra trong bài viết này chạy trên Windows. Với những hệ điều hành khác, một số câu lệnh để chạy các file sẽ cần thay đổi.</li>
+<li>Các dấu <code>*</code> trong file input / output chỉ tên bài. Chẳng hạn như khi tên bài là <code>ship</code> thì tên file input sẽ là <code>ship.inp</code>.</li>
+</ul>
+<p>Khái niệm:</p>
+<ul>
+<li>&quot;Sinh test&quot;: việc tạo ra những bộ input ngẫu nhiên dựa vào các điều kiện mong muốn của bạn.</li>
+</ul>
+<p>Ta có một số phần chính của một trình chấm:</p>
+<h3 id="code-trau">Code &quot;trâu&quot;</h3>
+<p>Là code đơn giản nhất có thể và không quan trọng độ phức tạp mà có đáp án đúng hoặc thỏa mãn điều kiện đề bài. Khi đi thi bất kì một cuộc thi nào, code &quot;trâu&quot; nên là việc bạn làm đầu tiên. Thậm chí trong những kì thi online, sẽ có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> subtask đầu để các bạn có thể kiểm tra ngay code trâu cũng như việc bạn đã hiểu đề chưa (cũng như kiếm một chút điểm để có thể tự tin hơn). Ta quy ước code &quot;trâu&quot; có input là <code>*.inp</code> và output là <code>*.ans</code>.</p>
+<h3 id="code-chuan">Code &quot;chuẩn&quot;</h3>
+<p>Là code hiện tại mà các bạn muốn kiểm tra. Ta quy ước code &quot;chuẩn&quot; có input là <code>*.inp</code> và output là <code>*.out</code>.</p>
+<h3 id="code-sinh-test">Code &quot;Sinh test&quot;</h3>
+<p>Chương trình này sẽ làm những việc sau:</p>
+<ul>
+<li>Tạo ra input (các bạn có thể sử dụng <code>mt19937</code> - hàm random phổ biến nhất hiện tại), và đưa vào trong file <code>*.inp</code>.</li>
+<li>Chạy code &quot;trâu&quot; và code &quot;chuẩn&quot; để có được file <code>*.out</code> và <code>*.ans</code>.</li>
+<li>Kiểm tra xem file <code>*.out</code> có thỏa mãn điều kiện đề bài không (thường là kiểm tra xem file <code>*.out</code> và <code>*.ans</code> giống nhau không)</li>
+<li>Nếu file <code>*.out</code> không thỏa mãn, dừng code ngay lập tức để có được test sai.</li>
+</ul>
+<p>Trình chấm là bộ chương trình giúp các bạn &quot;sinh test&quot;, và bao gồm code &quot;trâu&quot;, code &quot;chuẩn&quot;, và code &quot;sinh test&quot;.</p>
+<h2 id="su-dung-cac-ham-random-de-sinh-test">Sử dụng các hàm random để sinh test</h2>
+<p>Trong C++ có một số thư viện / hàm giúp chúng ta tạo ra các số random như <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">rand</span></span><span class="mopen">(</span><span class="mclose">)</span></span></span></span> hay <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">mt19937</span></span></span></span></span>. Mình khuyên các bạn sử dụng thư viện <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">mt19937</span></span></span></span></span> để có thể sinh những số lớn.</p>
+<p>Có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> cách chính để sử dụng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">mt19937</span></span></span></span></span> trong sinh test:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp has-line-numbers"><code><span class="line-num" aria-hidden="true">1</span><span class="hljs-comment">// Trong code gen để debug, các bạn có thể giữ nguyên seed</span>
+<span class="line-num" aria-hidden="true">2</span><span class="hljs-comment">// để đảm bảo lần nào generator cũng generate ra những test giống nhau.</span>
+<span class="line-num" aria-hidden="true">3</span><span class="hljs-comment">// Như vậy, các bạn đảm bảo rằng code của mình thỏa mãn tất cả những test từng sai</span>
+<span class="line-num" aria-hidden="true">4</span><span class="hljs-function">mt19937 <span class="hljs-title">rng</span><span class="hljs-params">(<span class="hljs-number">7405</span>)</span></span>;
+<span class="line-num" aria-hidden="true">5</span>
+<span class="line-num" aria-hidden="true">6</span><span class="hljs-comment">// Còn nếu các bạn muổn random hoàn toàn (để check lại</span>
+<span class="line-num" aria-hidden="true">7</span><span class="hljs-comment">// lần cuối chẳng hạn) có thể dùng</span>
+<span class="line-num" aria-hidden="true">8</span><span class="hljs-function">mt19937 <span class="hljs-title">rng2</span><span class="hljs-params">(chrono::steady_clock::now().time_since_epoch().count())</span></span>;</code></pre></div>
+</div>
+<h2 id="kiem-thu-thoi-gian-khong-gian-cua-code">Kiểm thử thời gian, không gian của code</h2>
+<p>Như mình đã đề cập ở trên, việc sinh test cũng có thể đuợc sử dụng để kiểm tra cũng như đảm bảo thời gian code chạy. Chẳng hạn như trong một kì thi offline, bạn code một thuật có độ phức tạp là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1484em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8984em;"><span style="top:-3.1473em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">200000</span></span></span></span>, tuy so sánh với test trâu đã đúng nhưng vẫn là khá sát với TL (thường là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>s).</p>
+<p>Để test code, ta chỉ cần chỉnh limit các biến trong test lên mức tối đa mà đề bài cho, cũng như bỏ code trâu (vì nếu để lại sẽ chạy rất lâu). Ngoài ra, để kiểm tra xem code chạy chính xác mất bao lâu trong một test, ta có thể sử dụng hàm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">clock</span></span><span class="mopen">(</span><span class="mclose">)</span></span></span></span> như sau:</p>
+<details>
+<summary>Spoiler</summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-cpp has-line-numbers"><code><span class="line-num" aria-hidden="true">1</span><span class="hljs-type">double</span> time_before = (<span class="hljs-type">double</span>)<span class="hljs-built_in">clock</span>() / (<span class="hljs-type">double</span>)CLOCKS_PER_SEC;
+<span class="line-num" aria-hidden="true">2</span><span class="hljs-built_in">system</span>((<span class="hljs-string">&quot;.\\&quot;</span> + NAME + <span class="hljs-string">&quot;.exe&quot;</span>).<span class="hljs-built_in">c_str</span>());
+<span class="line-num" aria-hidden="true">3</span><span class="hljs-type">double</span> time_after = (<span class="hljs-type">double</span>)<span class="hljs-built_in">clock</span>() / (<span class="hljs-type">double</span>)CLOCKS_PER_SEC;
+<span class="line-num" aria-hidden="true">4</span>cout &lt;&lt; <span class="hljs-string">&quot;TEST &quot;</span> &lt;&lt; itest &lt;&lt; <span class="hljs-string">&quot; time: &quot;</span> &lt;&lt; fixed &lt;&lt; <span class="hljs-built_in">setprecision</span>(<span class="hljs-number">10</span>) &lt;&lt; (time_after - time_before) &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;</code></pre></div>
+</div>
+</details>
+<p>Lưu ý: Hàm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">clock</span></span><span class="mopen">(</span><span class="mclose">)</span></span></span></span> trả về số tick kể từ lúc code bắt đầu chạy đến thời điểm được gọi. Do đó, để biết được số giây đã trôi qua, ta chia <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">clock</span></span><span class="mopen">(</span><span class="mclose">)</span></span></span></span> cho <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7063em;vertical-align:-0.0951em;"></span><span class="mord text"><span class="mord texttt">CLOCKS_PER_SEC</span></span></span></span></span> -- số tick trên giây.</p>
+<h2 id="vi-du-ve-mot-trinh-cham">Ví dụ về một trình chấm</h2>
+<p>Chúng ta sẽ lấy bài Comnet - bài <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> VOI <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2021</span></span></span></span>. Link đề bài tại <a class="external-link" data-external="true" href="https://oj.vnoi.info/problem/voi21_comnet">đây</a></p>
+<p>Code chính (code ta muốn kiểm tra):</p>
+<details>
+  <summary>Code tham khảo</summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-cpp has-line-numbers"><code><span class="line-num" aria-hidden="true">1</span><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="line-num" aria-hidden="true">2</span><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="line-num" aria-hidden="true">3</span>
+<span class="line-num" aria-hidden="true">4</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="line-num" aria-hidden="true">5</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> fi first</span>
+<span class="line-num" aria-hidden="true">6</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> se second</span>
+<span class="line-num" aria-hidden="true">7</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> pb push_back</span>
+<span class="line-num" aria-hidden="true">8</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> mp make_pair</span>
+<span class="line-num" aria-hidden="true">9</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> foru(i, l, r) for (int i = l; i &lt;= r; i++)</span>
+<span class="line-num" aria-hidden="true">10</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> ford(i, r, l) for (int i = r; i &gt;= l; i--)</span>
+<span class="line-num" aria-hidden="true">11</span>
+<span class="line-num" aria-hidden="true">12</span><span class="hljs-keyword">typedef</span> pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; ii;
+<span class="line-num" aria-hidden="true">13</span><span class="hljs-keyword">typedef</span> pair&lt;ii, <span class="hljs-type">int</span>&gt; iii;
+<span class="line-num" aria-hidden="true">14</span><span class="hljs-keyword">typedef</span> pair&lt;ii, ii&gt; iiii;
+<span class="line-num" aria-hidden="true">15</span>
+<span class="line-num" aria-hidden="true">16</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">1e3</span> + <span class="hljs-number">5</span>;
+<span class="line-num" aria-hidden="true">17</span>
+<span class="line-num" aria-hidden="true">18</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> oo = <span class="hljs-number">1e18</span> + <span class="hljs-number">7</span>, mod = <span class="hljs-number">1e9</span> + <span class="hljs-number">7</span>;
+<span class="line-num" aria-hidden="true">19</span>
+<span class="line-num" aria-hidden="true">20</span><span class="hljs-type">int</span> n, k, a, b;
+<span class="line-num" aria-hidden="true">21</span>vector&lt;<span class="hljs-type">int</span>&gt; Adj[N];
+<span class="line-num" aria-hidden="true">22</span>
+<span class="line-num" aria-hidden="true">23</span><span class="hljs-type">int</span> dp[N][N][<span class="hljs-number">5</span>], f[N][<span class="hljs-number">5</span>];
+<span class="line-num" aria-hidden="true">24</span>
+<span class="line-num" aria-hidden="true">25</span><span class="hljs-type">int</span> sz[N], ans;
+<span class="line-num" aria-hidden="true">26</span>
+<span class="line-num" aria-hidden="true">27</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p)</span> </span>{
+<span class="line-num" aria-hidden="true">28</span>    <span class="hljs-type">bool</span> ck = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">29</span>    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : Adj[u]) {
+<span class="line-num" aria-hidden="true">30</span>        <span class="hljs-keyword">if</span> (v == p)
+<span class="line-num" aria-hidden="true">31</span>            <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">32</span>        <span class="hljs-built_in">dfs</span>(v, u);
+<span class="line-num" aria-hidden="true">33</span>        ck = <span class="hljs-number">1</span>;
+<span class="line-num" aria-hidden="true">34</span>    }
+<span class="line-num" aria-hidden="true">35</span>    dp[u][<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] = dp[u][<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+<span class="line-num" aria-hidden="true">36</span>    <span class="hljs-keyword">if</span> (!ck) {
+<span class="line-num" aria-hidden="true">37</span>        <span class="hljs-keyword">return</span>;
+<span class="line-num" aria-hidden="true">38</span>    }
+<span class="line-num" aria-hidden="true">39</span>    sz[u] = <span class="hljs-number">1</span>;
+<span class="line-num" aria-hidden="true">40</span>    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : Adj[u]) {
+<span class="line-num" aria-hidden="true">41</span>        <span class="hljs-keyword">if</span> (v == p)
+<span class="line-num" aria-hidden="true">42</span>            <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">43</span>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= sz[u]; i++) {
+<span class="line-num" aria-hidden="true">44</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt;= k; j++) {
+<span class="line-num" aria-hidden="true">45</span>                f[i][j] = dp[u][i][j];
+<span class="line-num" aria-hidden="true">46</span>                dp[u][i][j] = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">47</span>            }
+<span class="line-num" aria-hidden="true">48</span>        }
+<span class="line-num" aria-hidden="true">49</span>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= sz[u]; i++) {
+<span class="line-num" aria-hidden="true">50</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt;= sz[v]; j++) {
+<span class="line-num" aria-hidden="true">51</span>                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> num1 = <span class="hljs-number">0</span>; num1 &lt;= k; num1++) {
+<span class="line-num" aria-hidden="true">52</span>                    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> num2 = <span class="hljs-number">0</span>; num2 &lt;= k; num2++) {
+<span class="line-num" aria-hidden="true">53</span>                        <span class="hljs-keyword">if</span> (num2 + num1 &gt; k)
+<span class="line-num" aria-hidden="true">54</span>                            <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">55</span>                        dp[u][i + j + (num2 &gt; <span class="hljs-number">0</span>)][num1 + num2] += f[i][num1] * dp[v][j][num2];
+<span class="line-num" aria-hidden="true">56</span>                    }
+<span class="line-num" aria-hidden="true">57</span>                }
+<span class="line-num" aria-hidden="true">58</span>            }
+<span class="line-num" aria-hidden="true">59</span>        }
+<span class="line-num" aria-hidden="true">60</span>        sz[u] += sz[v];
+<span class="line-num" aria-hidden="true">61</span>    }
+<span class="line-num" aria-hidden="true">62</span>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = a; i &lt;= b; i++) {
+<span class="line-num" aria-hidden="true">63</span>        ans += dp[u][i][k];
+<span class="line-num" aria-hidden="true">64</span>        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : Adj[u]) {
+<span class="line-num" aria-hidden="true">65</span>            <span class="hljs-keyword">if</span> (v == p)
+<span class="line-num" aria-hidden="true">66</span>                <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">67</span>            ans -= dp[v][i - <span class="hljs-number">1</span>][k];
+<span class="line-num" aria-hidden="true">68</span>        }
+<span class="line-num" aria-hidden="true">69</span>    }
+<span class="line-num" aria-hidden="true">70</span>}
+<span class="line-num" aria-hidden="true">71</span>
+<span class="line-num" aria-hidden="true">72</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">process</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">73</span>    cin &gt;&gt; n &gt;&gt; k &gt;&gt; a &gt;&gt; b;
+<span class="line-num" aria-hidden="true">74</span>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) {
+<span class="line-num" aria-hidden="true">75</span>        <span class="hljs-type">int</span> x, y;
+<span class="line-num" aria-hidden="true">76</span>        cin &gt;&gt; x &gt;&gt; y;
+<span class="line-num" aria-hidden="true">77</span>        Adj[x].<span class="hljs-built_in">pb</span>(y), Adj[y].<span class="hljs-built_in">pb</span>(x);
+<span class="line-num" aria-hidden="true">78</span>    }
+<span class="line-num" aria-hidden="true">79</span>    <span class="hljs-built_in">dfs</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+<span class="line-num" aria-hidden="true">80</span>    cout &lt;&lt; ans &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+<span class="line-num" aria-hidden="true">81</span>}
+<span class="line-num" aria-hidden="true">82</span>
+<span class="line-num" aria-hidden="true">83</span><span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">84</span>    ios_base::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-number">0</span>);
+<span class="line-num" aria-hidden="true">85</span>    <span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;comnet.inp&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>, stdin);
+<span class="line-num" aria-hidden="true">86</span>    <span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;comnet.out&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>, stdout);
+<span class="line-num" aria-hidden="true">87</span>    <span class="hljs-built_in">process</span>();
+<span class="line-num" aria-hidden="true">88</span>}</code></pre></div>
+</div>
+</details>
+<p>Code &quot;trâu&quot;:</p>
+<details>
+  <summary>Code tham khảo</summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-cpp has-line-numbers"><code><span class="line-num" aria-hidden="true">1</span><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="line-num" aria-hidden="true">2</span><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="line-num" aria-hidden="true">3</span>
+<span class="line-num" aria-hidden="true">4</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="line-num" aria-hidden="true">5</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> fi first</span>
+<span class="line-num" aria-hidden="true">6</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> se second</span>
+<span class="line-num" aria-hidden="true">7</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> pb push_back</span>
+<span class="line-num" aria-hidden="true">8</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> mp make_pair</span>
+<span class="line-num" aria-hidden="true">9</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> foru(i, l, r) for (int i = l; i &lt;= r; i++)</span>
+<span class="line-num" aria-hidden="true">10</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> ford(i, r, l) for (int i = r; i &gt;= l; i--)</span>
+<span class="line-num" aria-hidden="true">11</span>
+<span class="line-num" aria-hidden="true">12</span><span class="hljs-keyword">typedef</span> pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; ii;
+<span class="line-num" aria-hidden="true">13</span><span class="hljs-keyword">typedef</span> pair&lt;ii, <span class="hljs-type">int</span>&gt; iii;
+<span class="line-num" aria-hidden="true">14</span><span class="hljs-keyword">typedef</span> pair&lt;ii, ii&gt; iiii;
+<span class="line-num" aria-hidden="true">15</span>
+<span class="line-num" aria-hidden="true">16</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">2e3</span> + <span class="hljs-number">5</span>;
+<span class="line-num" aria-hidden="true">17</span>
+<span class="line-num" aria-hidden="true">18</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> oo = <span class="hljs-number">1e18</span> + <span class="hljs-number">7</span>, mod = <span class="hljs-number">1e9</span> + <span class="hljs-number">7</span>;
+<span class="line-num" aria-hidden="true">19</span>
+<span class="line-num" aria-hidden="true">20</span><span class="hljs-type">int</span> n, k, a, b;
+<span class="line-num" aria-hidden="true">21</span>
+<span class="line-num" aria-hidden="true">22</span><span class="hljs-type">int</span> lca[N][N];
+<span class="line-num" aria-hidden="true">23</span>
+<span class="line-num" aria-hidden="true">24</span>vector&lt;<span class="hljs-type">int</span>&gt; nodes[N];
+<span class="line-num" aria-hidden="true">25</span>vector&lt;<span class="hljs-type">int</span>&gt; Adj[N];
+<span class="line-num" aria-hidden="true">26</span>
+<span class="line-num" aria-hidden="true">27</span><span class="hljs-type">int</span> root;
+<span class="line-num" aria-hidden="true">28</span>
+<span class="line-num" aria-hidden="true">29</span><span class="hljs-type">int</span> d[N];
+<span class="line-num" aria-hidden="true">30</span>
+<span class="line-num" aria-hidden="true">31</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs_small</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p)</span> </span>{
+<span class="line-num" aria-hidden="true">32</span>    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : Adj[u]) {
+<span class="line-num" aria-hidden="true">33</span>        <span class="hljs-keyword">if</span> (v == p)
+<span class="line-num" aria-hidden="true">34</span>            <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">35</span>        d[v] = d[u] + <span class="hljs-number">1</span>;
+<span class="line-num" aria-hidden="true">36</span>        <span class="hljs-built_in">dfs_small</span>(v, u);
+<span class="line-num" aria-hidden="true">37</span>    }
+<span class="line-num" aria-hidden="true">38</span>}
+<span class="line-num" aria-hidden="true">39</span>
+<span class="line-num" aria-hidden="true">40</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p)</span> </span>{
+<span class="line-num" aria-hidden="true">41</span>    <span class="hljs-keyword">if</span> (u &gt;= root)
+<span class="line-num" aria-hidden="true">42</span>        nodes[u].<span class="hljs-built_in">pb</span>(u);
+<span class="line-num" aria-hidden="true">43</span>    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : Adj[u]) {
+<span class="line-num" aria-hidden="true">44</span>        <span class="hljs-keyword">if</span> (v == p)
+<span class="line-num" aria-hidden="true">45</span>            <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">46</span>        d[v] = d[u] + <span class="hljs-number">1</span>;
+<span class="line-num" aria-hidden="true">47</span>        <span class="hljs-built_in">dfs</span>(v, u);
+<span class="line-num" aria-hidden="true">48</span>    }
+<span class="line-num" aria-hidden="true">49</span>    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : Adj[u]) {
+<span class="line-num" aria-hidden="true">50</span>        <span class="hljs-keyword">if</span> (v == p)
+<span class="line-num" aria-hidden="true">51</span>            <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">52</span>        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> w : nodes[v])
+<span class="line-num" aria-hidden="true">53</span>            nodes[u].<span class="hljs-built_in">pb</span>(w);
+<span class="line-num" aria-hidden="true">54</span>    }
+<span class="line-num" aria-hidden="true">55</span>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> itr1 = <span class="hljs-number">0</span>; itr1 &lt; Adj[u].<span class="hljs-built_in">size</span>(); itr1++) {
+<span class="line-num" aria-hidden="true">56</span>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> itr2 = itr1 + <span class="hljs-number">1</span>; itr2 &lt; Adj[u].<span class="hljs-built_in">size</span>(); itr2++) {
+<span class="line-num" aria-hidden="true">57</span>            <span class="hljs-type">int</span> v1 = Adj[u][itr1], v2 = Adj[u][itr2];
+<span class="line-num" aria-hidden="true">58</span>            <span class="hljs-keyword">if</span> (v1 == p || v2 == p)
+<span class="line-num" aria-hidden="true">59</span>                <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">60</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; nodes[v1].<span class="hljs-built_in">size</span>(); i++) {
+<span class="line-num" aria-hidden="true">61</span>                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; nodes[v2].<span class="hljs-built_in">size</span>(); j++) {
+<span class="line-num" aria-hidden="true">62</span>                    lca[nodes[v1][i]][nodes[v2][j]] = lca[nodes[v2][j]][nodes[v1][i]] = u;
+<span class="line-num" aria-hidden="true">63</span>                }
+<span class="line-num" aria-hidden="true">64</span>            }
+<span class="line-num" aria-hidden="true">65</span>        }
+<span class="line-num" aria-hidden="true">66</span>    }
+<span class="line-num" aria-hidden="true">67</span>    <span class="hljs-keyword">if</span> (u &gt;= root) {
+<span class="line-num" aria-hidden="true">68</span>        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : nodes[u]) {
+<span class="line-num" aria-hidden="true">69</span>            lca[u][v] = lca[v][u] = u;
+<span class="line-num" aria-hidden="true">70</span>        }
+<span class="line-num" aria-hidden="true">71</span>    }
+<span class="line-num" aria-hidden="true">72</span>}
+<span class="line-num" aria-hidden="true">73</span>
+<span class="line-num" aria-hidden="true">74</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">process</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">75</span>    cin &gt;&gt; n &gt;&gt; k &gt;&gt; a &gt;&gt; b;
+<span class="line-num" aria-hidden="true">76</span>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) {
+<span class="line-num" aria-hidden="true">77</span>        <span class="hljs-type">int</span> x, y;
+<span class="line-num" aria-hidden="true">78</span>        cin &gt;&gt; x &gt;&gt; y;
+<span class="line-num" aria-hidden="true">79</span>        Adj[x].<span class="hljs-built_in">pb</span>(y);
+<span class="line-num" aria-hidden="true">80</span>        Adj[y].<span class="hljs-built_in">pb</span>(x);
+<span class="line-num" aria-hidden="true">81</span>    }
+<span class="line-num" aria-hidden="true">82</span>    <span class="hljs-keyword">if</span> (k == <span class="hljs-number">2</span>) {
+<span class="line-num" aria-hidden="true">83</span>        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">84</span>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+<span class="line-num" aria-hidden="true">85</span>            d[i] = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">86</span>            <span class="hljs-built_in">dfs_small</span>(i, i);
+<span class="line-num" aria-hidden="true">87</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i + <span class="hljs-number">1</span>; j &lt;= n; j++) {
+<span class="line-num" aria-hidden="true">88</span>                <span class="hljs-keyword">if</span> (i == j)
+<span class="line-num" aria-hidden="true">89</span>                    <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">90</span>                <span class="hljs-keyword">if</span> (d[j] &gt;= a &amp;&amp; d[j] &lt;= b) {
+<span class="line-num" aria-hidden="true">91</span>                    ans++;
+<span class="line-num" aria-hidden="true">92</span>                }
+<span class="line-num" aria-hidden="true">93</span>            }
+<span class="line-num" aria-hidden="true">94</span>        }
+<span class="line-num" aria-hidden="true">95</span>        cout &lt;&lt; ans;
+<span class="line-num" aria-hidden="true">96</span>        <span class="hljs-keyword">return</span>;
+<span class="line-num" aria-hidden="true">97</span>    }
+<span class="line-num" aria-hidden="true">98</span>    <span class="hljs-keyword">if</span> (k == <span class="hljs-number">3</span>) {
+<span class="line-num" aria-hidden="true">99</span>        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">100</span>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+<span class="line-num" aria-hidden="true">101</span>            d[i] = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">102</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
+<span class="line-num" aria-hidden="true">103</span>                nodes[j].<span class="hljs-built_in">clear</span>();
+<span class="line-num" aria-hidden="true">104</span>            root = i;
+<span class="line-num" aria-hidden="true">105</span>            <span class="hljs-built_in">dfs</span>(i, i);
+<span class="line-num" aria-hidden="true">106</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i + <span class="hljs-number">1</span>; j &lt;= n; j++) {
+<span class="line-num" aria-hidden="true">107</span>                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = j + <span class="hljs-number">1</span>; k &lt;= n; k++) {
+<span class="line-num" aria-hidden="true">108</span>                    <span class="hljs-type">int</span> temp = d[j] + d[k] - d[lca[j][k]];
+<span class="line-num" aria-hidden="true">109</span>                    <span class="hljs-comment">//cout &lt;&lt; i &lt;&lt; &quot; &quot; &lt;&lt; j &lt;&lt; &quot; &quot; &lt;&lt; k &lt;&lt; &quot; &quot; &lt;&lt; temp &lt;&lt; &quot;\n&quot;;</span>
+<span class="line-num" aria-hidden="true">110</span>                    <span class="hljs-keyword">if</span> (temp &gt;= a &amp;&amp; temp &lt;= b) {
+<span class="line-num" aria-hidden="true">111</span>                        ans++;
+<span class="line-num" aria-hidden="true">112</span>                    }
+<span class="line-num" aria-hidden="true">113</span>                }
+<span class="line-num" aria-hidden="true">114</span>            }
+<span class="line-num" aria-hidden="true">115</span>        }
+<span class="line-num" aria-hidden="true">116</span>        cout &lt;&lt; ans;
+<span class="line-num" aria-hidden="true">117</span>        <span class="hljs-keyword">return</span>;
+<span class="line-num" aria-hidden="true">118</span>    }
+<span class="line-num" aria-hidden="true">119</span>    <span class="hljs-keyword">if</span> (k == <span class="hljs-number">4</span>) {
+<span class="line-num" aria-hidden="true">120</span>        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">121</span>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+<span class="line-num" aria-hidden="true">122</span>            d[i] = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">123</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
+<span class="line-num" aria-hidden="true">124</span>                nodes[j].<span class="hljs-built_in">clear</span>();
+<span class="line-num" aria-hidden="true">125</span>            root = i;
+<span class="line-num" aria-hidden="true">126</span>            <span class="hljs-built_in">dfs</span>(i, i);
+<span class="line-num" aria-hidden="true">127</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i + <span class="hljs-number">1</span>; j &lt;= n; j++) {
+<span class="line-num" aria-hidden="true">128</span>                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = j + <span class="hljs-number">1</span>; k &lt;= n; k++) {
+<span class="line-num" aria-hidden="true">129</span>                    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> h = k + <span class="hljs-number">1</span>; h &lt;= n; h++) {
+<span class="line-num" aria-hidden="true">130</span>                        <span class="hljs-type">int</span> temp = d[j] + d[k] - d[lca[j][k]];
+<span class="line-num" aria-hidden="true">131</span>                        temp += d[h] - <span class="hljs-built_in">max</span>(d[lca[j][h]], d[lca[k][h]]);
+<span class="line-num" aria-hidden="true">132</span>                        <span class="hljs-keyword">if</span> (temp &gt;= a &amp;&amp; temp &lt;= b) {
+<span class="line-num" aria-hidden="true">133</span>                            ans++;
+<span class="line-num" aria-hidden="true">134</span>                        }
+<span class="line-num" aria-hidden="true">135</span>                    }
+<span class="line-num" aria-hidden="true">136</span>                }
+<span class="line-num" aria-hidden="true">137</span>            }
+<span class="line-num" aria-hidden="true">138</span>        }
+<span class="line-num" aria-hidden="true">139</span>        cout &lt;&lt; ans;
+<span class="line-num" aria-hidden="true">140</span>    }
+<span class="line-num" aria-hidden="true">141</span>}
+<span class="line-num" aria-hidden="true">142</span>
+<span class="line-num" aria-hidden="true">143</span><span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">144</span>    ios_base::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-number">0</span>);
+<span class="line-num" aria-hidden="true">145</span>    <span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;comnet.inp&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>, stdin);
+<span class="line-num" aria-hidden="true">146</span>    <span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;comnet.ans&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>, stdout);
+<span class="line-num" aria-hidden="true">147</span>    <span class="hljs-built_in">process</span>();
+<span class="line-num" aria-hidden="true">148</span>}</code></pre></div>
+</div>
+</details>    
+<p>Code sinh test (để debug):</p>
+<details>
+<summary>Code tham khảo</summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-cpp has-line-numbers"><code><span class="line-num" aria-hidden="true">1</span><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="line-num" aria-hidden="true">2</span><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="line-num" aria-hidden="true">3</span>
+<span class="line-num" aria-hidden="true">4</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> fi first</span>
+<span class="line-num" aria-hidden="true">5</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> se second</span>
+<span class="line-num" aria-hidden="true">6</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> pb push_back</span>
+<span class="line-num" aria-hidden="true">7</span>
+<span class="line-num" aria-hidden="true">8</span><span class="hljs-keyword">typedef</span> pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; ii;
+<span class="line-num" aria-hidden="true">9</span><span class="hljs-keyword">typedef</span> pair&lt;ii, <span class="hljs-type">int</span>&gt; iii;
+<span class="line-num" aria-hidden="true">10</span><span class="hljs-keyword">typedef</span> pair&lt;ii, ii&gt; iiii;
+<span class="line-num" aria-hidden="true">11</span>
+<span class="line-num" aria-hidden="true">12</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">2e5</span> + <span class="hljs-number">5</span>;
+<span class="line-num" aria-hidden="true">13</span>
+<span class="line-num" aria-hidden="true">14</span><span class="hljs-comment">// Tên bài</span>
+<span class="line-num" aria-hidden="true">15</span><span class="hljs-type">const</span> string NAME = <span class="hljs-string">&quot;comnet&quot;</span>;
+<span class="line-num" aria-hidden="true">16</span>
+<span class="line-num" aria-hidden="true">17</span><span class="hljs-comment">// Số test chúng ta muốn kiểm tra</span>
+<span class="line-num" aria-hidden="true">18</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> TEST = <span class="hljs-number">100</span>;
+<span class="line-num" aria-hidden="true">19</span>
+<span class="line-num" aria-hidden="true">20</span><span class="hljs-comment">// Đây là các số trong đề bài</span>
+<span class="line-num" aria-hidden="true">21</span><span class="hljs-type">int</span> n, k, a, b;
+<span class="line-num" aria-hidden="true">22</span>
+<span class="line-num" aria-hidden="true">23</span><span class="hljs-comment">// Trong code gen để debug, các bạn có thể giữ nguyên seed để đảm bảo lần nào generator cũng generate ra những test giống nhau.</span>
+<span class="line-num" aria-hidden="true">24</span><span class="hljs-comment">// Như vậy, các bạn đảm bảo rằng code của mình thỏa mãn tất cả những test từng sai</span>
+<span class="line-num" aria-hidden="true">25</span><span class="hljs-function">mt19937 <span class="hljs-title">rng</span><span class="hljs-params">(<span class="hljs-number">7405</span>)</span></span>;
+<span class="line-num" aria-hidden="true">26</span>
+<span class="line-num" aria-hidden="true">27</span><span class="hljs-comment">// Còn nếu các bạn muổn random hoàn toàn có thể dùng</span>
+<span class="line-num" aria-hidden="true">28</span><span class="hljs-function">mt19937 <span class="hljs-title">rng2</span><span class="hljs-params">(chrono::steady_clock::now().time_since_epoch().count())</span></span>;
+<span class="line-num" aria-hidden="true">29</span>
+<span class="line-num" aria-hidden="true">30</span><span class="hljs-comment">// Hàm này trả về một số bất kì trong khoảng [l, r]</span>
+<span class="line-num" aria-hidden="true">31</span><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">rnd</span><span class="hljs-params">(<span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span> </span>{
+<span class="line-num" aria-hidden="true">32</span>    <span class="hljs-comment">// rng() trả về một số bất kì</span>
+<span class="line-num" aria-hidden="true">33</span>    <span class="hljs-keyword">return</span> <span class="hljs-built_in">abs</span>((<span class="hljs-type">int</span>)<span class="hljs-built_in">rng</span>() % (r - l + <span class="hljs-number">1</span>)) + l;
+<span class="line-num" aria-hidden="true">34</span>}
+<span class="line-num" aria-hidden="true">35</span>
+<span class="line-num" aria-hidden="true">36</span><span class="hljs-comment">// Hàm này được dùng để tạo ra test</span>
+<span class="line-num" aria-hidden="true">37</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">generate_test</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">38</span>    <span class="hljs-comment">// Chúng ta sinh test và xuất ra file .inp</span>
+<span class="line-num" aria-hidden="true">39</span>    <span class="hljs-comment">// Mỗi lần chúng ta xuất ra file .inp, ta sẽ in đè lên input cũ</span>
+<span class="line-num" aria-hidden="true">40</span>    <span class="hljs-function">ofstream <span class="hljs-title">inp</span><span class="hljs-params">((NAME + <span class="hljs-string">&quot;.inp&quot;</span>).c_str())</span></span>;
+<span class="line-num" aria-hidden="true">41</span>    <span class="hljs-comment">// Như các bạn có thể thấy, trong code debug chúng ta để n, k là những số nhỏ để dễ tìm hiểu test sai.</span>
+<span class="line-num" aria-hidden="true">42</span>    <span class="hljs-comment">// Ngoài ra n, k cũng cần đủ bé để code trâu chạy đủ nhanh</span>
+<span class="line-num" aria-hidden="true">43</span>    n = <span class="hljs-built_in">rnd</span>(<span class="hljs-number">3</span>, <span class="hljs-number">10</span>);
+<span class="line-num" aria-hidden="true">44</span>    k = <span class="hljs-built_in">rnd</span>(<span class="hljs-number">2</span>, <span class="hljs-number">4</span>);
+<span class="line-num" aria-hidden="true">45</span>    a = <span class="hljs-built_in">rnd</span>(<span class="hljs-number">2</span>, n - <span class="hljs-number">1</span>);
+<span class="line-num" aria-hidden="true">46</span>    b = <span class="hljs-built_in">rnd</span>(a, n - <span class="hljs-number">1</span>);
+<span class="line-num" aria-hidden="true">47</span>    inp &lt;&lt; n &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; k &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; a &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; b &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+<span class="line-num" aria-hidden="true">48</span>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++) {
+<span class="line-num" aria-hidden="true">49</span>        <span class="hljs-comment">// Ở đây mình sử dụng cách nối đỉnh i với một đỉnh bất kì trong khoảng [1, i - 1], đảm bảo tạo ra một cây thỏa mãn</span>
+<span class="line-num" aria-hidden="true">50</span>        inp &lt;&lt; <span class="hljs-built_in">rnd</span>(<span class="hljs-number">1</span>, i - <span class="hljs-number">1</span>) &lt;&lt; <span class="hljs-string">&quot; &quot;</span> &lt;&lt; i &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+<span class="line-num" aria-hidden="true">51</span>    }
+<span class="line-num" aria-hidden="true">52</span>    <span class="hljs-comment">// Ta cần đóng lại luồng này</span>
+<span class="line-num" aria-hidden="true">53</span>    inp.<span class="hljs-built_in">close</span>();
+<span class="line-num" aria-hidden="true">54</span>}
+<span class="line-num" aria-hidden="true">55</span>
+<span class="line-num" aria-hidden="true">56</span><span class="hljs-comment">// Ở khá nhiều bài, việc check output chỉ đơn thuần là so sánh xem output của file .out và .ans có ra giống hệt nhau không.</span>
+<span class="line-num" aria-hidden="true">57</span><span class="hljs-comment">// Đây là một trong những bài đó</span>
+<span class="line-num" aria-hidden="true">58</span><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">check_test</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">59</span>    <span class="hljs-comment">// Lệnh dưới đây kiểm tra hai file có giống hệt nhau hay không</span>
+<span class="line-num" aria-hidden="true">60</span>    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">system</span>((<span class="hljs-string">&quot;fc &quot;</span> + NAME + <span class="hljs-string">&quot;.out &quot;</span> + NAME + <span class="hljs-string">&quot;.ans&quot;</span>).<span class="hljs-built_in">c_str</span>()) != <span class="hljs-number">0</span>) { <span class="hljs-comment">// 2 file khác nhau</span>
+<span class="line-num" aria-hidden="true">61</span>        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">62</span>    } <span class="hljs-keyword">else</span> {
+<span class="line-num" aria-hidden="true">63</span>        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+<span class="line-num" aria-hidden="true">64</span>    }
+<span class="line-num" aria-hidden="true">65</span>}
+<span class="line-num" aria-hidden="true">66</span>
+<span class="line-num" aria-hidden="true">67</span><span class="hljs-comment">// Hàm này được dùng để kiểm tra output của một bài bất kì</span>
+<span class="line-num" aria-hidden="true">68</span><span class="hljs-comment">// Tuy không cần thiết cho bài này, nhưng sẽ hữu ích cho những bài khác</span>
+<span class="line-num" aria-hidden="true">69</span><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">general_check_test</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">70</span>    <span class="hljs-comment">// Ta nhập vào output từ file output được sinh ra từ</span>
+<span class="line-num" aria-hidden="true">71</span>    <span class="hljs-function">ifstream <span class="hljs-title">out1</span><span class="hljs-params">((NAME + <span class="hljs-string">&quot;.out&quot;</span>).c_str())</span></span>;
+<span class="line-num" aria-hidden="true">72</span>    <span class="hljs-function">ifstream <span class="hljs-title">out2</span><span class="hljs-params">((NAME + <span class="hljs-string">&quot;.ans&quot;</span>).c_str())</span></span>;
+<span class="line-num" aria-hidden="true">73</span>    <span class="hljs-type">int</span> ans1 = <span class="hljs-number">-1</span>, ans2 = <span class="hljs-number">-1</span>;
+<span class="line-num" aria-hidden="true">74</span>    out1 &gt;&gt; ans1;
+<span class="line-num" aria-hidden="true">75</span>    out2 &gt;&gt; ans2;
+<span class="line-num" aria-hidden="true">76</span>    <span class="hljs-keyword">return</span> (ans1 == ans2);
+<span class="line-num" aria-hidden="true">77</span>}
+<span class="line-num" aria-hidden="true">78</span>
+<span class="line-num" aria-hidden="true">79</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">process</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">80</span>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> itest = <span class="hljs-number">1</span>; itest &lt;= TEST; itest++) {
+<span class="line-num" aria-hidden="true">81</span>        <span class="hljs-built_in">generate_test</span>();
+<span class="line-num" aria-hidden="true">82</span>        <span class="hljs-comment">// 2 dòng tiếp theo để chạy 2 code mẫu và code trâu</span>
+<span class="line-num" aria-hidden="true">83</span>        <span class="hljs-built_in">system</span>((<span class="hljs-string">&quot;.\\&quot;</span> + NAME + <span class="hljs-string">&quot;.exe&quot;</span>).<span class="hljs-built_in">c_str</span>());
+<span class="line-num" aria-hidden="true">84</span>        <span class="hljs-built_in">system</span>((<span class="hljs-string">&quot;.\\&quot;</span> + NAME + <span class="hljs-string">&quot;_trau.exe&quot;</span>).<span class="hljs-built_in">c_str</span>());
+<span class="line-num" aria-hidden="true">85</span>        <span class="hljs-type">bool</span> ok = <span class="hljs-built_in">check_test</span>();
+<span class="line-num" aria-hidden="true">86</span>        <span class="hljs-keyword">if</span> (!ok) {
+<span class="line-num" aria-hidden="true">87</span>            cout &lt;&lt; <span class="hljs-string">&quot;TEST &quot;</span> &lt;&lt; itest &lt;&lt; <span class="hljs-string">&quot;: WA\n&quot;</span>;
+<span class="line-num" aria-hidden="true">88</span>            <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>); <span class="hljs-comment">// Dừng lại ngay khi tìm được test sai</span>
+<span class="line-num" aria-hidden="true">89</span>        } <span class="hljs-keyword">else</span> {
+<span class="line-num" aria-hidden="true">90</span>            cout &lt;&lt; <span class="hljs-string">&quot;TEST &quot;</span> &lt;&lt; itest &lt;&lt; <span class="hljs-string">&quot;: AC\n&quot;</span>;
+<span class="line-num" aria-hidden="true">91</span>        }
+<span class="line-num" aria-hidden="true">92</span>    }
+<span class="line-num" aria-hidden="true">93</span>}
+<span class="line-num" aria-hidden="true">94</span>
+<span class="line-num" aria-hidden="true">95</span><span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">96</span>    <span class="hljs-comment">// Việc không để ios_base::sync_with_stdio(0)/cin.tie(0) là để dễ xem trạng thái của từng test</span>
+<span class="line-num" aria-hidden="true">97</span>    <span class="hljs-built_in">process</span>();
+<span class="line-num" aria-hidden="true">98</span>}</code></pre></div>
+</div>
+</details>    
+<p>Code sinh test (để sinh lần cuối trước khi nộp bài) (optional):</p>
+<details>
+<summary>Code tham khảo</summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-5">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-5" class="hljs language-cpp has-line-numbers"><code><span class="line-num" aria-hidden="true">1</span><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="line-num" aria-hidden="true">2</span><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="line-num" aria-hidden="true">3</span>
+<span class="line-num" aria-hidden="true">4</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="line-num" aria-hidden="true">5</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> fi first</span>
+<span class="line-num" aria-hidden="true">6</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> se second</span>
+<span class="line-num" aria-hidden="true">7</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> pb push_back</span>
+<span class="line-num" aria-hidden="true">8</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> mp make_pair</span>
+<span class="line-num" aria-hidden="true">9</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> foru(i, l, r) for (int i = l; i &lt;= r; i++)</span>
+<span class="line-num" aria-hidden="true">10</span><span class="hljs-meta">#<span class="hljs-keyword">define</span> ford(i, r, l) for (int i = r; i &gt;= l; i--)</span>
+<span class="line-num" aria-hidden="true">11</span>
+<span class="line-num" aria-hidden="true">12</span><span class="hljs-keyword">typedef</span> pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; ii;
+<span class="line-num" aria-hidden="true">13</span><span class="hljs-keyword">typedef</span> pair&lt;ii, <span class="hljs-type">int</span>&gt; iii;
+<span class="line-num" aria-hidden="true">14</span><span class="hljs-keyword">typedef</span> pair&lt;ii, ii&gt; iiii;
+<span class="line-num" aria-hidden="true">15</span>
+<span class="line-num" aria-hidden="true">16</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">2e3</span> + <span class="hljs-number">5</span>;
+<span class="line-num" aria-hidden="true">17</span>
+<span class="line-num" aria-hidden="true">18</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> oo = <span class="hljs-number">1e18</span> + <span class="hljs-number">7</span>, mod = <span class="hljs-number">1e9</span> + <span class="hljs-number">7</span>;
+<span class="line-num" aria-hidden="true">19</span>
+<span class="line-num" aria-hidden="true">20</span><span class="hljs-type">int</span> n, k, a, b;
+<span class="line-num" aria-hidden="true">21</span>
+<span class="line-num" aria-hidden="true">22</span><span class="hljs-type">int</span> lca[N][N];
+<span class="line-num" aria-hidden="true">23</span>
+<span class="line-num" aria-hidden="true">24</span>vector&lt;<span class="hljs-type">int</span>&gt; nodes[N];
+<span class="line-num" aria-hidden="true">25</span>vector&lt;<span class="hljs-type">int</span>&gt; Adj[N];
+<span class="line-num" aria-hidden="true">26</span>
+<span class="line-num" aria-hidden="true">27</span><span class="hljs-type">int</span> root;
+<span class="line-num" aria-hidden="true">28</span>
+<span class="line-num" aria-hidden="true">29</span><span class="hljs-type">int</span> d[N];
+<span class="line-num" aria-hidden="true">30</span>
+<span class="line-num" aria-hidden="true">31</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs_small</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p)</span> </span>{
+<span class="line-num" aria-hidden="true">32</span>    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : Adj[u]) {
+<span class="line-num" aria-hidden="true">33</span>        <span class="hljs-keyword">if</span> (v == p)
+<span class="line-num" aria-hidden="true">34</span>            <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">35</span>        d[v] = d[u] + <span class="hljs-number">1</span>;
+<span class="line-num" aria-hidden="true">36</span>        <span class="hljs-built_in">dfs_small</span>(v, u);
+<span class="line-num" aria-hidden="true">37</span>    }
+<span class="line-num" aria-hidden="true">38</span>}
+<span class="line-num" aria-hidden="true">39</span>
+<span class="line-num" aria-hidden="true">40</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p)</span> </span>{
+<span class="line-num" aria-hidden="true">41</span>    <span class="hljs-keyword">if</span> (u &gt;= root)
+<span class="line-num" aria-hidden="true">42</span>        nodes[u].<span class="hljs-built_in">pb</span>(u);
+<span class="line-num" aria-hidden="true">43</span>    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : Adj[u]) {
+<span class="line-num" aria-hidden="true">44</span>        <span class="hljs-keyword">if</span> (v == p)
+<span class="line-num" aria-hidden="true">45</span>            <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">46</span>        d[v] = d[u] + <span class="hljs-number">1</span>;
+<span class="line-num" aria-hidden="true">47</span>        <span class="hljs-built_in">dfs</span>(v, u);
+<span class="line-num" aria-hidden="true">48</span>    }
+<span class="line-num" aria-hidden="true">49</span>    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : Adj[u]) {
+<span class="line-num" aria-hidden="true">50</span>        <span class="hljs-keyword">if</span> (v == p)
+<span class="line-num" aria-hidden="true">51</span>            <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">52</span>        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> w : nodes[v])
+<span class="line-num" aria-hidden="true">53</span>            nodes[u].<span class="hljs-built_in">pb</span>(w);
+<span class="line-num" aria-hidden="true">54</span>    }
+<span class="line-num" aria-hidden="true">55</span>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> itr1 = <span class="hljs-number">0</span>; itr1 &lt; Adj[u].<span class="hljs-built_in">size</span>(); itr1++) {
+<span class="line-num" aria-hidden="true">56</span>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> itr2 = itr1 + <span class="hljs-number">1</span>; itr2 &lt; Adj[u].<span class="hljs-built_in">size</span>(); itr2++) {
+<span class="line-num" aria-hidden="true">57</span>            <span class="hljs-type">int</span> v1 = Adj[u][itr1], v2 = Adj[u][itr2];
+<span class="line-num" aria-hidden="true">58</span>            <span class="hljs-keyword">if</span> (v1 == p || v2 == p)
+<span class="line-num" aria-hidden="true">59</span>                <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">60</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; nodes[v1].<span class="hljs-built_in">size</span>(); i++) {
+<span class="line-num" aria-hidden="true">61</span>                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; nodes[v2].<span class="hljs-built_in">size</span>(); j++) {
+<span class="line-num" aria-hidden="true">62</span>                    lca[nodes[v1][i]][nodes[v2][j]] = lca[nodes[v2][j]][nodes[v1][i]] = u;
+<span class="line-num" aria-hidden="true">63</span>                }
+<span class="line-num" aria-hidden="true">64</span>            }
+<span class="line-num" aria-hidden="true">65</span>        }
+<span class="line-num" aria-hidden="true">66</span>    }
+<span class="line-num" aria-hidden="true">67</span>    <span class="hljs-keyword">if</span> (u &gt;= root) {
+<span class="line-num" aria-hidden="true">68</span>        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : nodes[u]) {
+<span class="line-num" aria-hidden="true">69</span>            lca[u][v] = lca[v][u] = u;
+<span class="line-num" aria-hidden="true">70</span>        }
+<span class="line-num" aria-hidden="true">71</span>    }
+<span class="line-num" aria-hidden="true">72</span>}
+<span class="line-num" aria-hidden="true">73</span>
+<span class="line-num" aria-hidden="true">74</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">process</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">75</span>    cin &gt;&gt; n &gt;&gt; k &gt;&gt; a &gt;&gt; b;
+<span class="line-num" aria-hidden="true">76</span>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) {
+<span class="line-num" aria-hidden="true">77</span>        <span class="hljs-type">int</span> x, y;
+<span class="line-num" aria-hidden="true">78</span>        cin &gt;&gt; x &gt;&gt; y;
+<span class="line-num" aria-hidden="true">79</span>        Adj[x].<span class="hljs-built_in">pb</span>(y);
+<span class="line-num" aria-hidden="true">80</span>        Adj[y].<span class="hljs-built_in">pb</span>(x);
+<span class="line-num" aria-hidden="true">81</span>    }
+<span class="line-num" aria-hidden="true">82</span>    <span class="hljs-keyword">if</span> (k == <span class="hljs-number">2</span>) {
+<span class="line-num" aria-hidden="true">83</span>        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">84</span>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+<span class="line-num" aria-hidden="true">85</span>            d[i] = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">86</span>            <span class="hljs-built_in">dfs_small</span>(i, i);
+<span class="line-num" aria-hidden="true">87</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i + <span class="hljs-number">1</span>; j &lt;= n; j++) {
+<span class="line-num" aria-hidden="true">88</span>                <span class="hljs-keyword">if</span> (i == j)
+<span class="line-num" aria-hidden="true">89</span>                    <span class="hljs-keyword">continue</span>;
+<span class="line-num" aria-hidden="true">90</span>                <span class="hljs-keyword">if</span> (d[j] &gt;= a &amp;&amp; d[j] &lt;= b) {
+<span class="line-num" aria-hidden="true">91</span>                    ans++;
+<span class="line-num" aria-hidden="true">92</span>                }
+<span class="line-num" aria-hidden="true">93</span>            }
+<span class="line-num" aria-hidden="true">94</span>        }
+<span class="line-num" aria-hidden="true">95</span>        cout &lt;&lt; ans;
+<span class="line-num" aria-hidden="true">96</span>        <span class="hljs-keyword">return</span>;
+<span class="line-num" aria-hidden="true">97</span>    }
+<span class="line-num" aria-hidden="true">98</span>    <span class="hljs-keyword">if</span> (k == <span class="hljs-number">3</span>) {
+<span class="line-num" aria-hidden="true">99</span>        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">100</span>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+<span class="line-num" aria-hidden="true">101</span>            d[i] = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">102</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
+<span class="line-num" aria-hidden="true">103</span>                nodes[j].<span class="hljs-built_in">clear</span>();
+<span class="line-num" aria-hidden="true">104</span>            root = i;
+<span class="line-num" aria-hidden="true">105</span>            <span class="hljs-built_in">dfs</span>(i, i);
+<span class="line-num" aria-hidden="true">106</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i + <span class="hljs-number">1</span>; j &lt;= n; j++) {
+<span class="line-num" aria-hidden="true">107</span>                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = j + <span class="hljs-number">1</span>; k &lt;= n; k++) {
+<span class="line-num" aria-hidden="true">108</span>                    <span class="hljs-type">int</span> temp = d[j] + d[k] - d[lca[j][k]];
+<span class="line-num" aria-hidden="true">109</span>                    <span class="hljs-comment">//cout &lt;&lt; i &lt;&lt; &quot; &quot; &lt;&lt; j &lt;&lt; &quot; &quot; &lt;&lt; k &lt;&lt; &quot; &quot; &lt;&lt; temp &lt;&lt; &quot;\n&quot;;</span>
+<span class="line-num" aria-hidden="true">110</span>                    <span class="hljs-keyword">if</span> (temp &gt;= a &amp;&amp; temp &lt;= b) {
+<span class="line-num" aria-hidden="true">111</span>                        ans++;
+<span class="line-num" aria-hidden="true">112</span>                    }
+<span class="line-num" aria-hidden="true">113</span>                }
+<span class="line-num" aria-hidden="true">114</span>            }
+<span class="line-num" aria-hidden="true">115</span>        }
+<span class="line-num" aria-hidden="true">116</span>        cout &lt;&lt; ans;
+<span class="line-num" aria-hidden="true">117</span>        <span class="hljs-keyword">return</span>;
+<span class="line-num" aria-hidden="true">118</span>    }
+<span class="line-num" aria-hidden="true">119</span>    <span class="hljs-keyword">if</span> (k == <span class="hljs-number">4</span>) {
+<span class="line-num" aria-hidden="true">120</span>        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">121</span>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+<span class="line-num" aria-hidden="true">122</span>            d[i] = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">123</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
+<span class="line-num" aria-hidden="true">124</span>                nodes[j].<span class="hljs-built_in">clear</span>();
+<span class="line-num" aria-hidden="true">125</span>            root = i;
+<span class="line-num" aria-hidden="true">126</span>            <span class="hljs-built_in">dfs</span>(i, i);
+<span class="line-num" aria-hidden="true">127</span>            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i + <span class="hljs-number">1</span>; j &lt;= n; j++) {
+<span class="line-num" aria-hidden="true">128</span>                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = j + <span class="hljs-number">1</span>; k &lt;= n; k++) {
+<span class="line-num" aria-hidden="true">129</span>                    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> h = k + <span class="hljs-number">1</span>; h &lt;= n; h++) {
+<span class="line-num" aria-hidden="true">130</span>                        <span class="hljs-type">int</span> temp = d[j] + d[k] - d[lca[j][k]];
+<span class="line-num" aria-hidden="true">131</span>                        temp += d[h] - <span class="hljs-built_in">max</span>(d[lca[j][h]], d[lca[k][h]]);
+<span class="line-num" aria-hidden="true">132</span>                        <span class="hljs-keyword">if</span> (temp &gt;= a &amp;&amp; temp &lt;= b) {
+<span class="line-num" aria-hidden="true">133</span>                            ans++;
+<span class="line-num" aria-hidden="true">134</span>                        }
+<span class="line-num" aria-hidden="true">135</span>                    }
+<span class="line-num" aria-hidden="true">136</span>                }
+<span class="line-num" aria-hidden="true">137</span>            }
+<span class="line-num" aria-hidden="true">138</span>        }
+<span class="line-num" aria-hidden="true">139</span>        cout &lt;&lt; ans;
+<span class="line-num" aria-hidden="true">140</span>    }
+<span class="line-num" aria-hidden="true">141</span>}
+<span class="line-num" aria-hidden="true">142</span>
+<span class="line-num" aria-hidden="true">143</span><span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">144</span>    ios_base::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-number">0</span>);
+<span class="line-num" aria-hidden="true">145</span>    <span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;comnet.inp&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>, stdin);
+<span class="line-num" aria-hidden="true">146</span>    <span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;comnet.ans&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>, stdout);
+<span class="line-num" aria-hidden="true">147</span>    <span class="hljs-built_in">process</span>();
+<span class="line-num" aria-hidden="true">148</span>}</code></pre></div>
+</div>
+</details>    
+<h2 id="template">Template</h2>
+<p>Các bạn nhìn code generate ở trên thì có thể thấy khá dài, tuy nhiên template nếu đã nắm được thì có thể code chỉ trong <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span> phút, ngoài ra còn có thể áp dụng được cho tất cả các bài trong kì thi.</p>
+<p>Code mẫu:</p>
+<details>
+<summary>Code tham khảo</summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-6">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-6" class="hljs language-cpp has-line-numbers"><code><span class="line-num" aria-hidden="true">1</span><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="line-num" aria-hidden="true">2</span><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="line-num" aria-hidden="true">3</span>
+<span class="line-num" aria-hidden="true">4</span><span class="hljs-comment">// Tên bài</span>
+<span class="line-num" aria-hidden="true">5</span><span class="hljs-type">const</span> string NAME = <span class="hljs-string">&quot;&quot;</span>;
+<span class="line-num" aria-hidden="true">6</span>
+<span class="line-num" aria-hidden="true">7</span><span class="hljs-comment">// Số test chúng ta muốn kiểm tra</span>
+<span class="line-num" aria-hidden="true">8</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> TEST = <span class="hljs-number">100</span>;
+<span class="line-num" aria-hidden="true">9</span>
+<span class="line-num" aria-hidden="true">10</span><span class="hljs-comment">// Trong code gen để debug, các bạn có thể giữ nguyên seed để đảm bảo lần nào generator cũng generate ra những test giống nhau.</span>
+<span class="line-num" aria-hidden="true">11</span><span class="hljs-comment">// Như vậy, các bạn đảm bảo rằng code của mình thỏa mãn tất cả những test từng sai</span>
+<span class="line-num" aria-hidden="true">12</span><span class="hljs-function">mt19937 <span class="hljs-title">rng</span><span class="hljs-params">(<span class="hljs-number">7405</span>)</span></span>;
+<span class="line-num" aria-hidden="true">13</span>
+<span class="line-num" aria-hidden="true">14</span><span class="hljs-comment">// Còn nếu các bạn muổn random hoàn toàn có thể dùng</span>
+<span class="line-num" aria-hidden="true">15</span><span class="hljs-function">mt19937 <span class="hljs-title">rng2</span><span class="hljs-params">(chrono::steady_clock::now().time_since_epoch().count())</span></span>;
+<span class="line-num" aria-hidden="true">16</span>
+<span class="line-num" aria-hidden="true">17</span><span class="hljs-comment">// Hàm này trả về một số bất kì trong khoảng [l, r]</span>
+<span class="line-num" aria-hidden="true">18</span><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">rnd</span><span class="hljs-params">(<span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span> </span>{
+<span class="line-num" aria-hidden="true">19</span>    <span class="hljs-comment">// rng() trả về một số bất kì</span>
+<span class="line-num" aria-hidden="true">20</span>    <span class="hljs-keyword">return</span> <span class="hljs-built_in">abs</span>((<span class="hljs-type">int</span>)<span class="hljs-built_in">rng</span>() % (r - l + <span class="hljs-number">1</span>)) + l;
+<span class="line-num" aria-hidden="true">21</span>}
+<span class="line-num" aria-hidden="true">22</span>
+<span class="line-num" aria-hidden="true">23</span><span class="hljs-comment">// Hàm này được dùng để tạo ra test</span>
+<span class="line-num" aria-hidden="true">24</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">generate_test</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">25</span>    <span class="hljs-comment">// Chúng ta sinh test và xuất ra file .inp</span>
+<span class="line-num" aria-hidden="true">26</span>    <span class="hljs-comment">// Mỗi lần chúng ta xuất ra file .inp, ta sẽ in đè lên input cũ</span>
+<span class="line-num" aria-hidden="true">27</span>    <span class="hljs-function">ofstream <span class="hljs-title">inp</span><span class="hljs-params">((NAME + <span class="hljs-string">&quot;.inp&quot;</span>).c_str())</span></span>;
+<span class="line-num" aria-hidden="true">28</span>    <span class="hljs-comment">// sinh test ở đây</span>
+<span class="line-num" aria-hidden="true">29</span>    inp.<span class="hljs-built_in">close</span>();
+<span class="line-num" aria-hidden="true">30</span>}
+<span class="line-num" aria-hidden="true">31</span>
+<span class="line-num" aria-hidden="true">32</span><span class="hljs-comment">// Ở khá nhiều bài, việc check output chỉ đơn thuần là so sánh xem output của file .out và .ans có ra giống hệt nhau không.</span>
+<span class="line-num" aria-hidden="true">33</span><span class="hljs-comment">// Đây là một trong những bài đó</span>
+<span class="line-num" aria-hidden="true">34</span><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">check_test</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">35</span>    <span class="hljs-comment">// Lệnh dưới đây kiểm tra hai file có giống hệt nhau hay không</span>
+<span class="line-num" aria-hidden="true">36</span>    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">system</span>((<span class="hljs-string">&quot;fc &quot;</span> + NAME + <span class="hljs-string">&quot;.out &quot;</span> + NAME + <span class="hljs-string">&quot;.ans&quot;</span>).<span class="hljs-built_in">c_str</span>()) != <span class="hljs-number">0</span>) { <span class="hljs-comment">// 2 file khác nhau</span>
+<span class="line-num" aria-hidden="true">37</span>        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">38</span>    } <span class="hljs-keyword">else</span> {
+<span class="line-num" aria-hidden="true">39</span>        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+<span class="line-num" aria-hidden="true">40</span>    }
+<span class="line-num" aria-hidden="true">41</span>}
+<span class="line-num" aria-hidden="true">42</span>
+<span class="line-num" aria-hidden="true">43</span><span class="hljs-comment">// Hàm này được dùng để kiểm tra output của một bài bất kì</span>
+<span class="line-num" aria-hidden="true">44</span><span class="hljs-comment">// Tuy không cần thiết cho bài này, nhưng sẽ hữu ích cho những bài khác</span>
+<span class="line-num" aria-hidden="true">45</span><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">general_check_test</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">46</span>    <span class="hljs-comment">// Ta nhập vào output từ file output được sinh ra từ</span>
+<span class="line-num" aria-hidden="true">47</span>    <span class="hljs-function">ifstream <span class="hljs-title">out1</span><span class="hljs-params">((NAME + <span class="hljs-string">&quot;.out&quot;</span>).c_str())</span></span>;
+<span class="line-num" aria-hidden="true">48</span>    <span class="hljs-function">ifstream <span class="hljs-title">out2</span><span class="hljs-params">((NAME + <span class="hljs-string">&quot;.ans&quot;</span>).c_str())</span></span>;
+<span class="line-num" aria-hidden="true">49</span>    <span class="hljs-comment">// nhập vào dữ liệu của 2 file và check xem output của file .out có thỏa mãn không</span>
+<span class="line-num" aria-hidden="true">50</span>    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>; <span class="hljs-comment">// <span class="hljs-doctag">TODO:</span> cài đặt kiểm tra cụ thể cho từng bài</span>
+<span class="line-num" aria-hidden="true">51</span>}
+<span class="line-num" aria-hidden="true">52</span>
+<span class="line-num" aria-hidden="true">53</span><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">process</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">54</span>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> itest = <span class="hljs-number">1</span>; itest &lt;= TEST; itest++) {
+<span class="line-num" aria-hidden="true">55</span>        <span class="hljs-built_in">generate_test</span>();
+<span class="line-num" aria-hidden="true">56</span>        <span class="hljs-comment">// 2 dòng tiếp theo để chạy 2 code mẫu và code trâu</span>
+<span class="line-num" aria-hidden="true">57</span>        <span class="hljs-built_in">system</span>((<span class="hljs-string">&quot;.\\&quot;</span> + NAME + <span class="hljs-string">&quot;.exe&quot;</span>).<span class="hljs-built_in">c_str</span>());
+<span class="line-num" aria-hidden="true">58</span>        <span class="hljs-built_in">system</span>((<span class="hljs-string">&quot;.\\&quot;</span> + NAME + <span class="hljs-string">&quot;_trau.exe&quot;</span>).<span class="hljs-built_in">c_str</span>());
+<span class="line-num" aria-hidden="true">59</span>        <span class="hljs-type">bool</span> ok = <span class="hljs-built_in">check_test</span>();
+<span class="line-num" aria-hidden="true">60</span>        <span class="hljs-keyword">if</span> (!ok) {
+<span class="line-num" aria-hidden="true">61</span>            cout &lt;&lt; <span class="hljs-string">&quot;TEST &quot;</span> &lt;&lt; itest &lt;&lt; <span class="hljs-string">&quot;: WA\n&quot;</span>;
+<span class="line-num" aria-hidden="true">62</span>            <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>); <span class="hljs-comment">// Dừng lại ngay khi tìm được test sai</span>
+<span class="line-num" aria-hidden="true">63</span>        } <span class="hljs-keyword">else</span> {
+<span class="line-num" aria-hidden="true">64</span>            cout &lt;&lt; <span class="hljs-string">&quot;TEST &quot;</span> &lt;&lt; itest &lt;&lt; <span class="hljs-string">&quot;: AC\n&quot;</span>;
+<span class="line-num" aria-hidden="true">65</span>        }
+<span class="line-num" aria-hidden="true">66</span>    }
+<span class="line-num" aria-hidden="true">67</span>}
+<span class="line-num" aria-hidden="true">68</span>
+<span class="line-num" aria-hidden="true">69</span><span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">70</span>    <span class="hljs-comment">// Việc không để ios_base::sync_with_stdio(0)/cin.tie(0) là để dễ xem trạng thái của từng test</span>
+<span class="line-num" aria-hidden="true">71</span>    <span class="hljs-built_in">process</span>();
+<span class="line-num" aria-hidden="true">72</span>}</code></pre></div>
+</div>
+</details>
+<h2 id="huong-dan-sinh-cho-mot-so-dang-bai">Hướng dẫn sinh cho một số dạng bài</h2>
+<h3 id="mang">Mảng</h3>
+<p>Việc sinh mảng khá đơn giản, chúng ta sinh random <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> -- số phần tử của mảng -- và sau đó sinh tiếp ra <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> số <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> là các phần tử của mảng. Ta có thể sinh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> cũng như các phần tử  nhỏ trước để khi tìm được test sai có thể debug được, còn việc sinh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> lớn có thể để kiểm tra lần cuối cùng.</p>
+<p>Một số trường hợp các bạn có thể kiểm tra:</p>
+<ul>
+<li>Nhiều số trùng nhau, ít số phân biệt.</li>
+<li>N số khác nhau.</li>
+<li>Các số chạm limit.</li>
+</ul>
+<h3 id="do-thi">Đồ thị</h3>
+<p>Việc sinh đồ thị thì khó hơn việc sinh mảng một chút, cũng có nhiều phương pháp để sinh hơn.</p>
+<p>Chẳng hạn như để sinh ra một cây (đồ thị với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> đỉnh và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> cạnh), ta có một số cách sinh sau đây:</p>
+<ul>
+<li>
+<p>Cách sinh đơn giản nhất:</p>
+<ul>
+<li>Đầu tiên ta sinh ra <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> -- số đỉnh của cây.</li>
+<li>Với mỗi đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>, ta nối <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> với một đỉnh bất kì trong khoảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span>.</li>
+<li><em>(Tùy chọn)</em> Đảo lại thứ tự của các đỉnh.
+Đây là cách nhanh và an toàn nhất để sinh ra cây, tuy nhiên hai nhuợc điểm của cách sinh test này là cây sẽ có độ cao thấp (khoảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span>) và bậc của các đỉnh (số cạnh nối với đỉnh đó) sẽ thấp (cũng chỉ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span>)).
+Ngoài ra, cây được sinh ra sẽ không hoàn toàn ngẫu nhiên. Những đỉnh có chỉ số thấp hơn thường sẽ có bậc cao hơn (đỉnh thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> sẽ có bậc kì vọng là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.3262em;vertical-align:-0.4811em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mathnormal mtight">i</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4811em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>), và cây sẽ có xu hướng gần với đường thẳng hơn.</li>
+</ul>
+</li>
+<li>
+<p>Sinh bằng Prüfer code:</p>
+<ul>
+<li>Đầu tiên ta sinh ra <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> -- số đỉnh của cây.</li>
+<li>Sau đó, ta sinh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> số <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mbin mtight">−</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span> trong khoảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">]</span></span></span></span> - các số không nhất thiết phải phân biệt. Dựa vào dãy này, ta tạo ra cây bằng cách như sau:</li>
+<li>Khi bắt đầu, chúng ta có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> đỉnh và chưa có cạnh nào</li>
+<li>Ta định nghĩa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">deg</span></span><span class="mopen">[</span><span class="mord mathnormal">i</span><span class="mclose">]</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7955em;vertical-align:-0.136em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> là số lần xuất hiện của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> trong dãy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mbin mtight">−</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span>.</li>
+<li>Ở bước thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7955em;vertical-align:-0.136em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span></span></span></span>, ta tìm vị trí <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> nhỏ nhất có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">deg</span></span><span class="mopen">[</span><span class="mord mathnormal">u</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, nối đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> với đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, và trừ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">deg</span></span><span class="mopen">[</span><span class="mord mathnormal">u</span><span class="mclose">]</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">deg</span></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span></span></span></span> đi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> (ta trừ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">deg</span></span><span class="mopen">[</span><span class="mord mathnormal">u</span><span class="mclose">]</span></span></span></span> để đảm bảo rằng không bao giờ chọn <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> nữa).</li>
+<li>Cuối cùng, ta nối <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> đỉnh chưa được chọn với nhau.</li>
+</ul>
+<p>Việc sinh bằng Prüfer code cũng đơn giản, và vì mỗi dãy Prüfer tương ứng với một cây khác nhau, ta chắc chắn rằng cây được sinh ra là hoàn toàn ngẫu nhiên -- đây là ưu thế của việc sinh bằng Prüfer code so với cách sinh đầu tiên. Tuy nhiên để sinh ra những trường hợp đặc biệt thì các bạn vẫn cần sinh riêng, vì xác suất ra được những trường hợp này là rất thấp.</p>
+</li>
+</ul>
+<p>Ngoài ra khi sinh test các bạn có thể thử nghiệm với những loại cây đặc biệt như sau:</p>
+<ul>
+<li>Đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> nối với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> với mọi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6986em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> (đường thẳng).</li>
+<li>Đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> nối với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> đỉnh còn lại (ngôi sao).</li>
+<li>Đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.095em;vertical-align:-0.345em;"></span><span class="mopen">⌊</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6954em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose">⌋</span></span></span></span> nối với đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7955em;vertical-align:-0.136em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> (cây nhị phân hoàn chỉnh).</li>
+<li>Ngoại trừ đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, các đỉnh còn lại có bậc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> (đồ thị hình chữ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span>).</li>
+</ul>
+<h3 id="chia-can">Chia căn</h3>
+<p>Một điểm các bạn có thể để ý của việc sinh test cho những bài chia căn là nếu sinh test bé như trên, thực tế chúng ta không kiểm tra đuợc việc chia căn có đúng hay không. Lý do cho việc này nằm ở việc những test bé có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> là block size bạn đã chọn, và do đó tất cả các truy vấn sẽ bị dồn hết vào <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> block. Khi đó code của chúng ta chạy không khác gì code trâu cả.</p>
+<p>Để khắc phục vấn đề này, chúng ta có thể tạm thời sửa lại <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> về một giá trị nhỏ hơn (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5</span></span></span></span> chẳng hạn), và sau đó thử chạy code. Các bạn truớc khi nộp lưu ý sửa lại <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> cũng như chạy lại code với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> lớn.</p>
+<h3 id="hinh-hoc">Hình học</h3>
+<p>Việc sinh test hình học không hề đơn giản, đặc biệt việc sinh ra những trường hợp biên (corner case). Với những kì thi offline (thường chấm điểm theo test), có thể những trường hợp biên này không làm mất quá nhiều điểm. Tuy nhiên, trong những kì thi mà việc đúng tất cả các test là cần thiết để có điểm (TST/APIO/IOI, ICPC, ...), thì việc nghĩ ra đuợc những trường hợp biên là vô cùng cần thiết.</p>
+<p>Những trường hợp biên hay gặp có thể kể đến:</p>
+<ul>
+<li>Các đường thẳng song song, trùng nhau.</li>
+<li>Các đường thẳng cắt nhau tại những điểm rất xa (chẳng hạn như hai đường thẳng đuợc tạo ra bởi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>). Việc tính toán giao điểm của những đường thẳng này có thể dẫn đến sai số lớn hơn sai số cho phép.</li>
+<li>Hai đường tròn giao nhau tại đúng 0/1/2 điểm.</li>
+<li>Các điểm nằm ở trục toạ độ, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> điểm thẳng hàng (có thể rơi vào trường hợp chia cho <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>).</li>
+</ul>
+<p>Các bạn cũng lưu ý sinh test số bé, hoặc sinh những số tròn (chẳng hạn như <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>) để dễ vẽ ra trong lúc debug.</p>
+<h2 id="luyen-tap">Luyện tập</h2>
+<blockquote>
+<p>Trăm hay không bằng tay quen</p>
+</blockquote>
+<p>Như rất nhiều việc khác trong cuộc sống, cách tốt nhất để sinh test tốt hơn, nhanh hơn cũng như có thói quen sinh test thay vì lười hay sợ tốn thời gian, đó chính là làm sinh test nhiều lần.</p>
+<p>Việc luyện tập sinh test thật ra khá đơn giản - bạn có thể sinh test với hầu hết tất cả các bài, miễn là có thể tạo ra code &quot;trâu&quot;. Hãy đặt ra cho mình mục tiêu nộp chính xác luôn trong <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> lần thông qua việc sinh test. Sau khi đã làm chủ việc sinh test, các bạn sẽ không cần phải sợ hãi trong những kì thi offline hay khi nhìn thấy dòng chữ &quot;Wrong Answer&quot; nữa.</p>
+
+  </article>
+</body>
+</html>

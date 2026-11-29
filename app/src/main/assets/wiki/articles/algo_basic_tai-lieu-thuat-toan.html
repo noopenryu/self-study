@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Một số Tài liệu hay về Thuật Toán</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="mot-so-tai-lieu-hay-ve-thuat-toan">Một số Tài liệu hay về Thuật toán</h1>
+<p>Có một điều đặc biệt của việc học Lập trình thi đấu, mà lại rất hiếm có ở nhiều môn học khác, đó là tài liệu Lập trình thi đấu <strong>gần như luôn sẵn có</strong>. Thậm chí, nếu chỉ xét phạm vi kiến thức trong chương trình Trung học phổ thông, thì những nguồn tài liệu miễn phí đã có thể đáp ứng được hầu hết các nhu cầu học tập của người học.</p>
+<p>Tuy nhiên, vì nguồn tài liệu Lập trình thi đấu là rất rộng và đa dạng, những người học mới rất dễ gặp phải tình trạng tiếp cận Lập trình thi đấu mà không có định hướng cụ thể, điều này khiến cho quá trình khám phá bộ môn này trở nên rắc rối và khó khăn.</p>
+<p>Trong bài viết này, đội ngũ VNOI Wiki sẽ giới thiệu đến bạn đọc những nguồn tài liệu hay và chất lượng về Thuật toán, bao gồm cả những nguồn tài liệu do CLB Olympic Tin học Việt Nam (VNOI) xây dựng và những nguồn tài liệu khác. Để bạn đọc tiện lợi hơn trong việc lựa chọn nguồn tài liệu, các tài liệu sẽ chia thành các phần như sau:</p>
+<ul>
+<li>Tài liệu lý thuyết thuật toán.</li>
+<li>Tài liệu &amp; bộ đề luyện tập.</li>
+<li>Tài liệu tra cứu cú pháp, mã nguồn.</li>
+<li>Tài liệu về các tối ưu liên quan đến phần cứng.</li>
+</ul>
+<h2 id="lua-chon-ngon-ngu-lap-trinh">Lựa chọn ngôn ngữ lập trình</h2>
+<p>Trước khi bắt đầu với nội dung chính của bài viết, chúng mình sẽ dành ra một phần nhỏ để bàn luận về ngôn ngữ lập trình, là công cụ trung gian giúp các lập trình viên chuyển hóa ý tưởng thuật toán thành lệnh máy mà máy tính có thể hiểu được.</p>
+<p>Việc lựa chọn ngôn ngữ lập trình cho bộ môn Lập trình thi đấu như thế nào, nhìn chung, không có ảnh hưởng quá nhiều đến quá trình xây dựng tư duy, tiếp thu kiến thức về thuật toán của người học. Tuy nhiên, với đặc thù của môi trường thi đấu, một số ngôn ngữ lập trình cụ thể sẽ đáp ứng nhu cầu của bộ môn này tốt hơn. Trong Lập trình thi đấu, những ngôn ngữ lập trình phổ biến bao gồm C/C++, Python, Java, Pascal, Kotlin,...</p>
+<p>Một lưu ý dành cho các bạn học sinh có mong muốn theo đuổi Chuyên Tin đó là ở Việt Nam, các kì thi chính thức (Tuyển sinh, Học sinh giỏi các cấp, Olympic Tin học,...) đều có máy chấm hỗ trợ ngôn ngữ C/C++ và Pascal. Ngoài ra, một số cuộc thi cho phép thí sinh sử dụng Python.</p>
+<p>Việc chọn ngôn ngữ lập trình để học Lập trình thi đấu là tùy vào người học, tuy nhiên, trong đa số các tài liệu ngày nay, ngôn ngữ C/C++ là ngôn ngữ chiếm ưu thế. Thật vậy, nếu nhìn vào <a class="external-link" data-external="true" href="https://www.go-hero.net/jam/17/languages">thống kê về ngôn ngữ lập trình được sử dụng</a> qua các vòng tại Google CodeJam 2017 - một cuộc thi Lập trình thi đấu hàng đầu do Google tổ chức, ta có thể thấy sự phổ biến của C/C++ so với các ngôn ngữ khác như sau:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">Ngôn ngữ</th>
+<th style="text-align:center">Vòng loại</th>
+<th style="text-align:center">Vòng 1A</th>
+<th style="text-align:center">Vòng 2</th>
+<th style="text-align:center">Vòng 3</th>
+<th style="text-align:center">Chung kết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">C++</td>
+<td style="text-align:center">12047</td>
+<td style="text-align:center">2982</td>
+<td style="text-align:center">1935</td>
+<td style="text-align:center">303</td>
+<td style="text-align:center">22</td>
+</tr>
+<tr>
+<td style="text-align:center">Python</td>
+<td style="text-align:center">5899</td>
+<td style="text-align:center">894</td>
+<td style="text-align:center">287</td>
+<td style="text-align:center">32</td>
+<td style="text-align:center">8</td>
+</tr>
+<tr>
+<td style="text-align:center">Java</td>
+<td style="text-align:center">5117</td>
+<td style="text-align:center">736</td>
+<td style="text-align:center">183</td>
+<td style="text-align:center">32</td>
+<td style="text-align:center">6</td>
+</tr>
+<tr>
+<td style="text-align:center">C</td>
+<td style="text-align:center">888</td>
+<td style="text-align:center">88</td>
+<td style="text-align:center">17</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+</tr>
+<tr>
+<td style="text-align:center">C#</td>
+<td style="text-align:center">806</td>
+<td style="text-align:center">111</td>
+<td style="text-align:center">39</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Thống kê 5 ngôn ngữ lập trình phổ biến nhất Google CodeJam 2017</em></p>
+<p>Sự phổ biến của C/C++ trong Lập trình thi đấu là vì bản thân ngôn ngữ lập trình này được sinh ra để tối ưu hiệu suất của chương trình cả về khía cạnh thời gian và bộ nhớ. Ngoài ra, thư viện chuẩn của C++ cũng hỗ trợ các hàm và cấu trúc dữ liệu cơ bản cần thiết, tiện lợi cho việc cài đặt các chương trình trong khuôn khổ Lập trình thi đấu. Do đó, C++ là lựa chọn được khuyến khích khi bắt đầu với bộ môn này.</p>
+<p>Trong bài viết này, đa số các tài liệu được chúng mình gợi ý cũng sẽ được minh họa bằng mã nguồn được viết bằng C++. Nếu đang sử dụng một ngôn ngữ lập trình khác, bạn đọc vẫn hoàn toàn có thể theo dõi chúng một cách bình thường.</p>
+<p>Ngoài ra, nếu bạn đọc là người mới bắt đầu, trang <a class="external-link" data-external="true" href="https://www.learncpp.com/">Learn C++</a> sẽ là một nguồn tài liệu tự học phù hợp, giải thích chi tiết các từ khóa và hàm/cấu trúc dữ liệu được sử dụng trong C++.</p>
+<h2 id="tai-lieu-ly-thuyet-ve-thuat-toan">Tài liệu lý thuyết về thuật toán</h2>
+<h3 id="sach-tai-lieu-giao-khoa-chuyen-tin">Sách: Tài liệu giáo khoa Chuyên Tin</h3>
+<ul>
+<li><strong>Nhóm tác giả:</strong> Thầy Hồ Sĩ Đàm, Thầy Đỗ Đức Đông, Thầy Lê Minh Hoàng, Thầy Nguyễn Thanh Hùng.</li>
+<li><strong>Ngôn ngữ lập trình:</strong> Pascal.</li>
+<li><strong>Giới thiệu sơ lược:</strong> <em>Tài liệu giáo khoa Chuyên Tin</em> là bộ sách về Lập trình thi đấu do NXB Giáo dục Việt Nam ban hành và được biên soạn bởi những giáo viên Chuyên Tin kì cựu. Các nội dung được đề cập trong tài liệu bám sát với chương trình Chuyên Tin cho các lớp chuyên 10, 11, 12 do Bộ giáo dục và Đào tạo ban hành.</li>
+</ul>
+<details class="vnoi-spoiler"><summary>Tải tài liệu</summary><div class="spoiler-body">
+<ul>
+<li><a class="external-link" data-external="true" href="https://drive.google.com/file/d/0BwcTB8a10LBweWxNcExnVzF5dG8/view?usp=sharing&amp;resourcekey=0-WKR6p7r5Djmi--uvQnT-pg">Tài liệu giáo khoa Chuyên Tin, quyển 1</a></li>
+<li><a class="external-link" data-external="true" href="https://drive.google.com/file/d/0BwcTB8a10LBwY2kzV0dTMEhYb0E/view?usp=sharing&amp;resourcekey=0-jwmNe4E3bBtidsboHXQPSA">Tài liệu giáo khoa Chuyên Tin, quyển 2</a></li>
+<li><a class="external-link" data-external="true" href="https://drive.google.com/file/d/0BwcTB8a10LBwTFBGREdfbnNFYXM/view?usp=sharing&amp;resourcekey=0-xVwjQFoXV4OFwpoVHWywyg">Tài liệu giáo khoa Chuyên Tin, quyển 3 (tập 1)</a></li>
+<li><a class="external-link" data-external="true" href="https://drive.google.com/file/d/1c1dQaNG5XAZWGo3oTA_4mGwubG3LRqni/view?usp=sharing">Tài liệu giáo khoa Chuyên Tin, quyển 3 (tập 2)</a></li>
+</ul>
+</div></details>
+<h3 id="sach-giai-thuat-lap-trinh"><a class="external-link" data-external="true" href="https://drive.google.com/file/d/0BwcTB8a10LBwV1J3T2xDTGhQNmM/view?usp=sharing&amp;resourcekey=0-R4tnYInPWCKb5W_DK_JQwQ">Sách: Giải thuật &amp; Lập trình</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Thầy Lê Minh Hoàng.</li>
+<li><strong>Ngôn ngữ lập trình:</strong> Pascal.</li>
+<li><strong>Giới thiệu sơ lược:</strong> Sách <em>Giải thuật &amp; Lập trình</em> cũng là tài liệu giáo khoa về Tin học vốn rất thân thuộc với nhiều thế hệ học sinh Chuyên Tin. Sách chứa đựng nhiều chủ đề Lập trình thi đấu từ cơ bản đến nâng cao như quay lui, sắp xếp, quy hoạch động, đồ thị,...</li>
+</ul>
+<h3 id="vnoi-wiki"><a class="external-link" data-external="true" href="https://wiki.vnoi.info/">VNOI Wiki</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> CLB Tin học Việt Nam (VNOI).</li>
+<li><strong>Ngôn ngữ lập trình:</strong> C++.</li>
+<li><strong>Giới thiệu sơ lược:</strong> VNOI Wiki là dự án wiki lớn nhất Việt Nam được thực hiện bởi cộng đồng Olympic Tin học Việt Nam và các tình nguyên viên tham gia VNOI qua các nhiệm kỳ. Bạn đọc có thể tìm các bài viết đa dạng chủ đề từ nhập môn đến các kiến thức rất khó, được biên soạn và hiệu đính kỹ càng bởi đội ngũ VNOI Wiki.</li>
+</ul>
+<h3 id="vnoi-roadmap"><a class="external-link" data-external="true" href="https://roadmap.sh/r/vnoi-roadmap">VNOI Roadmap</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> CLB Tin học Việt Nam (VNOI).</li>
+<li><strong>Ngôn ngữ lập trình:</strong> C++.</li>
+<li><strong>Giới thiệu sơ lược:</strong> VNOI Roadmap là một lộ trình hoàn chỉnh bao gồm các chủ đề được đánh giá độ khó từ 1 đến 5 sao, dành cho mọi đối tượng từ học sinh đến sinh viên, đặc biệt là các bạn mới bắt đầu tiếp xúc với Tin học.</li>
+</ul>
+<h3 id="sach-guide-to-competitive-programming-competitive-programmer-s-handbook">Sách: Guide to Competitive Programming / Competitive Programmer's Handbook</h3>
+<ul>
+<li><strong>Tác giả:</strong> <a class="external-link" data-external="true" href="https://www.cs.helsinki.fi/u/ahslaaks/">Antti Laaksonen</a>.</li>
+<li><strong>Ngôn ngữ lập trình:</strong> C++.</li>
+<li><strong>Giới thiệu sơ lược:</strong> Nếu có thể thành thạo kỹ năng đọc tiếng Anh, quyển <em>Guide to Competitive Programming</em> hoặc <em>Competitive Programmer's Handbook</em> sẽ là một lựa chọn vô cùng phù hợp để bắt đầu với Lập trình thi đấu. Cả hai quyển sách có nội dung khá tương đương và đều bám sát với ICPC và các kì thi Olympic Tin học các cấp.</li>
+</ul>
+<details class="vnoi-spoiler"><summary>Tải tài liệu</summary><div class="spoiler-body">
+<ul>
+<li><a class="external-link" data-external="true" href="https://drive.google.com/file/d/1-V14oys49VJM6oipdcaIGcLzakaR_Hkn/view?usp=sharing">Guide to Competitive Programming</a></li>
+<li><a class="external-link" data-external="true" href="https://cses.fi/book/book.pdf">Competitive Programmer's Handbook</a></li>
+<li>Bạn đọc cũng có thể tìm mua bản cứng của sách &quot;Guide to Competitive Programming&quot; qua nền tảng <a class="external-link" data-external="true" href="https://link.springer.com/book/10.1007/978-3-031-61794-2">Springer</a> hoặc <a class="external-link" data-external="true" href="https://www.amazon.com/Guide-Competitive-Programming-Algorithms-Undergraduate-dp-3031617932/dp/3031617932/">Amazon</a></li>
+</ul>
+</div></details>
+<h3 id="usaco-guide"><a class="external-link" data-external="true" href="https://usaco.guide/">USACO Guide</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Đội tuyển Tin học Quốc gia Mỹ và nhiều tác giả khác.</li>
+<li><strong>Ngôn ngữ lập trình:</strong> C++.</li>
+<li><strong>Giới thiệu sơ lược:</strong> <em>USACO Guide</em> cùng với trang chấm bài trực tuyến <a class="external-link" data-external="true" href="https://usaco.org/">USACO</a> là nền tảng tài liệu và bài tập Lập trình thi đấu được xây dựng bởi Đội tuyển Tin học Quốc gia Mỹ. Các chủ đề được phân loại theo các cấp độ (General, Bronze, Silver,...) kèm theo các tính năng hỗ trợ người dùng theo dõi tiến độ luyện tập vô cùng hữu ích. Hầu hết các bài viết trên nền tảng USACO Guide đều đi kèm một danh sách các bài tập chất lượng để luyện tập với chủ đề vừa được học.</li>
+</ul>
+<h3 id="cp-algorithms"><a class="external-link" data-external="true" href="https://cp-algorithms.com/">CP-Algorithms</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Nhiều tác giả.</li>
+<li><strong>Ngôn ngữ lập trình:</strong> C++.</li>
+<li><strong>Giới thiệu sơ lược:</strong> <em>CP-Algorithms</em> là dự án mã nguồn mở, đăng tải tài liệu Lập trình thi đấu được dịch lại từ trang https://e-maxx.ru/algo từ Tiếng Nga sang Tiếng Anh. Các bài viết trên trang CP-Algorithms được đóng góp bởi nhiều tác giả có kinh nghiệm Lập trình thi đấu lâu năm.</li>
+</ul>
+<h3 id="the-ultimate-topic-list"><a class="external-link" data-external="true" href="https://youkn0wwho.academy/topic-list">The Ultimate Topic List</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Shahjalal &quot;YouKn0wWho&quot; Shohag.</li>
+<li><strong>Giới thiệu sơ lược:</strong> <em>The Ultimate Topic List</em> là danh sách các chủ đề Lập trình thi đấu có tác giả là người đã có nhiều năm kinh nghiệm trong bộ môn, tham gia nhiều kì thi lớn ở cấp độ quốc tế và đã giúp đỡ nhiều bạn trẻ trong việc theo đuổi Lập trình thi đấu. Trang web bao gồm các chủ đề được phân loại theo độ khó, từ Nhập môn đến các chủ đề rất hiếm trong các kì thi, được chia thành các mục tương ứng để tiện theo dõi.</li>
+</ul>
+<h3 id="sach-handbook-of-geometry-for-competitive-programmers"><a class="external-link" data-external="true" href="https://victorlecomte.com/cp-geo.pdf">Sách: Handbook of Geometry for Competitive Programmers</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Victor Lecomte.</li>
+<li><strong>Ngôn ngữ lập trình:</strong> C++.</li>
+<li><strong>Giới thiệu sơ lược:</strong> Giống như cái tên, <em>Handbook of Geometry for Competitive Programmers</em> là tài liệu lập trình tập trung vào các chủ đề hình học tính toán trên không gian hai và ba chiều. Tài liệu bao quát các kiến thức hình học tính toán cơ bản với nhiều hình ảnh minh họa, giúp người đọc xây dựng nền tảng kiến thức hình học vững chắc để giải quyết các bài toán Lập trình thi đấu.</li>
+</ul>
+<h3 id="cac-tai-lieu-khac">Các tài liệu khác</h3>
+<ul>
+<li><a class="external-link" data-external="true" href="https://docs.google.com/spreadsheets/d/1bOfb3m5P641p0pcXen9CAZSCkLvIXD3VUl8QbYEv4NQ/edit?usp=sharing">Channel guide của anh Phạm Văn Hạnh</a>: Nguồn tổng hợp các tài liệu Lập trình thi đấu theo chủ đề, kèm video hướng dẫn chi tiết tại kênh YouTube của anh.</li>
+<li><a class="external-link" data-external="true" href="https://drive.google.com/file/d/0BwcTB8a10LBwZHh0c3p0M2NqZ1E/view?usp=sharing&amp;resourcekey=0-sGBMwRWJQF0-oV27ula5Mg">Một số vấn đề đáng chú ý trong môn Tin học</a>: Cuốn sách được viết bởi các cựu học sinh trường chuyên Phan Bội Châu - Nghệ An. Bạn đọc có thể tìm đọc các chủ đề ít được đề cập trong nhiều tài liệu giáo khoa như duyệt ưu tiên, thuật toán tìm kiếm chuỗi KMP, quy hoạch động trạng thái, quy hoạch động vị trí cấu hình, quy hoạch động trên cây, tô màu đồ thị, thuật toán Dijkstra với đỉnh ảo,...</li>
+<li><a class="external-link" data-external="true" href="https://drive.google.com/file/d/0B6O77opfHxDDV1lxdF9jWHVUZDA/view?usp=sharing&amp;resourcekey=0-bLURXsP9BNX7O6W1izMEjQ">KC Book (Quyển 1)</a>: Tài liệu giới thiệu nhiều kỹ thuật thú vị thường gặp trong các bài toán Lập trình thi đấu như các thuật toán duyệt, xử lý bit, quy hoạch động,...</li>
+<li><a class="external-link" data-external="true" href="https://drive.google.com/file/d/0BwcTB8a10LBwSmZFdGhSY1lMNVU/view?usp=sharing&amp;resourcekey=0-POIEScAwD22aQFyr2mBfaw">KC Book (Quyển 3)</a>: Tương tự quyển 1, KC Book quyển 3 giới thiệu các kỹ thuật Lập trình thi đấu và được chia thành 3 phần: Quy hoạch động, Cấu trúc dữ liệu và Đồ thị.</li>
+<li><a class="external-link" data-external="true" href="https://drive.google.com/file/d/0B2B4YFwy4LhWWl9NV2pyQno1S0U/view?resourcekey=0-soNqn2omBd1JNaDUZSsh5g">Bản dịch Introduction to Algorithm</a>: Tài liệu giáo khoa chất lượng, giới thiệu đầy đủ và chi tiết các chủ đề về Giải thuật và Cấu trúc dữ liệu nói chung. Đội ngũ VNOI Wiki xin cảm ơn bạn Nguyễn Văn Khởi đã chia sẻ link.</li>
+</ul>
+<h2 id="tai-lieu-bo-de-luyen-tap">Tài liệu &amp; bộ đề luyện tập</h2>
+<h3 id="vnoj-educational-contests-va-voi-revision"><a class="external-link" data-external="true" href="https://oj.vnoi.info/contests/?search=educational">VNOJ Educational Contests</a> và <a class="external-link" data-external="true" href="https://oj.vnoi.info/contests/?search=voi+revision">VOI Revision</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> CLB Tin học Việt Nam (VNOI).</li>
+<li><strong>Giới thiệu sơ lược:</strong> <em>VNOJ Educational Contests</em> và <em>VOI Revision</em> là chuỗi các contest chất lượng được tổ chức theo chủ đề do đội ngũ Tình nguyện viên VNOI thực hiện qua các năm nhằm hướng đến các bạn học sinh Chuyên Tin có định hướng tham gia các kì thi Học sinh giỏi cấp tỉnh/thành phố và Học sinh giỏi Quốc gia. Các contest được trải rộng trên các chủ đề Quy hoạch động, Cấu trúc dữ liệu, Nhân ma trận, Truy vấn trên cây, Chia căn,...</li>
+</ul>
+<h3 id="cses-problemset"><a class="external-link" data-external="true" href="https://cses.fi/problemset/">CSES Problemset</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Antti Laaksonen.</li>
+<li><strong>Giới thiệu sơ lược:</strong> <em>CSES Problemset</em> là bộ bài tập chất lượng đi kèm với bộ sách <em>Guide to Competitive Programming / Competitive Programmer's Handbook</em> do cùng tác giả biên soạn. Các bài tập được phân chia theo các chủ đề (Introductory Problems, Sorting and Searching, Dynamic Programming,...). CSES Problemset chủ yếu tập trung vào các bài tập kinh điển, đề bài ngắn gọn, giúp bạn đọc xây dựng nền tảng lập trình vững chắc trước khi bước vào các kì thi lớn.</li>
+</ul>
+<h3 id="library-checker"><a class="external-link" data-external="true" href="https://judge.yosupo.jp/">Library Checker</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Kohei &quot;Yosupo&quot; Morita.</li>
+<li><strong>Giới thiệu sơ lược:</strong> <em>Library Checker</em> là nền tảng tập trung vào các bài tập Lập trình thi đấu kinh điển. Đúng như cái tên, nền tảng này được sinh ra với mục đích chính là để kiểm tra tính đúng đắn, độ hiệu quả của các mã nguồn được dùng làm thư viện, template, <a class="external-link" data-external="true" href="https://euc.icpc.global/home-2024/trd-instructions/">ICPC Team Reference Document (TRD)</a>,...</li>
+</ul>
+<h3 id="oi-checklist"><a class="external-link" data-external="true" href="https://checklist.spoi.org.in/home">OI Checklist</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Ẩn danh.</li>
+<li><strong>Giới thiệu sơ lược:</strong> <em>OI Checklist</em> là trang tổng hợp các đề thi Olympic Tin học của các quốc gia/khu vực có phong trào Lập trình thi đấu phát triển như INOI, JOI/JOISC, NOI, CNOI, POI, EGOI, EJOI, IZhO, BKOI, APIO, IOI,... Trang web hỗ trợ tính năng đánh dấu để tiện lợi cho việc theo dõi tiến độ luyện tập, rất phù hợp cho các bạn đọc đang có mục tiêu tham dự các kì thi Olympic Tin học từ Học sinh giỏi Quốc gia trở lên.</li>
+</ul>
+<h3 id="online-judges">Online Judges</h3>
+<p>Ngoài ra, bạn đọc còn có thể tìm các nguồn bài tập Lập trình trên các nền tảng chấm bài tự động (còn gọi là Online Judge hay OJ) phổ biến như:</p>
+<ul>
+<li><a class="external-link" data-external="true" href="https://oj.vnoi.info/">VNOJ</a>: Nền tảng OJ lớn nhất Việt Nam do cộng đồng Olympic Tin học Việt Nam và các tình nguyên viên tham gia VNOI qua các nhiệm kỳ xây dựng và phát triển với các nguồn bài tập, contest đa dạng đến từ trong và ngoài nước.</li>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/">Codeforces</a>: Nền tảng OJ nổi tiếng hàng đầu thế giới với cực kỳ đa dạng nguồn bài, thường xuyên tổ chức các contest đa dạng chủ đề và độ khó.</li>
+<li><a class="external-link" data-external="true" href="https://atcoder.jp/">AtCoder</a>: Nền tảng OJ lớn nhất của Nhật Bản, thường xuyên tổ chức các contest đa dạng chủ đề và độ khó, được chia theo 2 nhánh Algorithm và Heuristics.</li>
+<li><a href="">oj.uz</a>: Nền tảng OJ cung cấp nhiều bộ đề Olympic Tin học từ các quốc gia/khu vực khác nhau.</li>
+<li><a class="external-link" data-external="true" href="https://www.acmicpc.net/">Baekjoon OJ</a>: Nền tảng OJ cung cấp rất nhiều bộ đề ACM-ICPC và các nguồn đề đa dạng.</li>
+<li>Và rất nhiều nền tảng OJ khác.</li>
+</ul>
+<h2 id="tai-lieu-tra-cuu-cu-phap-ma-nguon">Tài liệu tra cứu cú pháp, mã nguồn</h2>
+<h3 id="cppreference"><a class="external-link" data-external="true" href="https://en.cppreference.com/w/">cppreference</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Nhiều tác giả.</li>
+<li><strong>Giới thiệu sơ lược:</strong> Tài liệu giới thiệu tất cả các từ khóa, hàm, cấu trúc dữ liệu,... xuất hiện trong ngôn ngữ C/C++. Bạn đọc cũng có thể sử dụng trang web này để xác định phiên bản trình biên dịch tối thiểu cần dùng cho một vài từ khóa nhất định.</li>
+</ul>
+<h3 id="mot-so-thu-vien-ma-nguon-lap-trinh-thi-dau-noi-tieng">Một số thư viện mã nguồn Lập trình thi đấu nổi tiếng</h3>
+<ul>
+<li><a class="external-link" data-external="true" href="https://github.com/kth-competitive-programming/kactl">KTH Algorithm Competition Template Library (KACTL)</a>: Một trong những thư viện mã nguồn thi đấu phổ biến nhất được xây dựng cho các đội ICPC đến từ KTH Royal Institute of Technology.</li>
+<li><a class="external-link" data-external="true" href="https://github.com/ngthanhtrung23/ACM_Notebook_new?tab=readme-ov-file">NUS ICPC Team's Notebook for ACM ICPC World Final 2016</a>: ICPC TRD của đội tuyển RRwatameda đến từ Đại học Quốc gia Singapore (NUS) gồm 3 thí sinh người Việt Nam là anh Nguyễn Hùng Tâm, Nguyễn Tấn Sỹ Nguyên và Nguyễn Thành Trung (Code cùng RR).</li>
+<li><a class="external-link" data-external="true" href="https://github.com/abc864197532/std_abs">ICPC TRD của đội NTU-std_abs</a>: ICPC TRD của đội tuyển std_abs đến từ Đại học Quốc Lập Đài Loan (NTU) đã từng tham dự ICPC World Finals 2025.</li>
+</ul>
+<p>Bạn đọc cũng có thể tùy chỉnh ICPC TRD cho đội của chính mình bằng cách fork các Github repository trên.</p>
+<h2 id="tai-lieu-ve-cac-toi-uu-lien-quan-den-phan-cung">Tài liệu về các tối ưu liên quan đến phần cứng</h2>
+<h3 id="algorithms-for-modern-hardware"><a class="external-link" data-external="true" href="https://en.algorithmica.org/hpc/">Algorithms for Modern Hardware</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Sergey Slotin.</li>
+<li><strong>Ngôn ngữ lập trình:</strong> C++.</li>
+<li><strong>Giới thiệu sơ lược:</strong> Trang web cũng cấp kiến thức về High Performance Computing (HPC). Qua các bài viết, bạn đọc có thể tìm hiểu về các kỹ thuật tối ưu chương trình, bên cạnh việc tối ưu độ phức tạp thường thấy trong Lập trình thi đấu.</li>
+</ul>
+<h3 id="optimization-of-computer-programs-in-c"><a class="external-link" data-external="true" href="https://icps.u-strasbg.fr/~bastoul/local_copies/lee.html">Optimization of Computer Programs in C</a></h3>
+<ul>
+<li><strong>Tác giả:</strong> Michael E. Lee.</li>
+<li><strong>Ngôn ngữ lập trình:</strong> C.</li>
+<li><strong>Giới thiệu sơ lược:</strong> Tương tự <em>Algorithm for Modern Hardware</em>, trang web này cũng cung cấp các tài liệu về kỹ thuật tối ưu chương trình.</li>
+</ul>
+
+  </article>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Xâu trong C++</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="xau-trong-c">Xâu trong C++</h1>
+<p>Bài viết sưu tầm trên mạng.</p>
+<h1 id="0-kieu-chuoi-cua-c-va-han-che">0. Kiểu chuỗi của C và hạn chế</h1>
+<p>Khi mới học C, chắc các bạn đều rất bối rối khi làm việc với xâu ký tự, việc sử dụng con trỏ lưu xâu ký tự rất phức tạp, dễ gây lỗi khiến nhiều người cho rằng nó không bằng xâu ký tự trong Pascal.</p>
+<p>Các chương trình C++ có thể sử dụng chuỗi theo cách thức cũ của Ngôn ngữ C (trong bài viết này gọi là C-String): mảng các ký tự kết thúc bởi ký tự mã ASCII là 0 (ký tự <code>\0</code>) cùng với các hàm thư viện khai báo trong <code>&lt;string.h&gt;</code>. Có nhiều bất tiện khi dùng theo cách thức này:</p>
+<ul>
+<li>Người lập trình phải chủ động kiểm soát bộ nhớ cấp phát cho chuỗi ký tự. Nói chung là phải am hiểu và rất thông thạo về kỹ thuật dùng bộ nhớ và con trỏ thì chương trình mới tránh được các lỗi về kỹ thuật;</li>
+<li>Không thể gán giá trị hay sử dụng phép toán <code>+</code> (ghép chuỗi) và các phép toán so sánh như: <code>&gt;</code> (lớn hơn), <code>&lt;</code> (nhỏ hơn),... mà phải gọi các hàm thư viện trong <code>&lt;string.h&gt;</code>;</li>
+<li>Nếu dùng kỹ thuật cấp phát động thì phải quản lý việc cấp thêm bộ nhớ khi chuỗi dãn ra (chẳng hạn do ghép chuỗi) và phải hủy bộ nhớ (khi không dùng nữa) để tránh việc cạn kiệt bộ nhớ của máy tính trong trường hợp có nhiều chương trình hoạt động đồng thời.</li>
+</ul>
+<h1 id="1-kieu-chuoi-string-trong-thu-vien-stl-cua-c">1. Kiểu chuỗi string trong thư viện STL của C++</h1>
+<p>Thư viện chuẩn STL (Standard Template Library) cung cấp kiểu <code>string</code> (xâu ký tự), giúp các bạn tránh khỏi hoàn toàn các phiền phức nêu trên.Các chỉ thị <code>#include</code> cần khai báo để sử dụng string:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> std::string;
+<span class="hljs-comment">//using namespace std;</span>
+</code></pre></div>
+</div>
+<p>Nếu bạn muốn tận dụng các hàm của C-String, cần chuyển đổi giữa 2 kiểu dữ liệu này:</p>
+<ul>
+<li>
+<p>Chuyển từ <code>string</code> sang C-String:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-cpp"><code>string s;
+s.<span class="hljs-built_in">c_str</span>();
+</code></pre></div>
+</div>
+</li>
+<li>
+<p>Chuyển từ C-String sang <code>string</code>:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-cpp"><code><span class="hljs-type">char</span> *s_old = <span class="hljs-string">&quot;ABC&quot;</span>;
+<span class="hljs-function">string <span class="hljs-title">s</span><span class="hljs-params">(s_old)</span></span>;
+</code></pre></div>
+</div>
+</li>
+</ul>
+<h1 id="2-cac-phuong-thuc-phep-toan-tien-ich-cua-kieu-string">2. Các phương thức, phép toán tiện ích của kiểu string</h1>
+<p>Kiểu <code>string</code> của STL hỗ trợ các nhóm phương thức và phép toán tiện ích sau đây.</p>
+<h2 id="a-cac-phep-toan-va-phuong-thuc-co-ban">a) Các phép toán và phương thức cơ bản</h2>
+<ul>
+<li>
+<p>Các toán tử <code>+</code>, <code>+=</code> dùng để ghép hai chuỗi và cũng để ghép một ký tự vào chuỗi;</p>
+</li>
+<li>
+<p>Các phép so sánh theo thứ tự từ điển: <code>==</code> (bằng nhau), <code>!=</code> (khác nhau), <code>&gt;</code> (lớn hơn), <code>&gt;=</code> (lớn hơn hay bằng), <code>&lt;</code> (nhỏ hơn), <code>&lt;=</code> (nhỏ hơn hay bằng);</p>
+</li>
+<li>
+<p>Hàm <code>length()</code> và phép lấy chỉ số <code>[]</code> để duyệt từng ký tự của chuỗi: nếu <code>s</code> là biến kiểu <code>string</code> thì <code>s[i]</code> là ký tự thứ <code>i</code> của <code>s</code> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6986em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">t</span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mclose">)</span></span></span></span>;</p>
+</li>
+<li>
+<p>Phép gán <code>=</code> dùng để gán biến kiểu <code>string</code> bằng một chuỗi, hoặc bằng <code>string</code> khác, chẳng hạn: <code>string s=&quot;ABCDEF&quot;</code>; hay <code>s1=s2</code>; mà không cần copy xâu.</p>
+</li>
+<li>
+<p>Những constructor thường sử dụng nhất:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-cpp"><code><span class="hljs-built_in">string</span>();
+<span class="hljs-built_in">string</span>(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *str); <span class="hljs-comment">// char* là kiểu dữ liệu xâu của C</span>
+<span class="hljs-built_in">string</span>(<span class="hljs-type">const</span> string &amp;str);
+</code></pre></div>
+</div>
+</li>
+<li>
+<p>Có thể dùng toán tử <code>&lt;&lt;</code> với <code>cout</code> để xuất một chuỗi ra màn hình hoặc dùng toán tử <code>&gt;&gt;</code> với <code>cin</code> để nhập một chuỗi ký tự đến khi gặp một khoảng trống thì dừng.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-cpp"><code><span class="hljs-type">char</span> st[] = <span class="hljs-string">&quot;ABCDEF&quot;</span>;
+string s;
+s = <span class="hljs-string">&quot;XYZ&quot;</span>;
+cout &lt;&lt; s &lt;&lt; endl;
+s = st;
+cout &lt;&lt; s.<span class="hljs-built_in">length</span>() &lt;&lt; <span class="hljs-string">&quot; : &quot;</span> &lt;&lt; s &lt;&lt; endl;
+</code></pre></div>
+</div>
+</li>
+<li>
+<p>Một vấn đề thường nảy sinh trong các ứng dụng có sử dụng C-string: một C-String chưa khởi tạo cần được gán NULL. Tuy nhiên, rất nhiều hàm thư viện của C-String sẽ gặp sự cố trong thời gian chạy khi gặp đối tượng C-String là NULL. Chẳng hạn, lệnh</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-5">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-5" class="hljs language-cpp"><code><span class="hljs-type">char</span> *x = <span class="hljs-literal">NULL</span>;
+cout &lt;&lt; <span class="hljs-built_in">strlen</span>(x);
+</code></pre></div>
+</div>
+<p>được một số trình biên dịch chấp nhận, nhưng với nhiều hiện thực khác của thư viện C-String, thì gặp lỗi trong thời gian chạy. string không gặp vấn đề này, ta hoàn toàn có thể cho 1 xâu là rỗng mà không gặp bất cứ lỗi nào: string s=&quot;&quot;;</p>
+</li>
+</ul>
+<p>String thực chất là một <code>vector&lt;char&gt;</code> có bổ sung thêm một số hàm và thuộc tính, do đó, nó có toàn bộ các tính chất của 1 vector, như hàm <code>size()</code>, <code>push_back()</code>, toán tử <code>[]</code>, ...</p>
+<ul>
+<li>
+<p>Các hàm từ <code>vector</code>:</p>
+<ul>
+<li><code>v.size()</code>: Số lượng phần tử</li>
+<li><code>v.empty()</code>: Trả về 1 nếu chuỗi rỗng, 0 nếu ngược lại.</li>
+<li><code>v.max_size()</code>: Trả về số lượng phần tử tối đa đã được cấp phát</li>
+<li><code>v1 == v2</code>: Trả về 1 nếu hai chuỗi giống nhau</li>
+<li><code>v1 != v2</code>: Trả về 1 nếu hai chuỗi khác nhau</li>
+<li><code>v.begin()</code>: Trả về <strong>iterator</strong> đầu tiên của chuỗi</li>
+<li><code>v.end()</code>: Trả về iterator cuối cùng của chuỗi (trỏ vào sau kí tự cuối cùng)</li>
+<li><code>v.front()</code>: Trả về phần tử đầu tiên của chuỗi</li>
+<li><code>v.back()</code>: Trả về phần tử cuối cùng của chuỗi</li>
+<li><code>v1.swap(v2)</code>: Hoán đổi 2 chuỗi với nhau (giống việc hoán đổi giá trị của 2 biến)</li>
+</ul>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-6">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-6" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    string s = <span class="hljs-string">&quot;Hello string&quot;</span>;                <span class="hljs-comment">// Khai báo biến kiểu string</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Noi dung string: &quot;</span> &lt;&lt; s &lt;&lt; endl; <span class="hljs-comment">// In nôi dung string ra màn hình</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Chieu dai cua string: &quot;</span> &lt;&lt; s.<span class="hljs-built_in">size</span>() &lt;&lt; endl;
+    <span class="hljs-comment">// Chiều dài</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Ky tu 0: &quot;</span> &lt;&lt; s[<span class="hljs-number">0</span>] &lt;&lt; endl; <span class="hljs-comment">// In ký tự đầu tiên của xâu</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Ky tu 1: &quot;</span> &lt;&lt; s[<span class="hljs-number">1</span>] &lt;&lt; endl; <span class="hljs-comment">// In ký tự thứ 2</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;Ky tu 2: &quot;</span> &lt;&lt; s[<span class="hljs-number">2</span>] &lt;&lt; endl; <span class="hljs-comment">// In ký tự thứ 3</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+</li>
+<li>
+<p>Nhập một <code>string</code> trên 1 dòng (chú ý <code>cin</code> sẽ chỉ đọc đến dấu cách hoặc xuống dòng đầu tiên):
+<code>istream&amp; getline ( istream&amp; in, string&amp; str, char delimiter = ‘\n’);</code></p>
+<p>Đọc 1 dòng văn bản từ <code>istream in</code> (có thể là file hay đối tượng chuẩn cin) từng ký tự đến khi ký tự delimiter được nhập vào (mặc định là <code>\n</code>)</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-7">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-7" class="hljs language-cpp"><code><span class="hljs-comment">// getline with strings</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    string str;
+    <span class="hljs-type">short</span> age;
+    cout &lt;&lt; <span class="hljs-string">&quot;Please enter full name and age&quot;</span> &lt;&lt; endl;
+    <span class="hljs-built_in">getline</span>(cin, str) &gt;&gt; age;
+    cout &lt;&lt; <span class="hljs-string">&quot;Thank you &quot;</span> &lt;&lt; str &lt;&lt; <span class="hljs-string">&quot;!\n&quot;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+</li>
+</ul>
+<h2 id="b-cac-phuong-thuc-chen-xoa-lay-chuoi-con">b) Các phương thức chèn, xóa, lấy chuỗi con:</h2>
+<ul>
+<li>
+<p>Phương thức <code>substr(int pos, int nchar)</code> trích ra chuỗi con của một chuỗi cho trước, ví dụ <code>str.substr(2,4)</code> trả về chuỗi con gồm 4 ký tự của chuỗi <code>str</code> kể từ ký tự ở vị trí thứ 2 (ký tự đầu tiên của chuỗi ở vị trí 0).</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-8">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-8" class="hljs language-cpp"><code><span class="hljs-comment">//get substring</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    string s = <span class="hljs-string">&quot;ConCho chay qua rao&quot;</span>;
+    cout &lt;&lt; s.<span class="hljs-built_in">substr</span>(<span class="hljs-number">2</span>, <span class="hljs-number">4</span>) &lt;&lt; endl;
+    <span class="hljs-comment">// cout &lt;&lt; new string(str.begin()+2, str.begin()+2+4);</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+</li>
+<li>
+<p>Phương thức <code>insert()</code> chèn thêm ký tự hay chuỗi vào một vị trí nào đó của chuỗi <code>str</code> cho trước. Có nhiều cách dùng phương thức này:</p>
+<ul>
+<li><code>str.insert(int pos, char* s)</code>; chèn <code>s</code> (mảng ký tự kết thúc <code>\0</code>) vào vị trí <code>pos</code> của <code>str</code>;</li>
+<li><code>str.insert(int pos, string s)</code>; chèn chuỗi <code>s</code> (kiểu <code>string</code>) vào vị trí <code>pos</code> của chuỗi <code>str</code>;</li>
+<li><code>str.insert(int pos, int n, int ch)</code>; chèn <code>n</code> lần ký tự <code>ch</code> vào vị trí <code>pos</code> của chuỗi <code>str</code>;</li>
+</ul>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-9">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-9" class="hljs language-cpp"><code><span class="hljs-comment">// inserting into a string</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    string str = <span class="hljs-string">&quot;day la .. xau thu&quot;</span>;
+    string istr = <span class="hljs-string">&quot;them&quot;</span>;
+    str.<span class="hljs-built_in">insert</span>(<span class="hljs-number">8</span>, istr);
+    cout &lt;&lt; str &lt;&lt; endl;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+</li>
+<li>
+<p>Phương thức <code>str.erase(int pos, int n)</code> xóa <code>n</code> ký tự của chuỗi <code>str</code> kể từ vị trí <code>pos</code>; nếu không quy định giá trị <code>n</code> thì tất cả các ký tự của <code>str</code> từ vị trí <code>pos</code> trở đi sẽ bị xóa</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-10">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-10" class="hljs language-cpp"><code><span class="hljs-comment">// erase from a string</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    string str = <span class="hljs-string">&quot;day cung la xau thu&quot;</span>;
+    str.<span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>, <span class="hljs-number">3</span>); <span class="hljs-comment">// &quot; cung la xau thu&quot;</span>
+    cout &lt;&lt; str &lt;&lt; endl;
+    str.<span class="hljs-built_in">erase</span>(<span class="hljs-number">6</span>, <span class="hljs-number">2</span>);
+    cout &lt;&lt; str &lt;&lt; endl; <span class="hljs-comment">// &quot; cung xau thu&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+</li>
+</ul>
+<h2 id="c-so-sanh">c) So sánh</h2>
+<p>Bạn có thể đơn giản là sử dụng những toán tử quan hệ (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;=</code>) được định nghĩa sẵn. Tuy nhiên, nếu muốn so sánh một phần của một chuỗi thì sẽ cần sử dụng phương thức <code>compare()</code>:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-11">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-11" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">compare</span><span class="hljs-params">(<span class="hljs-type">const</span> string &amp;str)</span> <span class="hljs-type">const</span></span>;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">compare</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *s)</span> <span class="hljs-type">const</span></span>;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">compare</span><span class="hljs-params">(<span class="hljs-type">size_t</span> pos1, <span class="hljs-type">size_t</span> n1, <span class="hljs-type">const</span> string &amp;str)</span> <span class="hljs-type">const</span></span>;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">compare</span><span class="hljs-params">(<span class="hljs-type">size_t</span> pos1, <span class="hljs-type">size_t</span> n1, <span class="hljs-type">const</span> <span class="hljs-type">char</span> *s)</span> <span class="hljs-type">const</span></span>;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">compare</span><span class="hljs-params">(<span class="hljs-type">size_t</span> pos1, <span class="hljs-type">size_t</span> n1, <span class="hljs-type">const</span> string &amp;str, <span class="hljs-type">size_t</span> pos2, <span class="hljs-type">size_t</span> n2)</span> <span class="hljs-type">const</span></span>;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">compare</span><span class="hljs-params">(<span class="hljs-type">size_t</span> pos1, <span class="hljs-type">size_t</span> n1, <span class="hljs-type">const</span> <span class="hljs-type">char</span> *s, <span class="hljs-type">size_t</span> n2)</span> <span class="hljs-type">const</span></span>;
+</code></pre></div>
+</div>
+<p>Hàm trả về 0 khi hai chuỗi bằng nhau và lớn hơn hoặc nhỏ hơn 0 cho trường hợp khác
+Ví dụ:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-12">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-12" class="hljs language-cpp"><code><span class="hljs-comment">// comparing apples with apples</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-function">string <span class="hljs-title">str1</span><span class="hljs-params">(<span class="hljs-string">&quot;green apple&quot;</span>)</span></span>;
+    <span class="hljs-function">string <span class="hljs-title">str2</span><span class="hljs-params">(<span class="hljs-string">&quot;red apple&quot;</span>)</span></span>;
+    <span class="hljs-keyword">if</span> (str1.<span class="hljs-built_in">compare</span>(str2) != <span class="hljs-number">0</span>)
+        cout &lt;&lt; str1 &lt;&lt; <span class="hljs-string">&quot; is not &quot;</span> &lt;&lt; str2 &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+    <span class="hljs-keyword">if</span> (str1.<span class="hljs-built_in">compare</span>(<span class="hljs-number">6</span>, <span class="hljs-number">5</span>, <span class="hljs-string">&quot;apple&quot;</span>) == <span class="hljs-number">0</span>)
+        cout &lt;&lt; <span class="hljs-string">&quot;still, &quot;</span> &lt;&lt; str1 &lt;&lt; <span class="hljs-string">&quot; is an apple\n&quot;</span>;
+    <span class="hljs-keyword">if</span> (str2.<span class="hljs-built_in">compare</span>(str2.<span class="hljs-built_in">size</span>() - <span class="hljs-number">5</span>, <span class="hljs-number">5</span>, <span class="hljs-string">&quot;apple&quot;</span>) == <span class="hljs-number">0</span>)
+        cout &lt;&lt; <span class="hljs-string">&quot;and &quot;</span> &lt;&lt; str2 &lt;&lt; <span class="hljs-string">&quot; is also an apple\n&quot;</span>;
+    <span class="hljs-keyword">if</span> (str1.<span class="hljs-built_in">compare</span>(<span class="hljs-number">6</span>, <span class="hljs-number">5</span>, str2, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>) == <span class="hljs-number">0</span>)
+        cout &lt;&lt; <span class="hljs-string">&quot;therefore, both are apples\n&quot;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+<h2 id="d-cac-phuong-thuc-tim-kiem-va-thay-the">d) Các phương thức tìm kiếm và thay thế</h2>
+<ul>
+<li>
+<p>Phương thức <code>find()</code> tìm kiếm xem một ký tự hay một chuỗi nào đó có xuất hiện trong một chuỗi <code>str</code> cho trước hay không. Có nhiều cách dùng phương thức này:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-13">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-13" class="hljs language-cpp"><code>str.<span class="hljs-built_in">find</span>(<span class="hljs-type">int</span> ch, <span class="hljs-type">int</span> pos = <span class="hljs-number">0</span>); tìm ký tự ch kể từ vị trí pos đến cuối chuỗi str
+str.<span class="hljs-built_in">find</span>(<span class="hljs-type">char</span> *s, <span class="hljs-type">int</span> pos = <span class="hljs-number">0</span>); tì<span class="hljs-function">m <span class="hljs-title">s</span> <span class="hljs-params">(mảng ký tự kết thúc ‘\<span class="hljs-number">0</span>’)</span> kể từ vị trí pos đến cuối
+str.<span class="hljs-title">find</span><span class="hljs-params">(string&amp; s, <span class="hljs-type">int</span> pos = <span class="hljs-number">0</span>)</span></span>; tìm chuỗi s kể từ vị trí pos đến cuối chuỗi.
+</code></pre></div>
+</div>
+<p>Nếu không quy định giá trị pos thì hiểu mặc nhiên là 0; nếu tìm có thì phương thức trả về vị trí xuất hiện đầu tiên, ngược lại trả về giá trị -1.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-14">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-14" class="hljs language-cpp"><code><span class="hljs-comment">//find substring</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    string str = <span class="hljs-string">&quot;ConCho chay qua rao&quot;</span>;
+    cout &lt;&lt; str.<span class="hljs-built_in">find</span>(<span class="hljs-string">&quot;chay&quot;</span>) &lt;&lt; endl;      <span class="hljs-comment">// 7</span>
+    cout &lt;&lt; (<span class="hljs-type">int</span>)str.<span class="hljs-built_in">find</span>(<span class="hljs-string">&quot;Chay&quot;</span>) &lt;&lt; endl; <span class="hljs-comment">// -1</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+</li>
+<li>
+<p>Hàm tìm kiếm ngược (<code>rfind</code>)</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-15">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-15" class="hljs language-cpp"><code><span class="hljs-comment">//find from back</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    string str = <span class="hljs-string">&quot;ConCho chay qua chay qua rao&quot;</span>;
+    cout &lt;&lt; str.<span class="hljs-built_in">find</span>(<span class="hljs-string">&quot;chay&quot;</span>) &lt;&lt; endl;       <span class="hljs-comment">// 7</span>
+    cout &lt;&lt; (<span class="hljs-type">int</span>)str.<span class="hljs-built_in">rfind</span>(<span class="hljs-string">&quot;chay&quot;</span>) &lt;&lt; endl; <span class="hljs-comment">// 16</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+</li>
+<li>
+<p>Phương thức <code>replace()</code> thay thế một đoạn con trong chuỗi <code>str</code> cho trước (đoạn con kể từ một vị trí <code>pos</code> và đếm tới <code>nchar</code> ký tự ký tự về phía cuối chuỗi) bởi một chuỗi <code>s</code> nào đó, hoặc bởi <code>n</code> ký tự <code>ch</code> nào đó. Có nhiều cách dùng, thứ tự tham số như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-16">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-16" class="hljs language-cpp"><code>str.<span class="hljs-built_in">replace</span>(<span class="hljs-type">int</span> pos, <span class="hljs-type">int</span> nchar, <span class="hljs-type">char</span> *s);
+str.<span class="hljs-built_in">replace</span>(<span class="hljs-type">int</span> pos, <span class="hljs-type">int</span> nchar, string s);
+str.<span class="hljs-built_in">replace</span>(<span class="hljs-type">int</span> pos, <span class="hljs-type">int</span> nchar, <span class="hljs-type">int</span> n, <span class="hljs-type">int</span> ch);
+
+string str = <span class="hljs-string">&quot;con cho la con cho con. Con meo ko phai la con cho&quot;</span>;
+str.<span class="hljs-built_in">replace</span>(<span class="hljs-number">4</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&quot;CHO&quot;</span>); <span class="hljs-comment">// &quot;con CHO la con cho con. Con meo ko phai la con cho&quot;;</span>
+cout &lt;&lt; str &lt;&lt; endl;
+<span class="hljs-built_in">getchar</span>();
+</code></pre></div>
+</div>
+</li>
+</ul>
+<h2 id="e-tach-xau">e) Tách xâu</h2>
+<p>Trong việc xử lý xâu ký tự, không thể thiếu được các thao tác tách xâu ký tự thành nhiều xâu ký tự con thông qua các ký tự ngăn cách. Các hàm này có sẵn trong các ngôn ngữ khác như Visual Basic, Java, hay thậm chí là trong <code>&lt;string.h&gt;</code>. Với STL, các bạn có thể dễ dàng làm điều này với <code>stringstream</code>:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-17">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-17" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+string S = <span class="hljs-string">&quot;Xin chao tat ca cac ban&quot;</span>; <span class="hljs-comment">// Khởi tạo giá trị của xâu</span>
+<span class="hljs-function">stringstream <span class="hljs-title">ss</span><span class="hljs-params">(S)</span></span>;                   <span class="hljs-comment">// Khởi tạo stringstream từ xâu S</span>
+
+string token;
+
+<span class="hljs-keyword">while</span> (ss &gt;&gt; token) { <span class="hljs-comment">// Đọc lần lượt các phần của xâu. Các phần tách nhau bởi dấu cách hoặc xuống dòng.</span>
+    cout &lt;&lt; token &lt;&lt; endl;
+}
+</code></pre></div>
+</div>
+<p>Output:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-18">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-18" class="hljs language-plaintext"><code>Xin
+chao
+tat
+ca
+cac
+ban
+</code></pre></div>
+</div>
+<p>Chú ý rằng, cách này cũng có thể dễ áp dụng nếu bạn muốn chuyển số thành xâu (hoặc ngược lại), tách 1 xâu thành nhiều số.</p>
+<p>Nếu không muốn sử dụng <code>stringstream</code>, các bạn cũng có thể tự xây dựng hàm tách xâu như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-19">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-19" class="hljs language-cpp"><code>string S = <span class="hljs-string">&quot;Xin chao tat ca cac ban&quot;</span>; <span class="hljs-comment">// Khởi tạo giá trị của xâu</span>
+string::iterator t, t2;               <span class="hljs-comment">// Các biến lặp</span>
+vector&lt;string&gt; split;                 <span class="hljs-comment">// Mảng các xâu (lưu kết quả tách)</span>
+
+<span class="hljs-keyword">for</span> (t = S.<span class="hljs-built_in">begin</span>(); t &lt; S.<span class="hljs-built_in">end</span>();) {
+    <span class="hljs-comment">// Lặp từ vị trí bắt đầu</span>
+    t2 = <span class="hljs-built_in">find</span>(t, S.<span class="hljs-built_in">end</span>(), <span class="hljs-string">&#x27; &#x27;</span>); <span class="hljs-comment">// TÌm ký tự space &#x27; &#x27; đầu tiên</span>
+    <span class="hljs-comment">// kể từ vị trí t</span>
+    <span class="hljs-keyword">if</span> (t != t2)
+        split.<span class="hljs-built_in">push_back</span>(<span class="hljs-built_in">string</span>(t, t2)); <span class="hljs-comment">// Lấy xâu ký tự giữa 2 vị trí</span>
+    t = t2 + <span class="hljs-number">1</span>;                         <span class="hljs-comment">// Chuyển sang vị trí sau</span>
+}
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; split.<span class="hljs-built_in">size</span>(); i++)
+    cout &lt;&lt; split[i] &lt;&lt; endl; <span class="hljs-comment">// In mảng các xâu ký tự</span>
+<span class="hljs-built_in">getchar</span>();
+</code></pre></div>
+</div>
+<p>Output:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Text</span>
+    <button type="button" class="copy-btn" data-copy-target="code-20">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-20" class="hljs language-plaintext"><code>Xin
+chao
+tat
+ca
+cac
+ban
+</code></pre></div>
+</div>
+<p>Đoạn chương tr.nh sử dụng các kỹ thuật sau</p>
+<ul>
+<li>Phương thức <code>find(vị_trí_đầu, vị_trí_cuối, ký_tự_tìm)</code> dùng để tìm vị trí đầu tiên của <code>ký_tự_tìm</code> bắt đầu từ <code>vị_trí_đầu</code>. Hàm này trả về vị trí của ký tự tìm được (nếu tìm thấy) hoặc <code>vị_trí_cuối</code> (nếu không tìm thấy)</li>
+<li><code>string</code> có thể khởi tạo từ một đoạn ký tự con của một xâu ký tự khác với cú pháp <code>string(vị_trí_đầu, vị_trí_cuối)</code></li>
+<li>Đoạn chương trình thực hiện tách các xâu ký tự kể cả trong trường hợp có nhiều ký tự <code>space</code> nằm liên tiếp nhau. Một cách đơn giản hơn là bạn có thể gọi hàm <code>strtok()</code> trong <code>string.h</code> để làm việc này, nhưng không may là hàm này thao tác trên <code>char*</code> chứ không phải <code>string</code>. Hàm thành viên <code>c_str()</code> sẽ giúp bạn chuyển từ <code>string</code> thành dạng <code>const charT* c_str () const</code>;</li>
+</ul>
+<p>Hàm này cũng tự động sinh ra ký tự null chèn vào cuối xâu.</p>
+<p>Từ prototype ta cũng thấy được hàm trả về một hằng chuỗi, điều này đồng nghĩa với việc ta không thể thay đổi chuỗi trả về.
+Gọi phương thức c_str();</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-21">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-21" class="hljs language-cpp"><code>string s = <span class="hljs-string">&quot;some_string&quot;</span>;
+cout &lt;&lt; s.<span class="hljs-built_in">c_str</span>() &lt;&lt; endl;
+cout &lt;&lt; <span class="hljs-built_in">strlen</span>(s.<span class="hljs-built_in">c_str</span>()) &lt;&lt; endl;
+</code></pre></div>
+</div>
+<p>Sau đây là ví dụ bên trên được viết lại dùng hàm thành viên <code>c_str()</code> và các hàm trong <code>&lt;string.h&gt;</code></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-22">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-22" class="hljs language-cpp"><code><span class="hljs-comment">// strings vs c-strings</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> std::cout;
+<span class="hljs-keyword">using</span> std::endl;
+<span class="hljs-keyword">using</span> std::string;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">char</span> *cstr;
+    <span class="hljs-type">char</span> *p;
+    <span class="hljs-function">string <span class="hljs-title">str</span><span class="hljs-params">(<span class="hljs-string">&quot;Xin chao tat ca cac ban&quot;</span>)</span></span>;
+    cstr = <span class="hljs-keyword">new</span> <span class="hljs-type">char</span>[str.<span class="hljs-built_in">size</span>() + <span class="hljs-number">1</span>];
+    <span class="hljs-built_in">strcpy</span>(cstr, str.<span class="hljs-built_in">c_str</span>());
+    <span class="hljs-comment">// cstr là 1 bản sao c-string của str</span>
+    p = <span class="hljs-built_in">strtok</span>(cstr, <span class="hljs-string">&quot; &quot;</span>);
+    <span class="hljs-keyword">while</span> (p != <span class="hljs-literal">NULL</span>) {
+        cout &lt;&lt; p &lt;&lt; endl;
+        p = <span class="hljs-built_in">strtok</span>(<span class="hljs-literal">NULL</span>, <span class="hljs-string">&quot; &quot;</span>);
+    }
+    <span class="hljs-keyword">delete</span>[] cstr;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+<p>Output:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-23">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-23" class="hljs language-plaintext"><code>Xin
+chao
+tat
+ca
+cac
+ban
+</code></pre></div>
+</div>
+<h2 id="f-chuyen-doi-hang-loat-voi-transform">f) Chuyển đổi hàng loạt với transform</h2>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-24">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-24" class="hljs language-cpp"><code><span class="hljs-function">OutputIterator <span class="hljs-title">transform</span><span class="hljs-params">(InputIterator first,
+                         InputIterator last,
+                         OutputIterator result,
+                         UnaryOperation unary_op)</span></span>;
+
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span> <span class="hljs-comment">//for transform</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cctype&gt;</span>    <span class="hljs-comment">// for toupper</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">char</span> <span class="hljs-title">alphabet</span><span class="hljs-params">(<span class="hljs-type">char</span> c)</span> </span>{
+    <span class="hljs-type">static</span> <span class="hljs-type">char</span> ch = <span class="hljs-string">&#x27;a&#x27;</span>;
+    <span class="hljs-keyword">return</span> ch++;
+}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-function">string <span class="hljs-title">s</span><span class="hljs-params">(<span class="hljs-string">&quot;this is a lower case string&quot;</span>)</span></span>;
+    <span class="hljs-built_in">transform</span>(s.<span class="hljs-built_in">begin</span>(), s.<span class="hljs-built_in">end</span>(), s.<span class="hljs-built_in">begin</span>(), (<span class="hljs-built_in">int</span> (*)(<span class="hljs-type">int</span>))toupper);
+    cout &lt;&lt; s &lt;&lt; endl;
+    <span class="hljs-built_in">transform</span>(s.<span class="hljs-built_in">begin</span>(), s.<span class="hljs-built_in">end</span>(), s.<span class="hljs-built_in">begin</span>(), alphabet);
+    cout &lt;&lt; s;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+<h2 id="g-mot-so-phuong-thuc-khac">g) Một số phương thức khác</h2>
+<p>Còn nhiều phương thức tiện ích khác như: <code>append()</code>, <code>rfind()</code>, <code>find_first_not_of()</code>, <code>find_last_not_of()</code>, <code>swap()</code>. Cách dùng các hàm này đều được trình bày trong hệ thống hướng dẫn (help) của các môi trường có hỗ trợ STL (trong VC++ là MSDN). Ngoài ra các phương thức như <code>find_first_of()</code> tương tự như <code>find()</code>, <code>find_last_of()</code> tương tự như <code>rfind()</code></p>
+
+  </article>
+</body>
+</html>

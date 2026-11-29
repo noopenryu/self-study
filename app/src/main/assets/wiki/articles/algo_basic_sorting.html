@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Thuật toán sắp xếp</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="thuat-toan-sap-xep">Thuật toán sắp xếp</h1>
+<h1 id="gioi-thieu">Giới thiệu</h1>
+<p>Ứng dụng về sắp xếp có ở khắp mọi nơi:</p>
+<ul>
+<li>Một danh sách lớp với các học sinh được sắp xếp theo thứ tự bảng chữ cái.</li>
+<li>Một danh bạ điện thoại.</li>
+<li>Danh sách các truy vấn được tìm kiếm nhiều nhất trên Google.</li>
+</ul>
+<p>Thuật toán sắp xếp cũng được dùng kết hợp với những thuật toán khác, như tìm kiếm nhị phân, thuật toán Kruskal để tìm cây khung nhỏ nhất của đồ thị.</p>
+<p>Vì sao chúng ta phải học nhiều thuật toán sắp xếp? Khi code, bạn chỉ cần biết cài một thuật toán sắp xếp là đủ. Hoặc nếu bạn code C++ hay Java, bạn chỉ cần biết cách gọi thư viện. Tuy nhiên, các thuật toán sắp xếp khác nhau cho ta nhiều ý tưởng hay và độc đáo - điều này vô cùng hữu ích khi các bạn học các thuật toán khác.</p>
+<h1 id="nhung-diem-can-chu-y">Những điểm cần chú ý</h1>
+<p>Hãy thử tưởng tượng bạn có một bộ bài đã được xáo, và bạn muốn sắp xếp lại các lá bài theo thứ tự tăng dần. Bạn sẽ làm như nào? Có rất nhiều cách tiếp cận khác nhau:</p>
+<ul>
+<li>Chia bộ bài theo giá trị: 2, 3, 4... Rồi gộp lại.</li>
+<li>Trải tất cả các lá bài ra, rồi lần lượt lấy lá bài nhỏ nhất.</li>
+<li>Chia bộ bài ra thành nhiều nhóm nhỏ. Với mỗi nhóm, sắp xếp lại, sau đó gộp các nhóm lại với nhau theo thứ tự tăng dần.</li>
+</ul>
+<p>Bạn sẽ thấy những cách tiếp cận khác nhau sẽ có thời gian nhanh chậm khác nhau. Các thuật toán sắp xếp cũng vậy. Có rất nhiều cách tiếp cận, với ưu, nhược điểm khác nhau.</p>
+<p>Khi so sánh giữa các thuật toán này với nhau, có nhiều vấn đề phải quan tâm.</p>
+<ol>
+<li><strong>Thời gian</strong> chạy. Đối với các dữ liệu rất lớn, các thuật toán không hiệu quả sẽ chạy rất chậm và không thể ứng dụng trong thực tế.</li>
+<li><strong>Bộ nhớ</strong>. Các thuật toán nhanh đòi hỏi đệ quy sẽ có thể phải tạo ra các bản copy của dữ liệu đang xử lí. Với những hệ thống mà bộ nhớ có giới hạn (ví dụ embedded system), một vài thuật toán sẽ không thể chạy được.</li>
+<li><strong>Độ ổn định</strong> (<strong>stability</strong>). Độ ổn định được định nghĩa dựa trên điều gì sẽ xảy ra với các phần tử có giá trị giống nhau.
+<ul>
+<li>Đối với thuật toán sắp xếp ổn định, các phần tử bằng với giá trị bằng nhau sẽ giữ nguyên thứ tự trong mảng trước khi sắp xếp.</li>
+<li>Đối với thuật toán sắp xếp không ổn định, các phần tử có giá trị bằng nhau sẽ có thể có thứ tự bất kỳ.</li>
+</ul>
+</li>
+</ol>
+<p>Trong bài viết này, ta giả sử cần sắp xếp tăng dần các phần tử. Để sắp xếp giảm dần, ta có nhiều cách:</p>
+<ul>
+<li>Sửa đổi thuật toán một cách phù hợp.</li>
+<li>Sắp xếp, sau đó đảo ngược thứ tự các phần tử.</li>
+<li>Định nghĩa lại việc so sánh nhỏ hơn.</li>
+</ul>
+<h1 id="sap-xep-noi-bot-bubble-sort">Sắp xếp nổi bọt (Bubble sort)</h1>
+<p>Đây là thuật toán cơ bản nhất cho việc sắp xếp.</p>
+<h2 id="y-tuong">Ý tưởng</h2>
+<ul>
+<li>Xét lần lượt các cặp 2 phần tử liên tiếp. Nếu phần tử đứng sau nhỏ hơn phần tử đứng trước, ta đổi chỗ 2 phần tử. Nói cách khác, phần tử nhỏ nhất sẽ <strong>nổi</strong> lên trên.</li>
+<li>Lặp lại đến khi không còn 2 phần tử nào thỏa mãn. Có thể chứng minh được số lần lặp không quá <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, do một phần tử chỉ có thể <strong>nổi</strong> lên trên không quá <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> lần.</li>
+</ul>
+<h2 id="uu-diem">Ưu điểm</h2>
+<ul>
+<li>Code đơn giản, dễ hiểu</li>
+<li>Không tốn thêm bộ nhớ</li>
+</ul>
+<h2 id="nhuoc-diem">Nhược điểm</h2>
+<ul>
+<li>Độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, không đủ nhanh với dữ liệu lớn.</li>
+</ul>
+<h2 id="code">Code</h2>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code><span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n - <span class="hljs-number">1</span>; j++)
+        <span class="hljs-keyword">if</span> (a[j] &gt; a[j + <span class="hljs-number">1</span>]) {
+            <span class="hljs-built_in">swap</span>(a[j], a[j + <span class="hljs-number">1</span>]);
+        }
+</code></pre></div>
+</div>
+<h2 id="minh-hoa">Minh họa</h2>
+<p>Bạn có thể vào <a class="external-link" data-external="true" href="http://visualgo.net/sorting">VisuAlgo</a>.</p>
+<ul>
+<li>Chọn <strong>Bubble</strong> ở thanh menu bên trên.</li>
+<li>Ấn vào nút <code>Create</code> ở phía dưới trang để tạo một dãy mới</li>
+<li>Ấn vào <code>Sort</code>, rồi <code>Go</code> để chạy thuật toán.</li>
+</ul>
+<h1 id="sap-xep-chen-insertion-sort">Sắp xếp chèn (Insertion Sort)</h1>
+<h2 id="y-tuong-2">Ý tưởng</h2>
+<p>Ý tưởng chính của thuật toán là ta sẽ sắp xếp lần lượt từng đoạn gồm 1 phần tử đầu tiên, 2 phần tử đầu tiên, ..., <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> phần tử.</p>
+<p>Giả sử ta đã sắp xếp xong <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> phần tử của mảng. Để sắp xếp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> phần tử đầu tiên, ta tìm vị trí phù hợp của phần tử thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> và &quot;chèn&quot; nó vào đó.</p>
+<h2 id="uu-diem-2">Ưu điểm</h2>
+<ul>
+<li>Nếu danh sách đã gần đúng thứ tự, Insertion Sort sẽ chạy rất nhanh. Ví dụ bạn cần sắp xếp Highscore trong game.</li>
+</ul>
+<h2 id="nhuoc-diem-2">Nhược điểm</h2>
+<ul>
+<li>Độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, không đủ nhanh với dữ liệu lớn.</li>
+</ul>
+<h2 id="code-2">Code</h2>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-cpp"><code><span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) {
+    <span class="hljs-comment">// Tìm vị trí phù hợp cho i</span>
+    <span class="hljs-type">int</span> j = i;
+    <span class="hljs-keyword">while</span> (j &gt; <span class="hljs-number">0</span> &amp;&amp; data[i] &lt; data[j - <span class="hljs-number">1</span>])
+        --j;
+
+    <span class="hljs-comment">// Đưa i về đúng vị trí</span>
+    <span class="hljs-type">int</span> tmp = data[i];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = i; k &gt; j; k--)
+        data[k] = data[k - <span class="hljs-number">1</span>];
+    data[j] = tmp;
+}
+</code></pre></div>
+</div>
+<h2 id="minh-hoa-2">Minh họa</h2>
+<p>Bạn có thể vào <a class="external-link" data-external="true" href="http://visualgo.net/sorting">VisuAlgo</a>.</p>
+<ul>
+<li>Chọn <strong>Insert</strong> ở thanh menu bên trên.</li>
+<li>Ấn vào nút <code>Create</code> ở phía dưới trang để tạo một dãy mới</li>
+<li>Ấn vào <code>Sort</code>, rồi <code>Go</code> để chạy thuật toán.</li>
+</ul>
+<h1 id="sap-xep-tron-merge-sort">Sắp xếp trộn (Merge sort)</h1>
+<h2 id="y-tuong-3">Ý tưởng</h2>
+<p>Sắp xếp trộn hoạt động kiểu đệ quy:</p>
+<ul>
+<li>Đầu tiên chia dữ liệu thành 2 phần, và sắp xếp từng phần.</li>
+<li>Sau đó gộp 2 phần lại với nhau. Để gộp 2 phần, ta làm như sau:
+<ul>
+<li>Tạo một dãy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> mới để chứa các phần tử đã sắp xếp.</li>
+<li>So sánh 2 phần tử đầu tiên của 2 phần. Phần tử nhỏ hơn ta cho vào <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> và xóa khỏi phần tương ứng.</li>
+<li>Tiếp tục như vậy đến khi ta cho hết các phần tử vào dãy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>.</li>
+</ul>
+</li>
+</ul>
+<h2 id="uu-diem-3">Ưu điểm</h2>
+<ul>
+<li>Chạy nhanh, độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span>.</li>
+<li>Ổn định</li>
+</ul>
+<h2 id="nhuoc-diem-3">Nhược điểm</h2>
+<ul>
+<li>Cần dùng thêm bộ nhớ để lưu mảng A.</li>
+</ul>
+<h2 id="code-3">Code</h2>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-cpp"><code><span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1000</span>;
+<span class="hljs-type">int</span> a[MAXN]; <span class="hljs-comment">// mảng trung gian cho việc sắp xếp</span>
+
+<span class="hljs-comment">// Sắp xếp các phần tử có chỉ số từ left đến right của mảng data.</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">mergeSort</span><span class="hljs-params">(<span class="hljs-type">int</span> data[MAXN], <span class="hljs-type">int</span> left, <span class="hljs-type">int</span> right)</span> </span>{
+    <span class="hljs-keyword">if</span> (left == right) {
+        <span class="hljs-comment">// Dãy chỉ gồm 1 phần tử, ta không cần sắp xếp.</span>
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-type">int</span> mid = (left + right) / <span class="hljs-number">2</span>;
+    <span class="hljs-comment">// Sắp xếp 2 phần</span>
+    <span class="hljs-built_in">mergeSort</span>(data, left, mid);
+    <span class="hljs-built_in">mergeSort</span>(data, mid + <span class="hljs-number">1</span>, right);
+
+    <span class="hljs-comment">// Trộn 2 phần đã sắp xếp lại</span>
+    <span class="hljs-type">int</span> i = left, j = mid + <span class="hljs-number">1</span>; <span class="hljs-comment">// phần tử đang xét của mỗi nửa</span>
+    <span class="hljs-type">int</span> cur = <span class="hljs-number">0</span>;               <span class="hljs-comment">// chỉ số trên mảng a</span>
+
+    <span class="hljs-keyword">while</span> (i &lt;= mid || j &lt;= right) { <span class="hljs-comment">// chừng nào còn 1 phần chưa hết phần tử.</span>
+        <span class="hljs-keyword">if</span> (i &gt; mid) {
+            <span class="hljs-comment">// bên trái không còn phần tử nào</span>
+            a[cur++] = data[j++];
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (j &gt; right) {
+            <span class="hljs-comment">// bên phải không còn phần tử nào</span>
+            a[cur++] = data[i++];
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (data[i] &lt; data[j]) {
+            <span class="hljs-comment">// phần tử bên trái nhỏ hơn</span>
+            a[cur++] = data[i++];
+        } <span class="hljs-keyword">else</span> {
+            a[cur++] = data[j++];
+        }
+    }
+
+    <span class="hljs-comment">// copy mảng a về mảng data</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; cur; i++)
+        data[left + i] = a[i];
+}
+</code></pre></div>
+</div>
+<h2 id="minh-hoa-3">Minh họa</h2>
+<p>Bạn có thể vào <a class="external-link" data-external="true" href="http://visualgo.net/sorting">VisuAlgo</a>.</p>
+<ul>
+<li>Chọn <strong>Merge</strong> ở thanh menu bên trên.</li>
+<li>Ấn vào nút <code>Create</code> ở phía dưới trang để tạo một dãy mới</li>
+<li>Ấn vào <code>Sort</code>, rồi <code>Go</code> để chạy thuật toán.</li>
+</ul>
+<h1 id="sap-xep-vun-dong-heapsort">Sắp xếp vun đống (HeapSort)</h1>
+<h2 id="y-tuong-4">Ý tưởng</h2>
+<p>Ta lưu mảng vào CTDL <a href="selfstudy://article/translate/wcipeg/Binary-Heap">Heap</a>.</p>
+<p>Ở mỗi bước, ta lấy ra phần tử nhỏ nhất trong heap, cho vào mảng đã sắp xếp.</p>
+<h2 id="uu-diem-4">Ưu điểm</h2>
+<ul>
+<li>Cài đặt đơn giản nếu đã có sẵn thư viện Heap.</li>
+<li>Chạy nhanh, độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span>.</li>
+</ul>
+<h2 id="nhuoc-diem-4">Nhược điểm</h2>
+<ul>
+<li>Không ổn định</li>
+</ul>
+<h2 id="code-4">Code</h2>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-cpp"><code>Heap h = <span class="hljs-built_in">Heap</span>();
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+    <span class="hljs-comment">// thêm phần tử vào heap</span>
+    h.<span class="hljs-built_in">push</span>(data[i]);
+}
+<span class="hljs-type">int</span> a[MAXN];
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+    <span class="hljs-comment">// lấy phần tử nhỏ nhất và cho vào mảng đã sắp xếp</span>
+    a[i] = h.<span class="hljs-built_in">pop</span>();
+}
+</code></pre></div>
+</div>
+<h1 id="sap-xep-nhanh-quicksort">Sắp xếp nhanh (QuickSort)</h1>
+<h2 id="y-tuong-5">Ý tưởng</h2>
+<ul>
+<li>Chia dãy thành 2 phần, một phần &quot;lớn&quot; và một phần &quot;nhỏ&quot;.
+<ul>
+<li>Chọn một khóa <strong>pivot</strong></li>
+<li>Những phần tử lớn hơn <strong>pivot</strong> chia vào phần lớn</li>
+<li>Những phần tử nhỏ hơn hoặc bằng <strong>pivot</strong> chia vào phần nhỏ.</li>
+</ul>
+</li>
+<li>Gọi đệ quy để sắp xếp 2 phần.</li>
+</ul>
+<h2 id="uu-diem-5">Ưu điểm</h2>
+<ul>
+<li>Chạy nhanh (nhanh nhất trong các thuật toán sắp xếp dựa trên việc só sánh các phần tử). Do đó quicksort được sử dụng trong nhiều thư viện của các ngôn ngữ như Java, C++ (hàm <code>sort</code> của C++ dùng Intro sort, là kết hợp của Quicksort và Insertion Sort).</li>
+</ul>
+<h2 id="nhuoc-diem-5">Nhược điểm</h2>
+<ul>
+<li>Tùy thuộc vào cách chia thành 2 phần, nếu chia không tốt, độ phức tạp trong trường hợp xấu nhất có thể là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>. Nếu ta chọn pivot ngẫu nhiên, thuật toán chạy với độ phức tạp trung bình là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span> (trong trường hợp xấu nhất vẫn là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, nhưng ta sẽ không bao giờ gặp phải trường hợp đó).</li>
+<li>Không ổn định.</li>
+</ul>
+<h2 id="code-5">Code</h2>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">quickSort</span><span class="hljs-params">(<span class="hljs-type">int</span> a[], <span class="hljs-type">int</span> left, <span class="hljs-type">int</span> right)</span> </span>{
+    <span class="hljs-type">int</span> i = left, j = right;
+    <span class="hljs-type">int</span> pivot = a[left + <span class="hljs-built_in">rand</span>() % (right - left)];
+    <span class="hljs-comment">// chia dãy thành 2 phần</span>
+    <span class="hljs-keyword">while</span> (i &lt;= j) {
+        <span class="hljs-keyword">while</span> (a[i] &lt; pivot)
+            ++i;
+        <span class="hljs-keyword">while</span> (a[j] &gt; pivot)
+            --j;
+
+        <span class="hljs-keyword">if</span> (i &lt;= j) {
+            <span class="hljs-built_in">swap</span>(a[i], a[j]);
+            ++i;
+            --j;
+        }
+    }
+    <span class="hljs-comment">// Gọi đệ quy để sắp xếp các nửa</span>
+    <span class="hljs-keyword">if</span> (left &lt; j)
+        <span class="hljs-built_in">quickSort</span>(a, left, j);
+    <span class="hljs-keyword">if</span> (i &lt; right)
+        <span class="hljs-built_in">quickSort</span>(a, i, right);
+}
+</code></pre></div>
+</div>
+<h2 id="minh-hoa-4">Minh họa</h2>
+<p>Bạn có thể vào <a class="external-link" data-external="true" href="http://visualgo.net/sorting">VisuAlgo</a>.</p>
+<ul>
+<li>Chọn <strong>Quick</strong> ở thanh menu bên trên.</li>
+<li>Ấn vào nút <code>Create</code> ở phía dưới trang để tạo một dãy mới</li>
+<li>Ấn vào <code>Sort</code>, rồi <code>Go</code> để chạy thuật toán.</li>
+</ul>
+<h1 id="sap-xep-co-so-radixsort">Sắp xếp cơ số (RadixSort)</h1>
+<h2 id="y-tuong-6">Ý tưởng</h2>
+<p>Khác với tất cả các thuật toán nêu trên, RadixSort không sử dụng việc so sánh 2 phần tử.</p>
+<ul>
+<li>Đầu tiên, thuật toán sẽ chia các phần tử thành các nhóm, dựa trên chữ số cuối cùng (hoặc dựa theo bit cuối cùng, hoặc vài bit cuối cùng).</li>
+<li>Sau đó ta đưa các nhóm lại với nhau, và được danh sách sắp xếp theo chữ số cuối của các phần tử. Quá trình này lặp đi lặp lại với chữ số át cuối cho tới khi tất cả vị trí chữ số đã sắp xếp.</li>
+</ul>
+<h2 id="uu-diem-6">Ưu điểm</h2>
+<ul>
+<li>Có thể chạy nhanh hơn các thuật toán sắp xếp sử dụng so sánh. Ví dụ nếu ta sắp xếp các số nguyên 32 bit, và chia nhóm theo 1 bit, thì độ phức tạp là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span>. Trong trường hợp tổng quát, độ phức tạp là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mop">max</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)))</span></span></span></span></li>
+</ul>
+<h2 id="nhuoc-diem-6">Nhược điểm</h2>
+<ul>
+<li>Không thể sắp xếp số thực.</li>
+</ul>
+<h2 id="minh-hoa-5">Minh họa</h2>
+<p>Bạn có thể vào <a class="external-link" data-external="true" href="http://visualgo.net/sorting">VisuAlgo</a>.</p>
+<ul>
+<li>Chọn <strong>Radix</strong> ở thanh menu bên trên.</li>
+<li>Ấn vào nút <code>Create</code> ở phía dưới trang để tạo một dãy mới</li>
+<li>Ấn vào <code>Sort</code>, rồi <code>Go</code> để chạy thuật toán.</li>
+</ul>
+<h1 id="nguon-tham-khao">Nguồn tham khảo</h1>
+<ul>
+<li><a class="external-link" data-external="true" href="https://www.topcoder.com/community/data-science/data-science-tutorials/sorting/">Topcoder</a></li>
+<li><a class="external-link" data-external="true" href="http://visualgo.net/sorting">VisuAlgo</a></li>
+<li><a class="external-link" data-external="true" href="http://en.wikipedia.org/wiki">Wikipedia</a></li>
+</ul>
+
+  </article>
+</body>
+</html>

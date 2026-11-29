@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Aho Corasick</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="aho-corasick">Aho Corasick</h1>
+<p><strong>Nguồn</strong>: <a class="external-link" data-external="true" href="https://cp-algorithms.com/string/aho_corasick.html#toc-tgt-3">emaxx</a></p>
+<h2 id="luu-y">Lưu ý</h2>
+<p>Trước khi đọc bài viết này bạn cần nắm được các kiến thức sau:</p>
+<ul>
+<li><a href="selfstudy://article/algo/string/basic">Xử lý xâu</a></li>
+<li><a href="selfstudy://article/translate/wcipeg/kmp">KMP</a></li>
+<li><a href="/algo/data-structures/trie">Trie</a></li>
+</ul>
+<h2 id="gioi-thieu">Giới thiệu</h2>
+<p>Như các bạn đã biết:</p>
+<ul>
+<li>Thuật toán <a href="selfstudy://article/translate/wcipeg/kmp">KMP</a> giúp tìm kiếm 1 xâu con (pattern) trong 1 xâu lớn với độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> là độ dài 2 xâu.</li>
+<li>Cấu trúc dữ liệu <a href="/algo/data-structures/trie">Trie</a> giúp chúng ta lưu trữ và tìm kiếm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>.</li>
+</ul>
+<p>Cấu trúc dữ liệu <strong>Aho-Corasick</strong> có thể hình dung như 1 sự kết hợp giữa trie và KMP:</p>
+<p>// IN PROGRESS</p>
+
+  </article>
+</body>
+</html>

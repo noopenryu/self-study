@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Kĩ năng đọc đề Topcoder</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="ki-nang-doc-de-topcoder">Kĩ năng đọc đề Topcoder</h1>
+<p><strong>Tác giả</strong>: <a class="external-link" data-external="true" href="https://www.topcoder.com/member-profile/antimatter">antimatter</a></p>
+<p><strong>Nguồn</strong>: <a class="external-link" data-external="true" href="https://www.topcoder.com/community/data-science/data-science-tutorials/how-to-dissect-a-topcoder-problem-statement/">Topcoder</a></p>
+<h1 id="ve-topcoder">Về Topcoder</h1>
+<p><a class="external-link" data-external="true" href="https://topcoder.com">Topcoder</a> là một trang web tổ chức các kỳ thi thuật toán lâu đời và có uy tín nhất. Với hàng nghìn đề bài từ các kỳ thi đã diễn ra, Topcoder là một nguồn để luyện tập rất hiệu quả.</p>
+<p>Bạn có thể vào <a class="external-link" data-external="true" href="https://arena.topcoder.com">Web Arena</a> để tìm các bài cũ của Topcoder và làm bài.</p>
+<h1 id="gioi-thieu">Giới thiệu</h1>
+<p>Đã bao nhiêu lần bạn đăng kí SRM (Topcoder Single Round Matches), vào phòng thi khi hệ thống báo, và khi bắt đầu, bạn mở 250... và thấy cực khó hiểu.</p>
+<p>Có thể điều ấy chưa bao giờ xảy ra với bạn. Bạn có thể may mắn, hoặc bạn đã có kĩ năng đọc đề vô địch. Tuy nhiên, rất nhiều người đầy kinh nghiệm (vâng, cả nick đỏ) có thể bó tay ngồi nhìn đề mà không hiểu gì. Vấn đề này rõ là nghiêm trọng. Làm sao bạn có thể giải bài khi không có bất cứ ý tưởng nào về việc mình đang làm chứ?</p>
+<p>May mắn thay, các bài toán trên Topcoder được viết theo một cách đặc biệt.</p>
+<p>Biết được hướng làm của mình quanh các chủ đề khác nhau sẽ giúp bạn hiểu rõ nội dung của bài toán hơn.</p>
+<h2 id="cac-muc-cua-de-bai">Các mục của đề bài</h2>
+<h3 id="muc-de-bai-problem-statement">Mục đề bài (Problem Statement)</h3>
+<p>Đề bài thường bắt đầu bằng việc trình bày về bài toán, thông qua một câu chuyện thực tế hoặc một câu chuyện mà tác giả tưởng tượng ra. Thường thì ta có thể bỏ qua những chi tiết rườm rà đó. Nhưng không phải lúc nào ta cũng có thể bỏ qua những câu chuyện đó vì nó có thể có liên quan rất chặt chẽ, ví dụ như trong bài <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=5849&amp;pm=2911">MatchMaking</a>(SRM 203 Div I Easy / Div II Medium).</p>
+<p>Mục này thường đa dạng từ bài toán này đến bài toán khác, dựa trên phong cách viết của người ra đề. Đề bài cũng có thể chứa thêm nhiều thứ như:</p>
+<ul>
+<li>
+<p>Mô tả về những gì bạn cần làm một cách tổng quan. Ví dụ như, <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=5849&amp;pm=2913">UserName</a>(SRM 203, Div 2 easy). Yêu cầu của đề bài là cần bạn tìm biến thể đầu tiên của các username cho trước mà chưa được lấy. Để ý rằng bài toán chưa đề cập tới tên hay kiểu biến số, hoặc cấu trúc của input.</p>
+</li>
+<li>
+<p>Mô tả sơ về input, ví dụ như kiểu và tên biến trong input, cũng như mối liên hệ và ý nghĩa của chúng.</p>
+</li>
+</ul>
+<h3 id="dinh-nghia-ham-definition">Định nghĩa hàm (Definition)</h3>
+<p>Tiếp đến là phần địch nghĩa hàm. Đây là phần đặc biệt chỉ có trong các đề Topcoder. Ví dụ:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-plaintext"><code>Definition
+
+Class:             QuipuReader
+Method:            readKnots
+Parameters:        String[]
+Returns:           int[]
+Method signature:  int[] readKnots(String[] knots)
+(be sure your method is public)
+
+</code></pre></div>
+</div>
+<p>Để nộp bài lên Topcoder, bạn không cần viết chương trình đầy đủ, mà chỉ cần viết 1 class, trong đó có 1 public method. Kiểu dữ liệu trả về và định nghĩa của hàm phải đúng theo yêu cầu của đề bài. Chú ý là khác với hầu hết các trang web khác, bạn không cần phải đọc input / viết output.</p>
+<p>Ví dụ:</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-java"><code><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">QuipuReader</span> {
+    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span>[] <span class="hljs-title function_">readKnots</span><span class="hljs-params">(String[] knots)</span> {
+        <span class="hljs-comment">// code</span>
+    }
+}
+</code></pre></div>
+</div>
+<p><strong>C++</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-cpp"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">QuipuReader</span> {
+  <span class="hljs-keyword">public</span>:
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">readKnots</span><span class="hljs-params">(vector&lt;string&gt; knots)</span> </span>{
+        <span class="hljs-comment">// code</span>
+    }
+};
+</code></pre></div>
+</div>
+<p>Chú ý rằng phần định nghĩa hàm sẽ phụ thuộc vào ngôn ngữ mặc định của bạn.</p>
+<h3 id="phan-chu-giai-notes">Phần chú giải (Notes)</h3>
+<p>Phần lưu ý không phải lúc nào cũng xuất hiện. Nhưng nếu có, HÃY ĐỌC NÓ! Thông thường thì nó sẽ nhấn mạnh các trường hợp hiểm, hoặc cung cấp thêm những thông tin mà có thể chưa được nhắc tới trong phần Đề bài.</p>
+<h3 id="dieu-kien-rang-buoc-constraints">Điều kiện rằng buộc (Constraints)</h3>
+<p>Mục điều kiện ràng buộc luôn quan trọng nhất. Nó sẽ liệt kê ràng buộc dữ liệu trong Input. Việc này giúp bạn biết rõ về các thông tin quan trọng ví dụ như bao nhiêu bộ nhớ được cấp phát hoặc độ phức tạp thuật toán phải là bao nhiêu.</p>
+<p>Cẩn thận các giới hạn. Đôi khi nó sẽ giúp bạn tìm ra thuật toán chính xác, hoặc là làm giảm độ khó cho các thuật toán không hiệu quả bằng để chạy đúng thời gian. Sẽ có một sự khác biệt rất lớn giữa input gồm 50 số và 5 số, cả hai đều quan trọng với solution sẽ pass, và dễ hơn cho việc viết code.</p>
+<h3 id="vi-du-examples">Ví dụ (Examples)</h3>
+<p>Mục này là danh sách các test bạn có thể chạy thử. Nó cho input (theo đúng quy định) và đáp án, và đôi khi có thêm lời giải thích về test khi cần thiết.</p>
+<p>Thông thường bạn nên test code của mình với tất cả các test ví dụ. Trong đó thường sẽ có những test hiểm, những trường hợp mà có thể bạn chưa từng nghĩ đến, và một test ngẫu nhiên lớn. Chú ý rằng để được điểm của bài sau khi kỳ thi kết thúc, code của bạn phải chạy đúng với tất cả các test được Topcoder chuẩn bị từ trước (thường số test có thể là 100 - 200).</p>
+<p>Các ví dụ này không phải lúc nào cũng bao quát hết trường hợp! Code bạn chạy đúng với các test ví dụ không có nghĩa là nó đúng. Vì vậy hãy test nhiều, và nghĩ ra các test của chính bạn. Chú ý rằng sau <strong>Coding Phase</strong>, Topcoder còn có phần <strong>Challenge Phase</strong> - bạn có thể dùng các test của bạn để bắt lỗi sai trong code người khác và được thêm điểm.</p>
+<h1 id="bai-toan-vi-du">Bài toán ví dụ</h1>
+<p>Bây giờ chúng ta sẽ thử một bài toán, phân tích nó, từng bước một.</p>
+<p>Hãy đọc đề <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4775&amp;pm=2297">BettingMoney</a>, vòng SRM 191 Div 2 Easy. Đầu tiên ta phân ra các phần của đề bài. Bài toán nói về chủ đề đánh bạc và một số thông tin về nó. Chúng ta lại có một mô tả về input - các dạng dữ liệu, kiểu biến, và những đại lượng nó đại điện. Sau đó chúng ta có yêu cầu: xác định lãi tối đa của 1 ngày.</p>
+<p>Chú ý hai đoạn giải thích ở cuối bài toán: đoạn đầu cung cấp một ví dụ của test, và đoạn thứ hai là một test hoàn chỉnh, cực kì giúp ích cho bạn trong việc hiểu đề bài.</p>
+<p>Phần chú giải trong bài này cung cấp thêm nhiều thông tin:</p>
+<ul>
+<li>Trong các phần đề bài, bạn có thể sẽ không biết rằng 100 cent = 1 dollar.</li>
+<li>Kết quả có thể là số âm</li>
+<li>Tiền lãi thu được là tất cả những gì ta cần quan tâm khi đặt cược.</li>
+</ul>
+<p>Các giới hạn được đề cập rõ ràng. Phần input mảng sẽ gồm đúng số phần tử, giữa 1 và 50. (50 là một con số khá lớn đối với truyền thống của topcoder với input). Kết quả cuối cùng sẽ giữa 0 và cùng với kích thước là số âm (nghĩa là,  bạn có một suy nghĩ, rằng ai đo sẽ thắng phần cá cược). Mỗi phần tử của mảng nằm trong khoảng 0 và 5000. Điều này để chắc chắn kiểu dữ liệu integer sẽ đủ để giải quyết bài toán.</p>
+<p>Cuối cùng, là phần ví dụ. Thường thì đề bài sẽ bao gồm một ví dụ test cùng chú giải, là test số 0. Sau đó là các test khác có chú giải hoặc không. Ta cũng cần lưu ý rằng một test ví dụ có kết quả là số âm, để bổ sung cho phần lưu ý.</p>
+<h1 id="mot-bai-toan-phuc-tap-hon">Một bài toán phức tạp hơn</h1>
+<p>Bây giờ hãy nhìn qua <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4655&amp;pm=1835">Poetry</a>, vòng SRM 170 Div 2 Hard. Đối với bài toán này, bạn rất khó để giải được trong thời gian cho phép, nhưng chúng ta hãy cùng thử nghiên cứu đề bài.</p>
+<p>Mục đầu tiên cho bạn biết ngay về việc bạn cần làm - bạn được cho một bài thơ, và bạn phải xác định về cách gieo vần. Phần còn lại của mục này làm rõ hơn về các cách gieo vần.</p>
+<p>Đây là một bài toán mà có rất nhiều định nghĩa, và với mỗi định nghĩa bạn nên đọc qua ít nhất vài lần, để có thể hiểu rõ được mỗi liên hệ giữa chúng.</p>
+<p>Sau đó là một dòng lưu ý về một điểm có thể bị bỏ qua: một dòng trắng sẽ được dánh dấu là một khoảng cách trong cách gieo vần.</p>
+<p>Phần ràng buộc khá cơ bản như các bài toán topcoder khác: sẽ có từ 1 đến 50 dòng trong bài thơ, mỗi dòng từ 0 tới 50 kí tự. Chỉ khoảng cách và các chữ cái được cho phép, và chỉ có một từ hợp pháp trong bài.</p>
+<p>Cuối cùng là một vài ví dụ. Thường, các bài toán thường đánh đố hoặc có một đề bài phức tạp cùng nhiều ví dụ hơn, để làm rõ ít nhất một vài điểm trong đề bài. Nhắc lại, điều này không có nghĩa rằng bạn đúng các test đấy là tương đương bạn có một bài giải đầy đủ và hoàn toàn chính xác, nhưng nó sẽ có cơ hội cao hơn để tìm các lỗi nếu có nhiều ví dụ bạn biết kết quả.</p>
+<h1 id="bai-tap-luyen-tap">Bài tập luyện tập</h1>
+<p>Đây là danh sách các bài toán tương tự, được xếp thành các nhóm theo độ khó hiểu. Hãy tự làm trong phòng Arena Practice Rooms. Ngay cả việc bạn không thể giải chúng, ít nhất bạn có thể tìm ra bài toán muốn bạn làm gì khi phân chia thành các phần khác nhau.</p>
+<h2 id="de-cap-den-trong-bai-viet-nay">Đề cập đến trong bài viết này</h2>
+<ul>
+<li>SRM 203 Div 2 Easy - <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=5849&amp;pm=2913">UserName</a></li>
+<li>SRM 191 Div 2 Easy - <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4775&amp;pm=2297">BettingMoney</a></li>
+<li>SRM 203 Div 1 Easy - <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=5849&amp;pm=2911">MatchMaking</a></li>
+<li>SRM 170 Div 2 Hard - <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4655&amp;pm=1835">Poetry</a></li>
+</ul>
+<h2 id="cac-bai-tuong-tu">Các bài tương tự</h2>
+<ul>
+<li>SRM 146 Div 2 Easy – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4535&amp;pm=1692">Yahtzee</a></li>
+<li>SRM 200 Div 2 Easy – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=5075&amp;pm=2868">NoOrderOfOperations</a></li>
+<li>SRM 185 Div 2 Easy – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4745&amp;pm=1962">PassingGrade</a></li>
+<li>SRM 155 Div 2 Easy – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4580&amp;pm=1686">Quipu</a></li>
+<li>SRM 147 Div 2 Easy – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4540&amp;pm=1667">CCipher</a></li>
+<li>SRM 208 Div 1 Easy – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=5854&amp;pm=2923">TallPeople</a></li>
+<li>SRM 173 Div 1 Easy – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4670&amp;pm=2002">WordForm</a></li>
+<li>SRM 162 Div 1 Easy – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4615&amp;pm=1846">PaperFold</a></li>
+</ul>
+<h2 id="cac-bai-kho-hon">Các bài khó hơn</h2>
+<ul>
+<li>SRM 197 Div 2 Hard – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=5072&amp;pm=2829">QuickSums</a></li>
+<li>SRM 158 Div 1 Hard – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4598&amp;pm=1157">Jumper</a></li>
+<li>SRM 170 Div 1 Easy – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4655&amp;pm=1915">RecurrenceRelation</a></li>
+<li>SRM 177 Div 1 Easy – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4690&amp;pm=1609">TickTick</a></li>
+<li>SRM 169 Div 2 Hard – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4650&amp;pm=1876">Twain</a></li>
+<li>SRM 155 Div 1 Med – <a class="external-link" data-external="true" href="http://community.topcoder.com/tc?module=ProblemDetail&amp;rd=4580&amp;pm=1694">QuipuReader</a></li>
+</ul>
+
+  </article>
+</body>
+</html>

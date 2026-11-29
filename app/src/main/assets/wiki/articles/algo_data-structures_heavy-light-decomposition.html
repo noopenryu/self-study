@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Heavy-Light Decomposition (HLD)</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="heavy-light-decomposition-hld">Heavy-Light Decomposition (HLD)</h1>
+<p><strong>Tác giả:</strong></p>
+<ul>
+<li>Phạm Hoàng Hiệp – University of Georgia</li>
+</ul>
+<p><strong>Reviewer:</strong></p>
+<ul>
+<li>Nguyễn Minh Hiển - Trường Đại học Công Nghệ, ĐHQGHN</li>
+<li>Nguyễn Minh Nhật - Trường THPT chuyên Khoa học Tự nhiên, ĐHQGHN</li>
+<li>Đặng Đoàn Đức Trung - UT Austin</li>
+</ul>
+<h2 id="mo-dau">Mở đầu</h2>
+<h3 id="gioi-thieu-ve-hld">Giới thiệu về HLD</h3>
+<p><strong>Heavy-Light Decomposition (HLD)</strong>, dịch ra tiếng Việt là phân chia nặng nhẹ là một kỹ thuật thường được dùng trong những bài toán xử lý trên cây.</p>
+<p>Trong bài viết này, để ngắn gọn và dễ nhớ, chúng ta sẽ gọi tên kỹ thuật là <strong>HLD</strong>.</p>
+<p>Tuy nghe tên có vẻ kinh khủng nhưng trên thực tế, đây là một kỹ thuật có ý tưởng khá tự nhiên và có tính ứng dụng cao, có thể được sử dụng trong nhiều bài tập.</p>
+<h3 id="kien-thuc-can-biet">Kiến thức cần biết</h3>
+<ul>
+<li>Các thuật toán duyệt đồ thị cơ bản (DFS, BFS, ...)</li>
+<li>Cây</li>
+<li><a href="selfstudy://article/algo/data-structures/lca">Lowest Common Ancestor (LCA) - Tổ tiên chung gần nhất</a></li>
+<li><a href="selfstudy://article/algo/data-structures/segment-tree-extend">Segment Tree</a></li>
+<li><a href="selfstudy://article/algo/graph-theory/euler-tour-on-tree">Euler tour on tree</a> (nên biết nhưng không bắt buộc)</li>
+</ul>
+<h3 id="bai-toan">Bài toán</h3>
+<p>Để trả lời câu hỏi HLD sẽ giúp chúng ta làm gì, chúng ta sẽ cùng giải một bài toán.</p>
+<p>Trước hết, chúng ta sẽ đến với phiên bản dễ hơn của bài toán như sau.</p>
+<p>Cho một mảng số nguyên dương gồm tối đa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span> phần tử. Chúng ta cần xử lý tối đa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span> truy vấn thuộc một trong hai loại sau:</p>
+<ul>
+<li>Cập nhật giá trị của phần tử thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> thành <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></li>
+<li>Tính tổng XOR của tất cả các phần tử trong đoạn từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></li>
+</ul>
+<p>Bài toán trên là một bài toán quen thuộc và có thể được xử lý đơn giản bằng cách sử dụng Segment Tree. Nhưng, giả sử thay vì mảng một chiều, chúng ta cần xử lý bài toán trên cây thì phải làm như thế nào?</p>
+<h4>Phát biểu bài toán</h4>
+<p>Bạn đọc có thể đọc đề bài cụ thể và nộp code tại <a class="external-link" data-external="true" href="http://www.usaco.org/current/index.php?page=viewproblem2&amp;cpid=921">đây</a></p>
+<p>Cho một cây (một đồ thị có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> đỉnh và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> cạnh và giữa hai đỉnh bất kỳ có đúng một đường đi giữa chúng). Mỗi đỉnh được gán một giá trị. Chúng ta cần xử lý hai loại truy vấn</p>
+<ul>
+<li>Cập nhật giá trị của đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> thành <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></li>
+<li>Tính tổng XOR của tất cả các giá trị trên đường đi từ đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> đến đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></li>
+</ul>
+<p>Đường đi từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> trên đồ thị được định nghĩa là một chuỗi các đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> trong đó tồn tại một cạnh nối giữa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, ..., <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>. Với mỗi cặp đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> bất kỳ trên cây tồn tại một và chỉ một đường đi từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>.</p>
+<h2 id="hld">HLD</h2>
+<h3 id="y-tuong-chinh">Ý tưởng chính</h3>
+<p>Vậy chính xác thì HLD sẽ làm gì để giúp chúng ta giải được phiên bản &quot;trên cây&quot; của bài toán trên? Liệu chúng ta có thể biến cây cho trước thành một mảng để giải bài toán trên đó? Câu trả lời là không. Tuy nhiên chúng ta có thể chia cây thành một số phần, và giải bài toán trên từng phần đó.
+Cụ thể như sau, giả sử có cây sau đây</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/heavy-light-decomposition/hld1.webp" alt="hld1.png"></p>
+<p>Không mất tính tổng quát, có thể coi đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> là gốc của cây. Với mỗi đỉnh không phải lá trên cây, chúng ta sẽ đánh dấu những cạnh nối đỉnh đó với con có kích thước cây con lớn nhất của của nó.</p>
+<p>Ví dụ, xét đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span> có ba đỉnh con lần lượt là đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">17</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">18</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">19</span></span></span></span>.  Cây con ở hai đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">18</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">19</span></span></span></span> có kích thước là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, còn cây con ở đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">17</span></span></span></span> có kích thước là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>.</p>
+<p>Vì vậy, chúng ta sẽ đánh dấu cạnh nối giữa đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span> và đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">17</span></span></span></span> (tô màu đỏ). Làm tương tự với các đỉnh còn lại, chúng ta được cây như hình vẽ dưới đây.</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/heavy-light-decomposition/hld2.webp" alt="hld2.png"></p>
+<p>Chúng ta sẽ gọi những cạnh màu đỏ là những <strong>&quot;cạnh nặng&quot; (heavy edges)</strong> vì chúng nối một đỉnh với đỉnh con <strong>&quot;nặng nhất&quot;</strong>. Những cạnh còn lại sẽ được gọi là những <strong>&quot;cạnh nhẹ&quot; (light edges)</strong></p>
+<p>Có thể thấy rằng, những cạnh được đánh dấu sẽ tạo thành các <strong>&quot;chuỗi&quot;</strong> đi từ trên xuống dưới. Ví dụ như chuỗi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">17</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span></span></span></span> hay chuỗi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">11</span></span></span></span>. Các đỉnh là lá cũng có thể coi là một chuỗi riêng.</p>
+<p>Với cách quy ước trên, ta có thể thấy rằng hai chuỗi &quot;liền nhau&quot; được nối với nhau bởi một cạnh nhẹ. Hai chuỗi &quot;liền nhau&quot; là hai chuỗi mà tồn tại đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> nằm ở một chuỗi và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> nằm ở chuỗi còn lại sao cho <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> có cạnh nối trực tiếp với nhau. Do <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> khác chuỗi nên cạnh nối giữa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> là cạnh nhẹ. Hai chuỗi không thể nối ở nhiều hơn một cặp điểm.</p>
+<p>Khi đó, chúng ta có thể chứng minh được rằng đường đi giữa hai đỉnh <strong>bất kỳ</strong> trên cây đi qua không quá <strong><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span></strong> chuỗi. Bạn đọc có thể tự chứng minh nhận xét trên trước khi đọc chứng minh bên dưới.</p>
+<details>
+<summary>Chứng minh</summary>
+<p>
+<p>Xét một đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> được nối với đỉnh cha của nó là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> bởi một cạnh nhẹ. Giả sử kích thước cây con của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> và kích thước cây con của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>. Do cạnh nặng đi từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> không được nối xuống <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> nên chắc chắn tồn tại một con khác của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> có kích thước cây con <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>. Vì vậy, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></p>
+<p>Do với mỗi lần nhảy qua cạnh nhẹ, kích thước của cây con ở đỉnh sau khi nhảy sẽ tăng ít nhất là gấp đôi nên ta có thể kết luận rằng để đi lên một tổ tiên bất kỳ ở phía trên thì có thể nhảy qua không quá <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> cạnh nhẹ. Do mỗi lần đi qua cạnh nhẹ chính là một lần nhảy sang chuỗi mới nên từ một đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> lên tổ tiên bất kỳ của nó sẽ chỉ đi qua <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span> chuỗi.</p>
+<p>Khi đó, từ hai đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> bất kỳ, chúng ta có thể tìm LCA của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> và đi từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> đến LCA. Số chuỗi đi qua sẽ không quá <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span></p>
+</p>
+</details>
+<p>Ngoài ra, nếu ta duyệt cây bằng DFS <em>ưu tiên các đỉnh liền trong chuỗi trước</em>, ta có thể nhận thấy là các đỉnh trên cùng một chuỗi sẽ nằm kế tiếp nhau trên thứ tự DFS, và vì thế việc truy vấn một đoạn con bất kì trên một chuỗi nào đó có thể được thực hiện trên Segment tree với độ phức tạp là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span>.</p>
+<p>Như vậy, chúng ta đi qua không quá <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span> chuỗi, với mỗi chuỗi chúng ta có thể thực hiện trả lời truy vấn hoặc update trong <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span> trên Segment tree nên độ phức tạp cho việc trả lời các truy vấn và cập nhật trên một đường đi giữa hai đỉnh bất kỳ trên cây là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1484em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8984em;"><span style="top:-3.1473em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span></p>
+<h3 id="chi-tiet-cai-dat">Chi tiết cài đặt</h3>
+<p>Thông thường, do việc sử dụng HLD sẽ đi kèm với một cấu trúc dữ liệu nào đó và duyệt đồ thị, code có thể sẽ dài và gồm nhiều phần. Tuy nhiên, nếu nắm chắc ý tưởng chính thì cài đặt HLD rất đơn giản.</p>
+<h4>Tiền xử lý</h4>
+<p>Đầu tiên, ta cần phải tính kích thước của cây con từng đỉnh để lấy ra các con &quot;nặng&quot; của từng đỉnh một. Ngoài ra, ta cần tính thêm độ sâu các đỉnh để phục vụ cho thao tác tính LCA.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> s, <span class="hljs-type">int</span> p = <span class="hljs-number">-1</span>)</span> </span>{
+    Sz[s] = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u : AdjList[s]) {
+        <span class="hljs-keyword">if</span> (u == p)
+            <span class="hljs-keyword">continue</span>;
+        Par[u] = s;
+        Depth[u] = Depth[s] + <span class="hljs-number">1</span>;
+        <span class="hljs-built_in">Dfs</span>(u, s);
+        Sz[s] += Sz[u];
+    }
+}
+</code></pre></div>
+</div>
+<p>mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.2222em;"></span><span class="mord text"><span class="mord texttt">Sz</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord texttt">Depth</span></span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Par</span></span></span></span></span> lần luợt lưu kích thuớc cây con, độ sâu và cha (tổ tiên trực tiếp) của các đỉnh trên cây
+mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.2222em;"></span><span class="mord text"><span class="mord texttt">AdjList</span></span></span></span></span> là mảng vector để lưu lại thông tin về đồ thị. <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">AdjList</span></span><span class="mopen">[</span><span class="mord mathnormal">s</span><span class="mclose">]</span></span></span></span> là vector gồm các đỉnh kề với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span>.</p>
+<h4>Tìm cạnh nặng, cạnh nhẹ và tạo các chuỗi</h4>
+<p>Sau đó chúng ta thực hiện phân chia các đỉnh vào các chuỗi. Với mỗi đỉnh, cần lưu lại chuỗi của đỉnh và vị trí của đỉnh khi đặt các chuỗi liên tiếp với nhau (để thuận tiện cho việc xử lý truy vấn). Với mỗi chuỗi, chúng ta cần biết đỉnh đầu tiên của chuỗi (để thực hiện việc nhảy giữa các chuỗi).</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Hld</span><span class="hljs-params">(<span class="hljs-type">int</span> s, <span class="hljs-type">int</span> p = <span class="hljs-number">-1</span>)</span> </span>{
+    <span class="hljs-keyword">if</span> (!ChainHead[CurChain]) {
+        ChainHead[CurChain] = s;
+    }
+    ChainID[s] = CurChain;
+    Pos[s] = CurPos;
+    Arr[CurPos] = s;
+    CurPos++;
+    <span class="hljs-type">int</span> nxt = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u : AdjList[s]) {
+        <span class="hljs-keyword">if</span> (u != p) {
+            <span class="hljs-keyword">if</span> (nxt == <span class="hljs-number">0</span> || Sz[u] &gt; Sz[nxt])
+                nxt = u;
+        }
+    }
+    <span class="hljs-keyword">if</span> (nxt)
+        <span class="hljs-built_in">Hld</span>(nxt, s);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u : AdjList[s]) {
+        <span class="hljs-keyword">if</span> (u != p &amp;&amp; u != nxt) {
+            CurChain++;
+            <span class="hljs-built_in">Hld</span>(u, s);
+        }
+    }
+}
+</code></pre></div>
+</div>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">nxt</span></span></span></span></span> là biến dùng để lưu lại đỉnh con &quot;nặng nhất&quot;.
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Arr</span></span></span></span></span> là mảng dùng để lưu lại các chuỗi.
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">ChainID</span></span></span></span></span> là mảng lưu lại số thứ tự của các chuỗi.
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">ChainHead</span></span></span></span></span> là mảng lưu lại node đầu tiên (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.2222em;"></span><span class="mord text"><span class="mord texttt">Depth</span></span></span></span></span> bé nhất) của từng chuỗi để biết khi nào cần nhảy sang chuỗi mới qua cạnh nhẹ.
+Mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Pos</span></span></span></span></span> lưu lại vị trí của các đỉnh trên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Arr</span></span></span></span></span> để tiện xử lý trên segment tree.
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">CurChain</span></span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">CurPos</span></span></span></span></span> lần lượt là các biến lưu lại chỉ số của chuỗi và vị trí trong mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Arr</span></span></span></span></span> để dùng cho chuỗi và đỉnh tiếp theo</p>
+<p>Như vậy, với mỗi đỉnh, chúng ta sẽ tìm cạnh nặng và đi xuống cạnh đó trước. Sau đó, chúng ta sẽ lần lượt tạo ra các chuỗi mới và nhảy sang các đỉnh nhẹ. Như vậy, thứ tự duyệt đồ thị sẽ đảm bảo mỗi chuỗi được lưu đúng thứ tự từ trên xuống dưới trong một đoạn liên tiếp trên mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Arr</span></span></span></span></span>.</p>
+<h4>Tìm LCA</h4>
+<p>Trong phần lớn các bài toán sử dụng HLD để thực hiện truy vấn trên đường đi, chúng ta cần tìm tổ tiên chung gần nhất và thực hiện thao tác lần lượt từ hai đỉnh đến tổ tiên chung này. Rất may là chúng ta có thể sử dụng chính những thông tin đã lưu để tìm ra LCA một cách nhanh chóng.</p>
+<p>Khi nhảy từ một node <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> qua một cạnh nhẹ lên cha của nó, chúng ta luôn nhảy sang một chuỗi có số thứ tự bé hơn (do thứ tự duyệt đồ thị trong hàm HLD) nên để tìm LCA của hai đỉnh, chúng ta sẽ tìm chuỗi chứa LCA đó.</p>
+<p>Liên tục thực hiện nhảy từ chuỗi có số thứ tự lớn hơn lên một chuỗi có số thứ tự bé hơn (Để đảm bảo không bị nhảy quá, luôn chọn đỉnh đang ở chuỗi có số thứ tự lớn hơn để nhảy) cho đến khi hai đỉnh nằm trên cùng một chuỗi.</p>
+<p>Ở đó, đỉnh có độ sâu thấp hơn là LCA của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">LCA</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-keyword">while</span> (ChainID[u] != ChainID[v]) {
+        <span class="hljs-keyword">if</span> (ChainID[u] &gt; ChainID[v]) {
+            u = Par[ChainHead[ChainID[u]]];
+        } <span class="hljs-keyword">else</span> {
+            v = Par[ChainHead[ChainID[v]]];
+        }
+    }
+    <span class="hljs-keyword">if</span> (Depth[u] &lt; Depth[v])
+        <span class="hljs-keyword">return</span> u;
+    <span class="hljs-keyword">return</span> v;
+}
+</code></pre></div>
+</div>
+<h4>Segment tree</h4>
+<p>Duới đây là các thao tác xử lý trên segment tree. Phần này sẽ đủ để xử lý phiên bản không trên cây của bài toán.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-cpp"><code><span class="hljs-type">int</span> ST[MaxN * <span class="hljs-number">4</span>];
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Build</span><span class="hljs-params">(<span class="hljs-type">int</span> id, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span> </span>{
+    <span class="hljs-keyword">if</span> (l == r) {
+        ST[id] = Val[Arr[l]];
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-type">int</span> mid = (l + r) / <span class="hljs-number">2</span>;
+    <span class="hljs-built_in">Build</span>(id * <span class="hljs-number">2</span>, l, mid);
+    <span class="hljs-built_in">Build</span>(id * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>, mid + <span class="hljs-number">1</span>, r);
+    ST[id] = ST[id * <span class="hljs-number">2</span>] ^ ST[id * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>];
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Upd</span><span class="hljs-params">(<span class="hljs-type">int</span> id, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> pos, <span class="hljs-type">int</span> val)</span> </span>{
+    <span class="hljs-keyword">if</span> (l &gt; pos || r &lt; pos)
+        <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">if</span> (l == r &amp;&amp; l == pos) {
+        ST[id] = val;
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-type">int</span> mid = (l + r) / <span class="hljs-number">2</span>;
+    <span class="hljs-built_in">Upd</span>(id * <span class="hljs-number">2</span>, l, mid, pos, val);
+    <span class="hljs-built_in">Upd</span>(id * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>, mid + <span class="hljs-number">1</span>, r, pos, val);
+    ST[id] = ST[id * <span class="hljs-number">2</span>] ^ ST[id * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>];
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">Calc</span><span class="hljs-params">(<span class="hljs-type">int</span> id, <span class="hljs-type">int</span> tl, <span class="hljs-type">int</span> tr, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span> </span>{
+    <span class="hljs-keyword">if</span> (tl &gt; r || tr &lt; l)
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">if</span> (l &lt;= tl &amp;&amp; tr &lt;= r)
+        <span class="hljs-keyword">return</span> ST[id];
+    <span class="hljs-type">int</span> mid = (tl + tr) / <span class="hljs-number">2</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">Calc</span>(id * <span class="hljs-number">2</span>, tl, mid, l, r) ^ <span class="hljs-built_in">Calc</span>(id * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>, mid + <span class="hljs-number">1</span>, tr, l, r);
+}
+</code></pre></div>
+</div>
+<h4>Các thao tác trên cây</h4>
+<p>Và cuối cùng, chúng ta sẽ có các hàm để xử lý truy vấn trên cây. Tất nhiên có thể đưa toàn bộ phần này vào trong main mà không tăng độ dài code. Tuy nhiên để dễ nhìn và tiện debug, chúng ta sẽ code riêng hàm để xử lý truy vấn trên đuờng đi từ đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> đến đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Update</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> val)</span> </span>{
+    <span class="hljs-built_in">Upd</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N, Pos[x], val);
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">Query</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-type">int</span> lca = <span class="hljs-built_in">LCA</span>(u, v);
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (ChainID[u] != ChainID[lca]) {
+        ans ^= <span class="hljs-built_in">Calc</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N, Pos[ChainHead[ChainID[u]]], Pos[u]);
+        u = Par[ChainHead[ChainID[u]]];
+    }
+    <span class="hljs-keyword">while</span> (ChainID[v] != ChainID[lca]) {
+        ans ^= <span class="hljs-built_in">Calc</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N, Pos[ChainHead[ChainID[v]]], Pos[v]);
+        v = Par[ChainHead[ChainID[v]]];
+    }
+    <span class="hljs-keyword">if</span> (Depth[u] &lt; Depth[v]) {
+        ans ^= <span class="hljs-built_in">Calc</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N, Pos[u], Pos[v]);
+    } <span class="hljs-keyword">else</span> {
+        ans ^= <span class="hljs-built_in">Calc</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N, Pos[v], Pos[u]);
+    }
+    <span class="hljs-keyword">return</span> ans;
+}
+</code></pre></div>
+</div>
+<p>Do bài toán chỉ yêu cầu cập nhật trên điểm nên hàm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.2222em;"></span><span class="mord text"><span class="mord texttt">Update</span></span></span></span></span> không có gì đáng chú ý. Độ phức tạp của hàm này là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span>.</p>
+<p>Hàm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.2222em;"></span><span class="mord text"><span class="mord texttt">Query</span></span></span></span></span> dùng để trả lời truy vấn tổng XOR của các số trên đường đi từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>. Sau đó, chúng ta thực hiện chia đường đi này thành các đoạn trên các chain rồi thực hiện thao tác tính trên từng đoạn.</p>
+<p>Có thể thấy, cách nhảy trong khi tính toán Query chính là cách nhảy khi tìm LCA. Trên thực tế, chúng ta không cần tìm LCA trước mà có thể thực hiện việc đó ngay khi tính Query. Nhưng trong bài này, phần tìm LCA được code riêng một hàm để dễ hiểu và tiện giải thích.</p>
+<h4>Code đầy đủ</h4>
+<p>Dưới đây là code đầy đủ cho bài toán (kết hợp của tất cả các đoạn trên, khai báo biến và hàm main) để bạn đọc tham khảo. (Code nộp AC)</p>
+<details>
+<summary><b>Code</b></summary>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-5">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-5" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MaxN = <span class="hljs-number">1e5</span> + <span class="hljs-number">5</span>;
+
+<span class="hljs-type">int</span> N, Q;
+<span class="hljs-type">int</span> Val[MaxN];
+vector&lt;<span class="hljs-type">int</span>&gt; AdjList[MaxN]; <span class="hljs-comment">// input</span>
+
+<span class="hljs-type">int</span> Par[MaxN];       <span class="hljs-comment">// parent</span>
+<span class="hljs-type">int</span> Depth[MaxN];     <span class="hljs-comment">// do sau cua node</span>
+<span class="hljs-type">int</span> Sz[MaxN];        <span class="hljs-comment">// kich thuoc cua cay con cho cac node</span>
+<span class="hljs-type">int</span> Pos[MaxN];       <span class="hljs-comment">// vi tri trong mang cua node</span>
+<span class="hljs-type">int</span> Arr[MaxN];       <span class="hljs-comment">// gia tri cua cac phan tu trong mang</span>
+<span class="hljs-type">int</span> ChainID[MaxN];   <span class="hljs-comment">// ChainID[i]: Chain ma i nam trong</span>
+<span class="hljs-type">int</span> ChainHead[MaxN]; <span class="hljs-comment">// ChainHead[i]: Node dau tien trong chain i</span>
+<span class="hljs-type">int</span> CurChain, CurPos;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> s, <span class="hljs-type">int</span> p = <span class="hljs-number">-1</span>)</span> </span>{
+    Sz[s] = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u : AdjList[s]) {
+        <span class="hljs-keyword">if</span> (u == p)
+            <span class="hljs-keyword">continue</span>;
+        Par[u] = s;
+        Depth[u] = Depth[s] + <span class="hljs-number">1</span>;
+        <span class="hljs-built_in">Dfs</span>(u, s);
+        Sz[s] += Sz[u];
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Hld</span><span class="hljs-params">(<span class="hljs-type">int</span> s, <span class="hljs-type">int</span> p = <span class="hljs-number">-1</span>)</span> </span>{
+    <span class="hljs-keyword">if</span> (!ChainHead[CurChain]) {
+        ChainHead[CurChain] = s;
+    }
+    ChainID[s] = CurChain;
+    Pos[s] = CurPos;
+    Arr[CurPos] = s;
+    CurPos++;
+    <span class="hljs-type">int</span> nxt = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u : AdjList[s]) {
+        <span class="hljs-keyword">if</span> (u != p) {
+            <span class="hljs-keyword">if</span> (nxt == <span class="hljs-number">0</span> || Sz[u] &gt; Sz[nxt])
+                nxt = u;
+        }
+    }
+    <span class="hljs-keyword">if</span> (nxt)
+        <span class="hljs-built_in">Hld</span>(nxt, s);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u : AdjList[s]) {
+        <span class="hljs-keyword">if</span> (u != p &amp;&amp; u != nxt) {
+            CurChain++;
+            <span class="hljs-built_in">Hld</span>(u, s);
+        }
+    }
+}
+
+<span class="hljs-comment">// find LCA</span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">LCA</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-keyword">while</span> (ChainID[u] != ChainID[v]) {
+        <span class="hljs-keyword">if</span> (ChainID[u] &gt; ChainID[v]) {
+            u = Par[ChainHead[ChainID[u]]];
+        } <span class="hljs-keyword">else</span> {
+            v = Par[ChainHead[ChainID[v]]];
+        }
+    }
+    <span class="hljs-keyword">if</span> (Depth[u] &lt; Depth[v])
+        <span class="hljs-keyword">return</span> u;
+    <span class="hljs-keyword">return</span> v;
+}
+
+<span class="hljs-comment">// Segment Tree</span>
+
+<span class="hljs-type">int</span> ST[MaxN * <span class="hljs-number">4</span>];
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Build</span><span class="hljs-params">(<span class="hljs-type">int</span> id, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span> </span>{
+    <span class="hljs-keyword">if</span> (l == r) {
+        ST[id] = Val[Arr[l]];
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-type">int</span> mid = (l + r) / <span class="hljs-number">2</span>;
+    <span class="hljs-built_in">Build</span>(id * <span class="hljs-number">2</span>, l, mid);
+    <span class="hljs-built_in">Build</span>(id * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>, mid + <span class="hljs-number">1</span>, r);
+    ST[id] = ST[id * <span class="hljs-number">2</span>] ^ ST[id * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>];
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Upd</span><span class="hljs-params">(<span class="hljs-type">int</span> id, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> pos, <span class="hljs-type">int</span> val)</span> </span>{
+    <span class="hljs-keyword">if</span> (l &gt; pos || r &lt; pos)
+        <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">if</span> (l == r &amp;&amp; l == pos) {
+        ST[id] = val;
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-type">int</span> mid = (l + r) / <span class="hljs-number">2</span>;
+    <span class="hljs-built_in">Upd</span>(id * <span class="hljs-number">2</span>, l, mid, pos, val);
+    <span class="hljs-built_in">Upd</span>(id * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>, mid + <span class="hljs-number">1</span>, r, pos, val);
+    ST[id] = ST[id * <span class="hljs-number">2</span>] ^ ST[id * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>];
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">Calc</span><span class="hljs-params">(<span class="hljs-type">int</span> id, <span class="hljs-type">int</span> tl, <span class="hljs-type">int</span> tr, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span> </span>{
+    <span class="hljs-keyword">if</span> (tl &gt; r || tr &lt; l)
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">if</span> (l &lt;= tl &amp;&amp; tr &lt;= r)
+        <span class="hljs-keyword">return</span> ST[id];
+    <span class="hljs-type">int</span> mid = (tl + tr) / <span class="hljs-number">2</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">Calc</span>(id * <span class="hljs-number">2</span>, tl, mid, l, r) ^ <span class="hljs-built_in">Calc</span>(id * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>, mid + <span class="hljs-number">1</span>, tr, l, r);
+}
+
+<span class="hljs-comment">// Update and queries</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Update</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> val)</span> </span>{
+    <span class="hljs-built_in">Upd</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N, Pos[x], val);
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">Query</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-type">int</span> lca = <span class="hljs-built_in">LCA</span>(u, v);
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (ChainID[u] != ChainID[lca]) {
+        ans ^= <span class="hljs-built_in">Calc</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N, Pos[ChainHead[ChainID[u]]], Pos[u]);
+        u = Par[ChainHead[ChainID[u]]];
+    }
+    <span class="hljs-keyword">while</span> (ChainID[v] != ChainID[lca]) {
+        ans ^= <span class="hljs-built_in">Calc</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N, Pos[ChainHead[ChainID[v]]], Pos[v]);
+        v = Par[ChainHead[ChainID[v]]];
+    }
+    <span class="hljs-keyword">if</span> (Depth[u] &lt; Depth[v]) {
+        ans ^= <span class="hljs-built_in">Calc</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N, Pos[u], Pos[v]);
+    } <span class="hljs-keyword">else</span> {
+        ans ^= <span class="hljs-built_in">Calc</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N, Pos[v], Pos[u]);
+    }
+    <span class="hljs-keyword">return</span> ans;
+}
+
+<span class="hljs-comment">// main</span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    ios_base::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-number">0</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-number">0</span>);
+    cout.<span class="hljs-built_in">tie</span>(<span class="hljs-number">0</span>);
+    <span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;cowland.in&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>, stdin);
+    <span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;cowland.out&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>, stdout);
+    cin &gt;&gt; N &gt;&gt; Q;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= N; i++) {
+        cin &gt;&gt; Val[i];
+    }
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; N; i++) {
+        <span class="hljs-type">int</span> u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        AdjList[u].<span class="hljs-built_in">push_back</span>(v);
+        AdjList[v].<span class="hljs-built_in">push_back</span>(u);
+    }
+    CurPos = CurChain = <span class="hljs-number">1</span>;
+    <span class="hljs-built_in">Dfs</span>(<span class="hljs-number">1</span>);
+    <span class="hljs-built_in">Hld</span>(<span class="hljs-number">1</span>);
+    <span class="hljs-built_in">Build</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, N);
+    <span class="hljs-keyword">while</span> (Q--) {
+        <span class="hljs-type">int</span> type;
+        cin &gt;&gt; type;
+        <span class="hljs-keyword">if</span> (type == <span class="hljs-number">1</span>) {
+            <span class="hljs-comment">// Update</span>
+            <span class="hljs-type">int</span> x, val;
+            cin &gt;&gt; x &gt;&gt; val;
+            <span class="hljs-built_in">Update</span>(x, val);
+        } <span class="hljs-keyword">else</span> {
+            <span class="hljs-type">int</span> u, v;
+            cin &gt;&gt; u &gt;&gt; v;
+            cout &lt;&lt; <span class="hljs-built_in">Query</span>(u, v) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;
+        }
+    }
+}
+</code></pre></div>
+</div>
+</details>
+<h3 id="bai-viet-tham-khao-va-bai-tap-luyen-tap">Bài viết tham khảo và bài tập luyện tập</h3>
+<p>Bài viết trên được tham khảo từ bài viết gốc <a class="external-link" data-external="true" href="https://codeforces.com/blog/entry/81317">Hybrid Tutorial 1: Heavy-Light Decomposition</a>. Bạn đọc có thể tham khảo và xem video hướng dẫn kèm theo của galen_colin. Ngoài ra có thể tham khảo bài viết của <a class="external-link" data-external="true" href="https://cp-algorithms.com/graph/hld.html">CP algo</a>.</p>
+<p>Trước hết, bạn đọc nên tự cài đặt và nộp bài tập phía trên tại <a class="external-link" data-external="true" href="http://www.usaco.org/current/index.php?page=viewproblem2&amp;cpid=921">đây</a>. Sau đó có thể làm thêm các bài tập luyện tập dưới đây</p>
+<ul>
+<li><a class="external-link" data-external="true" href="https://cses.fi/problemset/task/1138">Path Queries (CSES)</a></li>
+<li><a class="external-link" data-external="true" href="https://www.spoj.com/problems/LUBENICA/">LUBENICA (SPOJ)</a></li>
+<li><a class="external-link" data-external="true" href="https://www.spoj.com/problems/QTREE/">QTREE (SPOJ)</a></li>
+<li><a class="external-link" data-external="true" href="https://www.spoj.com/problems/GRASSPLA/">GRASSPLA (SPOJ)</a></li>
+<li><a class="external-link" data-external="true" href="https://www.spoj.com/problems/GSS7/">GSS7 (SPOJ)</a></li>
+<li><a class="external-link" data-external="true" href="https://www.codechef.com/problems/QRYLAND">QRYLAND (CodeChef)</a></li>
+<li><a class="external-link" data-external="true" href="https://www.codechef.com/problems/MONOPLOY">MONOPLOY (CodeChef)</a></li>
+<li><a class="external-link" data-external="true" href="https://www.codechef.com/problems/QUERY">QUERY (CodeChef)</a></li>
+<li><a class="external-link" data-external="true" href="https://www.codechef.com/problems/BLWHTREE">BLWHTREE (CodeChef)</a></li>
+<li><a class="external-link" data-external="true" href="http://www.usaco.org/index.php?page=viewproblem2&amp;cpid=970">Milk Visits (USACO)</a></li>
+<li><a class="external-link" data-external="true" href="http://www.usaco.org/current/index.php?page=viewproblem2&amp;cpid=576">Max Flow (USACO)</a></li>
+<li><a class="external-link" data-external="true" href="http://www.usaco.org/index.php?page=viewproblem2&amp;cpid=901">Exercise Route (USACO)</a></li>
+</ul>
+
+  </article>
+</body>
+</html>

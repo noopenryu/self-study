@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Toán học trong Tin học</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="toan-hoc-trong-tin-hoc">Toán học trong Tin học</h1>
+<p>Bài viết gốc: <a class="external-link" data-external="true" href="https://www.topcoder.com/community/data-science/data-science-tutorials/mathematics-for-topcoders/">Mathematics for Topcoders - đăng bởi dimkadimon trên Topcoder</a></p>
+<h2 id="gioi-thieu">Giới thiệu:</h2>
+<p>Nhiều người thi Topcoder phàn nàn khi trong đề có quá nhiều Toán – điểm yếu của họ. Cá nhân tôi là một người rất yêu Toán, vì vậy có lẽ tôi sẽ có chút thiên vị trong vấn đề này. Nhưng tôi hoàn toàn tin tưởng rằng, các bài tập nên có ít nhất một chút Toán học và Khoa học máy tính phải đi liền với Toán học. Thật khó có thể tưởng tượng khi mà cả hai lĩnh vực này cũng tồn tại mà không hề có bất kỳ sự tương tác nào lẫn nhau. Ngày nay, Toán học được áp dụng rất nhiều trong Tin học để  giải những hệ phương trình hàng nghìn ẩn hay tìm nghiệm xấp xỉ đối với những phương trình mà không có công thức nghiệm tổng quát. Toán học còn được sử dụng rộng rãi trong việc nghiên cứu về Khoa học máy tính, cũng như là áp dụng cho các thuật toán về đồ thị (<strong>graph algorithms</strong>) và lĩnh vực thị giác máy tính (<strong>Computer Vision</strong>).</p>
+<p>Bài viết này sẽ phân tích về lý thuyết và ứng dụng của một vài cấu trúc Toán học phổ biến. Các chủ đề được đề cập tới bao gồm:</p>
+<ol>
+<li>Số nguyên tố.</li>
+<li>Ước chung lớn nhất (GCD).</li>
+<li>Hình học cơ bản.</li>
+<li>Hệ cơ số.</li>
+<li>Phân số và số phức.</li>
+</ol>
+<h2 id="so-nguyen-to">Số nguyên tố:</h2>
+<p>Một số tự nhiên là số nguyên tố  khi và chỉ khi nó chỉ chia hết cho 1 và chính nó. Ví dụ như 2, 3, 5, 79, 311 và 1931 đều là số nguyên tố, trong khi 21 thì không phải, bởi nó chia hết cho 3 và 7. Để xác định xem một số tự nhiên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> có phải là số nguyên tố hay không, ta chỉ cần đơn giản kiểm tra xem nó có chia hết cho bất kỳ số nào nhỏ hơn nó và lớn 1 hay không. Chúng ta có thể sử dụng phép chia có dư (toán tử %) để kiểm tra khả năng chia hết của nó:</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-java"><code>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">2</span>; i &lt; n; i++) 
+        <span class="hljs-keyword">if</span> (n % i == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-pascal"><code>    <span class="hljs-keyword">for</span> i := <span class="hljs-number">2</span> <span class="hljs-keyword">to</span> n - <span class="hljs-number">1</span> <span class="hljs-keyword">do</span>
+        <span class="hljs-keyword">if</span> (n <span class="hljs-keyword">mod</span> i = <span class="hljs-number">0</span>) <span class="hljs-keyword">then</span> <span class="hljs-keyword">exit</span>(false);
+
+    <span class="hljs-keyword">exit</span>(true);
+</code></pre></div>
+</div>
+<p>Chúng ta còn có thể làm cho đoạn mã này chạy nhanh hơn nữa bằng việc nhận ra rằng, ta chỉ cần xét khả năng chia hết cho mọi giá trị <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> lớn hơn 1 và nhỏ hơn hoặc bằng với phần nguyên của căn bậc 2 của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>, tạm gọi là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>. Tại sao lại thế nhỉ? Đấy là bởi vì nếu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> chia hết cho bất kỳ số nào lớn hơn <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> thì kết quả nhận được cũng chỉ là một số nhỏ hơn hoặc bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>. Một cải tiến nữa là: ta thấy rằng không tồn tại bất kỳ một số nguyên tố chẵn nào lớn hơn 2. Như vậy, sau khi đã kiểm tra rằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> là số lẻ thì ta có thể an tâm tăng biến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> lên 2 giá trị. Đây sẽ là đoạn mã áp dụng phương thức kiểm tra số nguyên tố mới nhất này:</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-java"><code>    <span class="hljs-keyword">public</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">isPrime</span> <span class="hljs-params">(<span class="hljs-type">int</span> n)</span>
+    {
+        <span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        <span class="hljs-keyword">if</span> (n == <span class="hljs-number">2</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        <span class="hljs-keyword">if</span> (n % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        <span class="hljs-type">int</span> <span class="hljs-variable">m</span> <span class="hljs-operator">=</span> Math.sqrt(n);
+	
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">3</span>; i &lt;= m; i += <span class="hljs-number">2</span>)
+            <span class="hljs-keyword">if</span> (n % i == <span class="hljs-number">0</span>)
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+		
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    }
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-pascal"><code>	<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">IsPrime</span> <span class="hljs-params">(n : Integer)</span>:</span> Boolean;
+	<span class="hljs-keyword">var</span>
+		i : Integer;
+		m : Integer;
+	<span class="hljs-keyword">begin</span>
+		<span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">1</span>) <span class="hljs-keyword">exit</span>(false);
+		<span class="hljs-keyword">if</span> (n = <span class="hljs-number">2</span>) <span class="hljs-keyword">exit</span>(true);
+		<span class="hljs-keyword">if</span> (n <span class="hljs-keyword">mod</span> <span class="hljs-number">2</span> = <span class="hljs-number">0</span>) <span class="hljs-keyword">exit</span>(false);
+		i := <span class="hljs-number">3</span>;
+		m := trunc(sqrt(n));
+		<span class="hljs-keyword">while</span> (i &lt;= m) <span class="hljs-keyword">do</span>
+			<span class="hljs-keyword">begin</span>
+				<span class="hljs-keyword">if</span> (n <span class="hljs-keyword">mod</span> i = <span class="hljs-number">0</span>) <span class="hljs-keyword">exit</span>(false);
+				inc(i, <span class="hljs-number">2</span>);
+			<span class="hljs-keyword">end</span>;
+		<span class="hljs-keyword">exit</span>(true);
+	<span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<p>Giả sử chúng ta cần phải tìm mọi số nguyên tố trong khoảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">100000</span><span class="mclose">]</span></span></span></span>, thì chẳng lẽ ta phải gọi hàm kiểm tra 100000 lần sao? Việc lặp đi lặp lại các phép kiểm tra tương tự thật sự không hiệu quả chút nào. Trong tình huống này, phương pháp tối ưu nhất chính là sử dụng <strong>Sàng nguyên tố Eratosthenes</strong> (Sieve of Eratosthenes). Sàng nguyên tố Eratosthenes sẽ xác định toàn bộ những số nguyên tố trong khoảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">]</span></span></span></span>. Trước hết, sàng nguyên tố sẽ giả định mọi số tự nhiên từ 2 đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> là số nguyên tố. Kế đến, nó sẽ chọn ra số nguyên tố đầu tiên và xóa đi những bội nhỏ hơn bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> của số nguyên tố đó. Và nó lại tiếp tục quá trình bằng lựa một số nguyên tố tiếp theo và xóa đi các bội của nó. Quá trình này sẽ tiếp tục diễn ra cho đến khi mà mọi số đều đã xử lý. Ví dụ, ta sẽ tìm các số nguyên tố trong khoảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">20</span><span class="mclose">]</span></span></span></span>. Trước hết, ta hãy ghi ra dãy số đó:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-plaintext"><code>2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+</code></pre></div>
+</div>
+<p>Bởi vì 2 là số nguyên tố đầu tiên, nên ta sẽ loại bỏ đi tất cả những bội của 2 và nhỏ hơn bằng 20.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-5">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-5" class="hljs language-plaintext"><code>2 3 5 7 9 11 13 15 17 19
+</code></pre></div>
+</div>
+<p>Bởi vì 3 là số đầu tiên chưa bị bỏ, nên ta sẽ lựa chọn 3 là số nguyên tố tiếp theo và loại bỏ đi tất cả những bội của 3 và nhỏ hơn bằng 20.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-6">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-6" class="hljs language-plaintext"><code>2 3 5 7 11 13 17 19
+</code></pre></div>
+</div>
+<p>Tiếp đến, ta sẽ chọn 5, ta thấy không còn bội nào của 5 nhỏ hơn bằng 20 còn sót nên ta lại tiếp tục xét đến 7, ...</p>
+<p>Và giờ thì tất cả những số còn sót lại chính là các số nguyên tố mà ta cần tìm. Dưới đây là đoạn mã cho Sàng nguyên tố Eratosthenes:</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-7">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-7" class="hljs language-java"><code>    <span class="hljs-keyword">public</span> <span class="hljs-type">boolean</span>[] <span class="hljs-title function_">sieve</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span>
+    {
+        <span class="hljs-type">boolean</span>[] <span class="hljs-variable">prime</span><span class="hljs-operator">=</span><span class="hljs-keyword">new</span> <span class="hljs-title class_">boolean</span>[n+<span class="hljs-number">1</span>];
+        Arrays.fill(prime,<span class="hljs-literal">true</span>);
+        prime[<span class="hljs-number">0</span>] = <span class="hljs-literal">false</span>;
+        prime[<span class="hljs-number">1</span>] = <span class="hljs-literal">false</span>;
+        <span class="hljs-type">int</span> <span class="hljs-variable">m</span> <span class="hljs-operator">=</span> Math.sqrt(n);
+		
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">2</span>; i &lt;= m; i++)
+            <span class="hljs-keyword">if</span> (prime[i])
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">k</span> <span class="hljs-operator">=</span> i * i; k &lt;= n; k += i)
+                    prime[k] = <span class="hljs-literal">false</span>;
+		
+        <span class="hljs-keyword">return</span> prime;
+    } 
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-8">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-8" class="hljs language-pascal"><code>	<span class="hljs-comment">//mảng kiểm tra số nguyên tố prime[0..n]</span>
+
+	<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">sieve</span><span class="hljs-params">(n : Integer)</span>:</span> Boolean;	
+	<span class="hljs-keyword">var</span>
+		i, m : Integer;
+	<span class="hljs-keyword">begin</span>
+		fillchar(prime, sizeof(prime), <span class="hljs-number">1</span>);
+		prime[<span class="hljs-number">0</span>] := false;
+		prime[<span class="hljs-number">1</span>] := false;
+
+		m := trunc(sqrt(n));
+		<span class="hljs-keyword">for</span> i := <span class="hljs-number">2</span> <span class="hljs-keyword">to</span> m <span class="hljs-keyword">do</span>
+			<span class="hljs-keyword">if</span> (prime[i]) <span class="hljs-keyword">then</span>
+				<span class="hljs-keyword">for</span> j := i <span class="hljs-keyword">to</span> n <span class="hljs-keyword">div</span> i <span class="hljs-keyword">do</span>
+					prime[i * j] := false;
+	<span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<p>Ở đoạn mã trên, ta sẽ tạo một mảng prime, nơi sẽ chứa các giá trị nguyên trong khoảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">]</span></span></span></span>. <code>Prime[i]</code> là true nếu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> là số nguyên tố và ngược lại. Vòng lặp bên ngoài sẽ tìm kiếm số nguyên tố tiếp theo, trong khi vòng lặp bên trong sẽ loại bỏ đi tất cả những bội nhỏ hơn bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> của số nguyên tố đó.</p>
+<h2 id="uoc-chung-lon-nhat">Ước chung lớn nhất</h2>
+<p><strong>Ước chung lớn nhất</strong> (Greatest Common Divisor) của hai số  tự nhiên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> là số lớn nhất mà cả <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> đều chia hết. Để tìm được <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">GCD</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span>, một cách đơn giản, ta có thể lấy số nhỏ hơn trong hai số <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> rồi giảm dần cho đến khi nào có được một số mà cả <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> đều cùng chia hết cho số đó.</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-9">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-9" class="hljs language-java"><code>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> Math.min(a, b); i &gt;= <span class="hljs-number">1</span>; i--)
+        <span class="hljs-keyword">if</span> (a % i == <span class="hljs-number">0</span> &amp;&amp; b % i == <span class="hljs-number">0</span>)
+            <span class="hljs-keyword">return</span> i;
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-10">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-10" class="hljs language-pascal"><code>	<span class="hljs-keyword">for</span> i := min(a, b) <span class="hljs-keyword">downto</span> <span class="hljs-number">1</span> <span class="hljs-keyword">do</span>
+		<span class="hljs-keyword">if</span> (a <span class="hljs-keyword">mod</span> i = <span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> (b <span class="hljs-keyword">mod</span> i = <span class="hljs-number">0</span>) <span class="hljs-keyword">then</span> <span class="hljs-keyword">exit</span>(i);
+</code></pre></div>
+</div>
+<p>Mặc dù phương pháp này đủ nhanh để đáp ứng phần lớn các trường hợp, song ta vẫn còn một cách nhanh hơn nữa, đó chính là <strong>thuật toán Euclid</strong>. Thuật toán  Euclid sẽ lặp đi lặp lại việc xử lý hai số cho đến khi mà phần dư của chúng bằng 0. Ví dụ, giả sử chúng ta muốn tìm ước chung lớn nhất của hai số 2336 và 1314. Đầu tiên, ta sẽ phân tích số lớn hơn là 2336 thành bội của 1314 cộng thêm cho phần dư.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-11">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-11" class="hljs language-plaintext"><code>    2336 = 1314 x 1 + 1022
+</code></pre></div>
+</div>
+<p>Ta sẽ thực hiện tương tự với 1314 và 1022.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-12">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-12" class="hljs language-plaintext"><code>    1314 = 1022 x 1 + 292
+</code></pre></div>
+</div>
+<p>Ta tiếp tục quá trình cho đến khi phần dư bằng 0.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-13">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-13" class="hljs language-plaintext"><code>    1022 = 292 x 3 + 146
+    292 = 146 x 2 + 0
+</code></pre></div>
+</div>
+<p>Và phần dư cuối cùng mà khác 0 chính là ước chung lớn nhất mà ta cần tìm. Vậy ước chung lớn nhất của 1314 và 2336 chính là 146. Thuật toán trên sẽ được mô phỏng lại bằng một đoạn mã đệ quy đơn giản:</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-14">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-14" class="hljs language-java"><code>    <span class="hljs-comment">// giả định rằng a và b đều khác 0</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span> <span class="hljs-title function_">GCD</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span>
+    {
+        <span class="hljs-keyword">if</span> (b == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> a;
+        <span class="hljs-keyword">return</span> GCD(b, a % b);
+    }
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-15">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-15" class="hljs language-pascal"><code>	<span class="hljs-comment">// giả định a và b đều khác 0</span>
+	<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">GCD</span><span class="hljs-params">(a, b : Integer)</span>:</span> Integer;
+	<span class="hljs-keyword">begin</span>
+		<span class="hljs-keyword">if</span> (b = <span class="hljs-number">0</span>) <span class="hljs-keyword">then</span> <span class="hljs-keyword">exit</span>(a)
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">exit</span>(GCD(b, a <span class="hljs-keyword">mod</span> b));
+	<span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<p>Đặc biệt, thuật toán Euclid còn được áp dụng trong việc tìm bội chung nhỏ nhất (LCM) của hai số tự nhiên. Ví dụ, bội chung nhỏ nhất của 6 và 9 là 18 vì 18 là số nhỏ nhất mà chia hết cho cả a lẫn b. Dưới đây là đoạn mã cho việc tìm bội chung nhỏ nhất:</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-16">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-16" class="hljs language-java"><code>    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span> <span class="hljs-title function_">LCM</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span>
+    {
+        <span class="hljs-keyword">return</span> b * a / GCD(a, b);
+    }
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-17">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-17" class="hljs language-pascal"><code>	<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">LCM</span><span class="hljs-params">(a, b : Integer)</span>:</span> Integer;
+	<span class="hljs-keyword">begin</span>
+		<span class="hljs-keyword">exit</span>(a * b / GCD(a, b));
+	<span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<p>Một chú ý cuối cùng đó là việc thuật toán Euclid còn có thể dùng để giải phương trình tìm nghiệm nguyên Diophantine. Đó là những phương trình có hệ số và ẩn số nguyên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span> và được biểu diễn như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-18">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-18" class="hljs language-plaintext"><code>    ax + by = c
+</code></pre></div>
+</div>
+<p>Xem thêm: <a class="external-link" data-external="true" href="http://vnoi.info/library/82/419/">Thuật toán Euclid mở rộng</a></p>
+<h2 id="hinh-hoc">Hình học</h2>
+<p>Đôi khi, bài toán yêu cầu ta tìm phần giao của các hình chữ nhật với các cạnh song song trục tọa độ. Có rất nhiều cách để biểu diễn một hình chữ nhật. Đối với hệ trục tọa độ Cartesian, thì cách biểu diễn phổ biến nhất chính là lưu giữ giá trị tọa độ của góc trái - dưới và góc phải - trên của hình chữ nhật.</p>
+<p>Giả sử chúng ta có hai hình chữ nhật <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. Đặt <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> là tọa độ góc trái - dưới, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> là tọa độ góc phải - trên của hình chữ nhật <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. Tương tự với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, ta đặt <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> lần lượt là tọa độ góc trái - dưới và góc phải - trên của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. Phần giao của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> sẽ là hình chữ nhật <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> có tọa độ trái - dưới là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mop">max</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span></span></span></span> và tọa độ góc phải - trên là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mop">min</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span></span></span></span>. Nếu  <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> hoặc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> thì sẽ không tồn tại hình chữ nhật <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, hay nói các khác là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> không giao nhau. Công thức này còn được mở rộng ra hơn không gian 2 chiều giống như là trong bài <a class="external-link" data-external="true" href="http://topcoder.bgcoder.com/print.php?id=514">CuboidJoin (SRM 191, Div 2 Hard)</a>.</p>
+<p>Thường thì, khi làm bài chúng ta sẽ phải đối mặt với những đa giác mà đỉnh của nó là số nguyên. Những đa giác đó được gọi là <a class="external-link" data-external="true" href="http://mathworld.wolfram.com/LatticePolygon.html">Đa giác lưới</a> (lattice polygon). Trong phần hướng dẫn cơ bản về khái niệm hình học (<a class="external-link" data-external="true" href="https://www.topcoder.com/community/data-science/data-science-tutorials/geometry-concepts-basic-concepts/">Geometry Concepts</a>), lbackstrom đã trình bày một cách ngắn gọn cách tính diện tích thông qua các cạnh của đa giác. Bây giờ, giả sử ta không biết được chính xác vị trí các cạnh mà thay vào đó ta có được các giá trị sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-19">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-19" class="hljs language-plaintext"><code>    B = số lượng điểm nằm ở trên cạnh đa giác (Boundary)
+    I = số lượng điểm nằm trong đa giác (Inside)
+</code></pre></div>
+</div>
+<p>Thật vi diệu, thông qua hai giá trị trên ta có thể tính được diện tích đa giác bằng công thức sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-20">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-20" class="hljs language-plaintext"><code>    Diện tích = B/2 + I - 1
+</code></pre></div>
+</div>
+<p>Công thức trên được gọi là <a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Pick%27s_theorem"><strong>định lý Pick</strong></a> được chứng minh bởi <em>Georg Alexander Pick</em> (1859 – 1943). Để chứng minh được rằng định lý Pick có tính chất bao quát cho toàn bộ mọi đa giác lưới, ta chứng minh theo 4 bước:</p>
+<ul>
+<li>Bước 1: chứng minh định lý Pick đúng với mọi hình chữ nhật lưới, có cạnh song song với trục tọa độ.</li>
+<li>Bước 2: chứng minh được định lý Pick vẫn đúng với mọi tam giác vuông có hai cạnh song song với trục tọa đô (bởi chúng là phân nửa diện tích một hình chữ nhật lưới có tọa độ một đỉnh là góc vuông của tam giác và có cạnh là các cạnh góc vuông của tam giác).</li>
+<li>Bước 3: chứng minh định lý Pick đúng với mọi tam giác, bởi một tam giác bất kỳ đều có thể biểu diễn thành một hình chữ nhật bằng cách ghép cặp với một vài tam giác vuông khác.</li>
+<li>Bước 4: ta thấy rằng mọi cặp 2 đa giác lưới có chung cạnh sẽ tạo thành một đa giác lưới khác bằng cách xóa đi cạnh chung, và mọi đa giác lưới đều có thể tạo ra bằng cách ghép các hình tam giác.</li>
+</ul>
+<p>Tổng hợp lại 4 bước trên và ta sẽ thu được kết quả rằng định lý Pick đúng với mọi đa giác lưới. Định lý Pick khá hữu ích khi ta cần tìm số điểm có tọa độ nguyên bên trong một đa giác lớn.</p>
+<p>Một công thức đáng nhớ khác đó chính là công thức <a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Euler_characteristic">Euler</a> dành cho các khối đa diện. Khối đa diện được định nghĩa là một khối (một đa giác) mà ta có thể chia thành nhiều đa giác nhỏ hơn. Các đa giác nhỏ hơn được gọi là mặt, cách đỉnh của mặt cũng được gọi là đỉnh của khối đa diện và tương tự, các cạnh của mặt cũng gọi là cạnh. Dưới đây là công thức Euler.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-21">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-21" class="hljs language-plaintext"><code>    V - E + F = 2, với:
+        V = số đỉnh của khối
+        E = số cạnh của khối
+        F = số mặt của khối
+</code></pre></div>
+</div>
+<p>Ví dụ, xét một hình vuông mà cả hai đường chéo đều được vẽ. Ta sẽ có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> (phần nằm ngoài hình vuông cũng được coi như là một mặt), ta sẽ có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>.</p>
+<p>Ta có thể sử dụng quy nạp để chứng minh nó như sau: Ta sẽ bắt đầu với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>, vì mỗi đỉnh đều cần phải có ít nhất một cạnh. Và nếu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> thì chỉ có xảy ra duy nhất một dạng khối đa diện mà thôi. Đó là dạng khối đa diện mà hai cạnh sẽ nối với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> đỉnh. Khối đa diện nãy cũng sẽ có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> mặt, (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> mặt bên trong hình và 1 mặt ngoài hình). Thế nên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> (điều phải chứng minh). Giờ ta giả sử định lý Euler đúng với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span> từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">]</span></span></span></span>, xét <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Chọn một cạnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> bất kỳ. Giờ giả định <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> nối với tất cả những lưới còn lại có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span> đỉnh. Nếu bỏ đi cạnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> này và những đỉnh mà nó nối, ta sẽ có một lưới với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> cạnh, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span> đỉnh và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> mặt. Từ giả định trên ta có:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-22">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-22" class="hljs language-plaintext"><code>    (n) - (E - G) + (F - G + 1) = 2
+     (n+1) - E + F = 2
+</code></pre></div>
+</div>
+<p>Vậy với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, ta cũng vẫn thu được kết quả là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>. Vậy là với phương pháp quy nạp toán học, ta đã chứng minh được định lý Euler.</p>
+<h2 id="he-co-so">Hệ cơ số:</h2>
+<p>Một trong những bài toán mà người thi Topcoder đối mặt nhiều nhất đó chính là việc chuyển đổi số từ hệ cơ số nhị phân sang hệ cơ số thập phân và ngược lại (cùng với nhiều hệ cơ số khác).</p>
+<p>Vậy hệ cơ số nghĩa là gì? Ta sẽ bắt đầu với hệ cơ số tiêu chuẩn (hệ thập phân). Xét số 4325 ở hệ cơ số 10. Ta thấy 4325 có thể phân tích thành <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span>. Chú ý rằng mỗi &quot;giá trị&quot; của chữ số tiếp theo sau của số được nhân thêm tích số 10 khi ta xét từ phải qua trái. Hệ nhị phân cũng hoạt động theo cách tương tự như thế. Nó sử dụng hai chữ số 0 và 1 và &quot;giá trị&quot; của từng chữ số sẽ được nhân thêm 2 khi ta xét từ phải qua trái. Ví dụ, số 1011 ở dạng nhị phân có thể biểu diễn thành <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">11</span></span></span></span> và trở lại thành số ở hệ thập phân là 11. Và đây chính là cách để ta chuyển từ số ở hệ nhị phân (hoặc bất kỳ hệ số nào) về hệ cơ số thập phân. Sau đây là đoạn mã để chuyển số <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> từ một hệ cơ số <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> thành hệ cơ số thập phân.</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-23">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-23" class="hljs language-java"><code>    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span> <span class="hljs-title function_">toDecimal</span><span class="hljs-params">(<span class="hljs-type">int</span> n, <span class="hljs-type">int</span> b)</span>
+    {
+        <span class="hljs-type">int</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> <span class="hljs-variable">multiplier</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+		      
+        <span class="hljs-keyword">while</span>(n &gt; <span class="hljs-number">0</span>)
+        {
+            result += n % <span class="hljs-number">10</span> * multiplier;
+            multiplier *= b;
+            n /= <span class="hljs-number">10</span>;
+        }
+      
+        <span class="hljs-keyword">return</span> result;
+    }
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-24">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-24" class="hljs language-pascal"><code>    <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">ToDectimal</span><span class="hljs-params">(n, b : Integer)</span>:</span> Integer;
+    <span class="hljs-keyword">var</span>
+        mul : Integer = <span class="hljs-number">1</span>;
+
+    <span class="hljs-keyword">begin</span>
+        result := <span class="hljs-number">0</span>;
+
+        <span class="hljs-keyword">while</span> (n &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">do</span>
+            <span class="hljs-keyword">begin</span>
+                result := result + (n <span class="hljs-keyword">mod</span> <span class="hljs-number">10</span>) * mul;
+                mul := mul * b;
+                n := n <span class="hljs-keyword">div</span> <span class="hljs-number">10</span>;
+            <span class="hljs-keyword">end</span>;
+    <span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<p>Người dùng Java hẳn sẽ rất vui khi biết rằng vẫn có cách khác đơn giản hơn để thực hiện việc này.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-25">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-25" class="hljs language-java"><code>    <span class="hljs-keyword">return</span> Integer.parseInt(<span class="hljs-string">&quot;&quot;</span> + n, b);
+</code></pre></div>
+</div>
+<p>Để chuyển một số từ hệ thập phần về hệ nhị phân cũng khá đơn giản. Giả sử ta muốn chuyển số 43 từ hệ thập phân về hệ nhị phân. Tại bước đầu của công thức ta sẽ chia đôi 43 và lưu lại giá trị phần dư, tiếp tục xử lý với số được chia đôi đó cho đến khi nó bằng 0. Và danh sách số dư sau cuối cùng cũng chính là cách biểu diễn số nhị phân cần tìm.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-26">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-26" class="hljs language-plaintext"><code>    43/2 = 21 + dư 1
+    21/2 = 10 + dư 1
+    10/2 = 5  + dư 0
+    5/2  = 2  + dư 1
+    2/2  = 1  + dư 0
+    1/2  = 0  + dư 1
+</code></pre></div>
+</div>
+<p>Vậy 43 sẽ được biểu diễn thành 101011 ở dạng nhị phân. Bằng việc thay số 2 thành số b, ta có thể chuyển từ hệ thập phân về bất kỳ hệ cơ số b nào (2):</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-27">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-27" class="hljs language-java"><code>    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span> <span class="hljs-title function_">fromDecimal</span><span class="hljs-params">(<span class="hljs-type">int</span> n, <span class="hljs-type">int</span> b)</span>
+    {
+        <span class="hljs-type">int</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> <span class="hljs-variable">multiplier</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+	      
+        <span class="hljs-keyword">while</span>(n &gt; <span class="hljs-number">0</span>)
+        {
+            result += n % b * multiplier;
+            multiplier *= <span class="hljs-number">10</span>;
+            n /= b;
+        }
+		      
+        <span class="hljs-keyword">return</span> result;
+    }
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-28">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-28" class="hljs language-pascal"><code>    <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">FromDecimal</span><span class="hljs-params">(n, b : Integer)</span>:</span> Integer;
+    <span class="hljs-keyword">var</span>
+        mul : Integer = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">begin</span>
+        result := <span class="hljs-number">0</span>;
+
+        <span class="hljs-keyword">while</span> (n &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">do</span>
+            <span class="hljs-keyword">begin</span>
+                result := result + (n <span class="hljs-keyword">mod</span> b) * mul;
+                mul := mul * <span class="hljs-number">10</span>;
+                n := n <span class="hljs-keyword">div</span> b;
+            <span class="hljs-keyword">end</span>;
+    <span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<p>Đối với trường hợp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> lớn hơn 10, ta sẽ xử dụng các ký tự không phải chữ số để đại diện cho các số từ 10 trở lên. Ví dụ, ta sẽ để 'A' đại diện cho 10, 'B' cho 11, ... Đoạn mã sau đây sẽ cho phép ta chuyển từ số thập phân sang bất kỳ hệ cơ số nào (lên đến 20).</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-29">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-29" class="hljs language-java"><code>    <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">fromDecimal2</span><span class="hljs-params">(<span class="hljs-type">int</span> n, <span class="hljs-type">int</span> b)</span>
+    {
+        <span class="hljs-type">String</span> <span class="hljs-variable">chars</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;0123456789ABCDEFGHIJ&quot;</span>;
+        <span class="hljs-type">String</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&quot;</span>;
+	      
+        <span class="hljs-keyword">while</span>(n &gt; <span class="hljs-number">0</span>)
+        {
+            result = chars.charAt(n%b) + result;
+            n /= b;
+        }
+		      
+        <span class="hljs-keyword">return</span> result;
+    }
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-30">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-30" class="hljs language-pascal"><code>    <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">FromDecimal2</span><span class="hljs-params">(n, b : Integer)</span>:</span> <span class="hljs-keyword">String</span>;
+    <span class="hljs-keyword">var</span>
+        chars : <span class="hljs-keyword">string</span> = <span class="hljs-string">&#x27;0123456789ABCDEFGHIJ&#x27;</span>;
+    <span class="hljs-keyword">begin</span>
+        result := <span class="hljs-string">&#x27;&#x27;</span>;
+
+        <span class="hljs-keyword">while</span> (n &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">do</span>
+            <span class="hljs-keyword">begin</span>
+                result := chars[n <span class="hljs-keyword">mod</span> b + <span class="hljs-number">1</span>] + result;
+                n := n <span class="hljs-keyword">div</span> b;
+            <span class="hljs-keyword">end</span>;
+    <span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<p>Trong Java, ta có thể sử dụng những cách tắt sau để chuẩn từ hệ thập phân sang như hệ số thông dụng khác, như là hệ nhị phân, hệ bát phân, hệ thập lục phân.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-31">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-31" class="hljs language-java"><code>    Integer.toBinaryString(n);
+    Integer.toOctalString(n);
+    Integer.toHexString(n);
+</code></pre></div>
+</div>
+<h2 id="phan-so-va-so-phuc">Phân số và số phức</h2>
+<p>Phân số thường được gặp rất nhiều trong các bài tập. Thường thì vấn đề khó khăn nhất mà ta cần phải đối mặt đó chính là việc biểu diễn các phân số đó. Mặc dù nó hoàn toàn khả thi trong việc tạo ra một lớp (class) khác để lưu trữ một cách đầy đủ các thông tin về phần số, nhưng trong nhiều trường hợp thì cách thường dùng nhất là sử dụng mảng lưu 2 giá trị bằng cách ghép cặp (pair). Ý tưởng là ta sẽ lưu số đầu tiên là tử số, số thứ hai là mẫu số. Ta sẽ bắt đầu bằng việc nhân hai phân số a và b:</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-32">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-32" class="hljs language-java"><code>    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span>[] <span class="hljs-title function_">multiplyFractions</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span>[] b)</span>
+    {
+        <span class="hljs-type">int</span>[] <span class="hljs-variable">c</span> <span class="hljs-operator">=</span> {a[<span class="hljs-number">0</span>] * b[<span class="hljs-number">0</span>], a[<span class="hljs-number">1</span>] * b[<span class="hljs-number">1</span>]};
+        <span class="hljs-keyword">return</span> c;
+    }
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-33">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-33" class="hljs language-pascal"><code>    <span class="hljs-keyword">type</span>
+        ps = <span class="hljs-keyword">record</span>
+        x, y : Integer;
+        <span class="hljs-keyword">end</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">multiplyFractions</span><span class="hljs-params">(a, b : ps)</span>:</span> ps;
+    <span class="hljs-keyword">var</span>
+        c : ps;
+    <span class="hljs-keyword">begin</span>
+        c.x := a.x * b.x;
+        c.y := a.y * b.y;
+        <span class="hljs-keyword">exit</span>(c);
+    <span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<p>Cộng phân số thì có một chút phức tạp hơn, bởi chỉ có nhưng phân số có cùng mẫu số mới có thể cộng trực tiếp. Trước hết ta sẽ tìm mẫu số chung của hai phân số và nhân tử số hai phân số theo tỉ số giữa mẫu số cũ với mẫu số chung. Mẫu số chung là số có thể chia hết cho cả mẫu của hai phân số, hay đơn giản hơn đó chính là bội chung nhỏ nhất của hai mẫu số. Ví dụ để cộng hai phân số 4/9 và 1/6. Bội chung nhỏ nhất của 9 và 6 là 18. Để chuyển đổi hai phân số ta sẽ lấy phân số thứ nhất nhân cho 2/2 và số thứ hai cho 3/3.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-34">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-34" class="hljs language-plaintext"><code>    4/9 + 1/6 = (4*2)/(9 * 2) + (1 * 3)/(6 * 3) =  8/18 +  3/18
+</code></pre></div>
+</div>
+<p>Một khi hai phân số đã có mẫu số bằng nhau, thì ta chỉ cần đơn giản cộng hai phân số đó lại và nhận kết quả cuối cùng là phân số 11/18. Trừ cũng rất đơn giản, chỉ khác nhau ở bước cuối cùng.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-35">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-35" class="hljs language-plaintext"><code>    4/9 - 1/6 =  8/18 - 3/18 =  5/18
+</code></pre></div>
+</div>
+<p>Đây là đoạn mã cho chương trình công hai phân số:</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-36">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-36" class="hljs language-java"><code>    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span>[] <span class="hljs-title function_">addFractions</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span>[] b)</span>
+    {
+        <span class="hljs-type">int</span> <span class="hljs-variable">denom</span> <span class="hljs-operator">=</span> LCM(a[<span class="hljs-number">1</span>], b[<span class="hljs-number">1</span>]);
+        <span class="hljs-type">int</span>[] <span class="hljs-variable">c</span><span class="hljs-operator">=</span> {denom / a[<span class="hljs-number">1</span>] * a[<span class="hljs-number">0</span>] + denom / b[<span class="hljs-number">1</span>] * b[<span class="hljs-number">0</span>], denom};
+        <span class="hljs-keyword">return</span> c;
+    }
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-37">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-37" class="hljs language-pascal"><code>    <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">addFractions</span><span class="hljs-params">(a, b : ps)</span>:</span> ps;
+    <span class="hljs-keyword">var</span>
+        denom : Integer;
+    <span class="hljs-keyword">begin</span>
+        denom := LCM(a.y, b.y);
+        result.x := denom <span class="hljs-keyword">div</span> a.y * a.x + denom <span class="hljs-keyword">div</span> b.y * b.x;
+        result.y := denom;
+    <span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<p>Cuối cùng, nó rất cần thiết để biết được cách tối giản phân số thành phân số tối giản. Và phân số chỉ tối giản khi và chỉ khi ước chung lớn nhất của tử số và mẫu số là 1. Chúng ta sẽ làm như sau:</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-38">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-38" class="hljs language-java"><code>    <span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title function_">reduceFraction</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a)</span>
+    {
+        <span class="hljs-type">int</span> <span class="hljs-variable">b</span> <span class="hljs-operator">=</span> GCD(a[<span class="hljs-number">0</span>],a[<span class="hljs-number">1</span>]);
+        a[<span class="hljs-number">0</span>] /= b;
+        a[<span class="hljs-number">1</span>] /= b;
+    }
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-39">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-39" class="hljs language-pascal"><code>	<span class="hljs-function"><span class="hljs-keyword">procedure</span> <span class="hljs-title">reduceFraction</span><span class="hljs-params">(<span class="hljs-keyword">var</span> a : ps)</span>;</span>
+	<span class="hljs-keyword">var</span>
+		b : Integer;	
+	<span class="hljs-keyword">begin</span>
+		b := GCD(a.x, a.y);
+		a.x := a.x <span class="hljs-keyword">div</span> b;
+		a.y := a.y <span class="hljs-keyword">div</span> b;
+	<span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<p>Bằng phương pháp tương tự, ta cũng có thể biểu diễn được số phức. Một cách tổng quát, số phức được biểu diễn dưới dạng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">ib</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> là số thực và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> là căn bậc hai của -1. Ví dụ, để cộng hai số phức, ta sẽ cộng đơn giản như sau:</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">bi</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span></span></span></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span></div>
+<p>Việc nhân hai số phức cũng tương tự như việc nhân số thực, trừ việc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> bằng -1.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-40">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-40" class="hljs language-plaintext"><code>    m * n
+    = (a + ib) * (c + id)
+    = ac + iad + ibc + (i^2)bd
+    = (ac - bd) + i(ad + bc)
+</code></pre></div>
+</div>
+<p>Bằng việc lưu trữ phần số thực ở phần tử thứ nhất và phần số phức ở phần tử thứ hai trong một mảng hai giá trị như đoạn mã dưới đây:</p>
+<p><strong>Java</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-41">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-41" class="hljs language-java"><code>    <span class="hljs-keyword">public</span> <span class="hljs-type">int</span>[] <span class="hljs-title function_">multiplyComplex</span><span class="hljs-params">(<span class="hljs-type">int</span>[] m, <span class="hljs-type">int</span>[] n)</span>
+    {
+        <span class="hljs-type">int</span>[] <span class="hljs-variable">prod</span> <span class="hljs-operator">=</span> {m[<span class="hljs-number">0</span>]*n[<span class="hljs-number">0</span>] - m[<span class="hljs-number">1</span>]*n[<span class="hljs-number">1</span>], m[<span class="hljs-number">0</span>]*n[<span class="hljs-number">1</span>] + m[<span class="hljs-number">1</span>]*n[<span class="hljs-number">0</span>]};
+        <span class="hljs-keyword">return</span> prod;
+    }
+</code></pre></div>
+</div>
+<p><strong>Pascal</strong></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-42">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-42" class="hljs language-pascal"><code>    <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">multiplyComplex</span><span class="hljs-params">(m, n : ps)</span>:</span> ps;
+    <span class="hljs-keyword">begin</span>
+        result.x := m.x * n.x - m.y * n.y;
+        result.y := m.x * n.y + m.y * n.x;
+    <span class="hljs-keyword">end</span>;
+</code></pre></div>
+</div>
+<h2 id="tong-ket">Tổng kết:</h2>
+<p>Tổng kết lại, tôi chỉ muốn nói rằng bạn không thể đạt rating cao ở Topcoder mà không nắm rõ Toán học và những thuật toán nêu trên. Thường thì một trong những chủ đề Toán học thường gặp nhất trong các bài tập đó là số nguyên tố. Tiếp đó là những bài về hệ cơ số, mà nguyên nhân chủ yếu là vì máy tính hoạt động dựa trên hệ nhị phân, nên ta cần phải biết cách chuyển từ hệ nhị phân về hệ thập phân. Còn công thức tính ước chung lớn nhất (GCD) và bội chung nhỏ nhất (LCM) thì được dùng nhiều trong cả những bài tập &quot;thuần toán&quot; và cả hình học. Cuối cùng, tôi viết chủ đề Phân số và số phức là việc nó không chỉ cần thiết cho việc thi Topcoder, mà bởi nó còn vô cùng quan trọng khi làm việc với những con số.</p>
+
+  </article>
+</body>
+</html>

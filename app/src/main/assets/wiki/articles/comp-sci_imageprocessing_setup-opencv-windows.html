@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Hướng dẫn cài đặt OpenCV trên Windows</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="huong-dan-cai-dat-opencv-tren-windows">Hướng dẫn cài đặt OpenCV trên Windows</h1>
+<p><a class="external-link" data-external="true" href="http://dangkhoasdc.github.io/cai-dat-opencv-tren-windows-visual-studio/">Bài viết gốc</a></p>
+<p>##Biên dịch thư viện OpenCV</p>
+<p>Điểm thuận lợi của việc tự cài đặt và biên dịch thư viện có thể kể đến như sau:</p>
+<ol>
+<li>Hỗ trợ IDE mới nhất, như trong bản OpenCV 3.0 (22/11/2015) thì chưa có bản biên dịch sẵn dành cho VS 2015.</li>
+<li>Customize được các thư viện khác liên quan như Kinect, OpenCL, Python…</li>
+</ol>
+<p><a class="external-link" data-external="true" href="http://downloads.sourceforge.net/project/opencvlibrary/opencv-win/3.0.0/opencv-3.0.0.exe?r=http%3A%2F%2Fopencv.org%2F&amp;ts=1448134045&amp;use_mirror=nchc">Link Download thư viện OpenCV cho HĐH Windows</a></p>
+<p>Bước 1: Giải nén thư viện vào thư mục được định sẵn. Giả sử đường dẫn của mã nguồn là C:\opencv</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/extract_opencv.png" alt=""></p>
+<p>Bước 2: Tải và cài đặt CMake. Thư mục build chứa những tập tin của phần mã nguồn được biên dịch sẵn. Phần sources được sử dụng cho cài đặt manual.</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/dirs.png" alt=""></p>
+<p>Bước 3: Mở CMake. Trong phần Where is the source code sẽ trỏ đến thư mục sources đã đề cập lúc trước. Phần Where to build the binaries là nơi chứa phần thư viện được biên dịch. Trong ví dụ này đường dẫn là C:\opencv\source\build.</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/cmake.png" alt=""></p>
+<p>Bước tiếp theo nhấn Configure, sau đó chọn bộ generator cho project, trong phần này sẽ chọn tương ứng với IDE/Compiler mà mã nguồn mình sử dụng. Đồng thời, nếu máy tính đang ở kiến trúc x86 thì chọn các phiên bản IDE với tùy chọn là x86 (Ví dụ Visual Studio 14 2015). Đối với các máy tính kiến trúc x64 thì chọn phiên bản có hậu tố là Win64. Nhấn Finish để kết thúc cấu hình.</p>
+<p>Sau khi configure xong thì danh sách các tùy chọn khi biên dịch để hiện ra với rất nhiều tùy biến đi kèm. Phần này trong tutorial này sẽ bỏ qua vì mục tiêu chỉ cần cài đặt bộ thư viện ở mức mặc định là thành công rồi. Nếu không có gì thay đổi ta nhấn chọn Generate.</p>
+<p>Sau khi quá trình phát sinh mã nguồn hoàn tất, trong thư mục build sẽ xuất hiện các Project/Solution khác nhau.</p>
+<p>Bước 4: Dùng Visual Studio để mở solution có tên là OPENCV. Lưu ý: khi bản VS này phải trùng với bản VS đã configure trong cmake.</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/target_arch.png" alt=""></p>
+<p>##Cấu hình Opencv trên Visual Studio</p>
+<p>Bước 1: Tạo một Project (Empty Project).</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/new_project.png" alt=""></p>
+<p>Trước khi thực hiện tiếp các công việc cấu hình cho project. Ta cần xác định rõ sẽ cần cấu hình những thông tin gì:</p>
+<ol>
+<li>Nơi chứa header file của OpenCV. Dĩ nhiên ta cần làm điều này để include các đối tượng, hàm… của</li>
+<li>Cấu hình các file cần thiết khi lập</li>
+<li>Cấu hình các file cần thiết cho quá trình thực thi. Bởi trong Visual Studio có 2 target khi run bao gồm Debug và Release, nên ta cần phải cấu hình riêng biệt cho mỗi target đó.</li>
+</ol>
+<p>##Cấu hình header file</p>
+<p>Click chuột phải vào tên project (InstallOpencv) chọn Properties (Hoặc nhấn Alt + F7).</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/include_configure.png" alt=""></p>
+<p>Phía bên phần Sidebar chọn C/C++, General, mục Additional Include Directories ta trỏ đến thư mục opencv\build\include (không phải sources\build\include). Để đảm bảo ta có thể check bằng cách kiểm tra xem thư mục include đó có các header file không. Xong nhấn OK.</p>
+<p>##Cấu hình thư viện cho quá trình lập trình</p>
+<p>Nhấn Alt + F7 để vào phần Properties của Project. Chọn Thẻ Linker, mục Additional Library Directories ta trỏ đến thư mục lib\Debug (trong ví dụ này là: C:\oepncv\sources\build\lib\Debug). Vì đang cấu hình cho target là Debug nên phần Configuration phải là Debug</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/lib_configuration.png" alt=""></p>
+<p>Chuyển đến thẻ Input, mục Additional Dependencies ta nhập các file sau:</p>
+<blockquote>
+<p>opencv_calib3d300d.lib
+opencv_core300d.lib
+opencv_features2d300d.lib
+opencv_flann300d.lib
+opencv_hal300d.lib
+opencv_highgui300d.lib
+opencv_imgcodecs300d.lib
+opencv_imgproc300d.lib
+opencv_ml300d.lib
+opencv_objdetect300d.lib
+opencv_photo300d.lib
+opencv_shape300d.lib
+opencv_stitching300d.lib
+opencv_superres300d.lib
+opencv_ts300d.lib
+opencv_video300d.lib
+opencv_videoio300d.lib
+opencv_videostab300d.lib</p>
+</blockquote>
+<p>Sau khi cấu hình xong, ta chuyển qua target là Release và thực hiện giống hệt như vậy. Tuy nhiên đường dẫn lần này sẽ là sources\build\lib\Release.</p>
+<p>Phần Additional Dependencies sẽ là:</p>
+<blockquote>
+<p>opencv_calib3d300.lib
+opencv_core300.lib
+opencv_features2d300.lib
+opencv_flann300.lib
+opencv_hal300.lib
+opencv_highgui300.lib
+opencv_imgcodecs300.lib
+opencv_imgproc300.lib
+opencv_ml300.lib
+opencv_objdetect300.lib
+opencv_photo300.lib
+opencv_shape300.lib
+opencv_stitching300.lib
+opencv_superres300.lib
+opencv_ts300.lib
+opencv_video300.lib
+opencv_videoio300.lib
+opencv_videostab300.lib</p>
+</blockquote>
+<p>##Cấu hình thư viện cho quá trình thực thi</p>
+<p>Khi thực hiện build 1 chương trình, VS sẽ tạo ra trong thư mục của Solution một thư mục với cấu trúc như sau: \Debug và \Release. Trong ví dụ này là x64\Debug, x64\Release. Ta chép toàn bộ file trong build\bin\Debug vào x64\Debug, tương tự như vậy đối với build\bin\Release và x64\Release.</p>
+<p>Tạo một file cpp và run thử chương trình.</p>
+<p>Mã nguồn:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;opencv2/opencv.hpp&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> cv;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    Mat img = <span class="hljs-built_in">imread</span>(<span class="hljs-string">&quot;demo.jpg&quot;</span>);
+    <span class="hljs-built_in">imshow</span>(<span class="hljs-string">&quot;show image&quot;</span>, img);
+    <span class="hljs-built_in">waitKey</span>(<span class="hljs-number">0</span>);
+    <span class="hljs-built_in">destroyAllWindows</span>();
+}
+</code></pre></div>
+</div>
+<p>(Với mã nguồn này lưu ý đặt 1 file tên là demo.jpg vào trong thư mục chứa mã nguồn).</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/demo.png" alt=""></p>
+<p>Kết quả ta được như hình trên.</p>
+<p>##Tuy nhiên</p>
+<p>Có một chữ tuy nhiên to đùng như vậy vì với cách cấu hình thế này có khá là nhiều bất cập:</p>
+<ol>
+<li>Mỗi lần tạo 1 project OpenCV mới mà ngồi config (Mục 2) thì cũng rất là mất thời gian. Chưa kể trong lúc cấu hình mà quên mất một công đoạn nào thì có khi đi tong cả buổi chỉ để fix lỗi.</li>
+<li>Những file trong sources\bin\Debug hay Release đều xấp xỉ 900MB. Vị chi mỗi lần chép qua bên project thì tốn thêm 1.8GB bộ nhớ. Chỉ cần trong máy chứa dăm ba project dùng OpenCV thì sẽ ngốn dung lượng đến chừng nào.</li>
+<li>Phần Additional Dependencies mỗi phiên bản OpenCV mỗi khác, làm thế nào để lấy được danh sách các file như thế này.</li>
+</ol>
+<p>Ta sẽ giải quyết từ dễ đến khó trước.</p>
+<p>##Additional Dependencies</p>
+<p>Sau khi biên dịch xong thư viện ta mở Command Line và trỏ đến thư mục sources\build\lib</p>
+<p>Gõ lệnh sau:</p>
+<blockquote>
+<p>dir Debug*d.lib /B &gt;..\DependenciesDebug.txt
+dir Release*.lib /B &gt;..\DependenciesRelease.txt</p>
+</blockquote>
+<p>Sau khi gõ xong thì trong thư mục build sẽ xuất hiện 2 file text là DependenciesDebug và DependenciesRelease chứa danh sách tât cả các file libs. Mỗi lần sử dụng chỉ cần mở file lên và chép vào.</p>
+<p>#Lib Configuration</p>
+<p>Mở Command Line (Với quyền Admin - click chuột phải vào biểu tượng Start và chọn Command Promp) và gõ lệnh</p>
+<blockquote>
+<p>setx -m OPENCV_DIR C:\opencv</p>
+</blockquote>
+<p>Nhấn Windows E để mở Windows Explore</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/win_properties.png" alt=""></p>
+<p>Click vào Computer và chọn Properties</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/environment_var.png" alt=""></p>
+<p>Chọn Advanced system settings. Trong thẻ Advanced chọn Environment Variables…</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/path_variable.png" alt=""></p>
+<p>Điền ngay phía sau của phần Variable value giá trị sau: %OPENCV_DIR%\sources\build\bin\Debug;%OPENCV_DIR%\sources\build\bin\Release</p>
+<p>Xong, và từ giờ trở đi ta không cần phải chép các file trong build\bin vào trong project nữa.</p>
+<p>##Sao lưu config của project</p>
+<p>Trong sidebar Property Manager ta thấy danh sách các config architecture trong project tương ứng với từng target .</p>
+<p><img decoding="async" loading="lazy" src="http://dangkhoasdc.github.io/images/install_opencv/Property_manager.png" alt=""></p>
+<p>Ta sẽ tạo một Property Sheet mới (Click chuột phải vào từng mục và chọn Add New Project Property Sheet…), double click vào mục mới tạo và cấu hình giống hệt với mục 2. Sau đó lưu lại. VS sẽ tạo ra 1 file có định dạng props trong project. Sau này khi tạo ra 1 project mới ta chỉ cần import Property đã tạo mà không cần config lại từ đầu.</p>
+<p>Vì đã set OPENCV_DIR là thư mục của OpenCV nên ta có thể thay đổi đường dẫn của các config thành</p>
+<blockquote>
+<p>%OPENCV_DIR%\build\include
+%OPENCV_DIR%\source\build\lib\Debug
+%OPENCV_DIR%\source\build\lib\Release</p>
+</blockquote>
+
+  </article>
+</body>
+</html>

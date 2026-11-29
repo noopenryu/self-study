@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Disjoint Set Union</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="disjoint-set-union">Disjoint Set Union</h1>
+<p><strong>Nguời viết:</strong></p>
+<ul>
+<li>Ngô Nhật Quang - HUS High School for Gifted Students</li>
+</ul>
+<p><strong>Reviewer:</strong></p>
+<ul>
+<li>Trần Quang Lộc - ITMO University</li>
+<li>Hoàng Xuân Nhật - VNUHCM-University of Science</li>
+<li>Hồ Ngọc Vĩnh Phát - VNUHCM-University of Science</li>
+</ul>
+<h1 id="gioi-thieu">Giới thiệu</h1>
+<p><strong>Disjoint Set Union</strong>, hay <strong>DSU</strong>, là một cấu trúc dữ liệu hữu dụng và thường xuyên được sử dụng trong các kì thi CP. DSU, đúng như tên gọi của nó, là một cấu trúc dữ liệu có thể quản lí một cách hiệu quả một tập hợp của các tập hợp.</p>
+<h1 id="bai-toan">Bài toán</h1>
+<p>Cho một đồ thị có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> đỉnh, ban đầu không có cạnh nào. Chúng ta phải xử lí các truy vấn như sau:</p>
+<ul>
+<li>Thêm một cạnh giữa đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> và đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> trong đồ thị.</li>
+<li>In ra <code>YES</code> nếu như đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> và đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> nằm trong cùng một thành phần liên thông. In ra <code>NO</code> nếu ngược lại.</li>
+</ul>
+<p>Một thành phần liên thông trong đồ thị là một đồ thị con trong đó giữa bất kì hai đỉnh nào đều có đường đi đến nhau, và không thể nhận thêm bất kì một đỉnh nào mà vẫn duy trì tính chất trên.</p>
+<h1 id="cau-truc-du-lieu-disjoint-set-union">Cấu trúc dữ liệu Disjoint Set Union</h1>
+<p>Nếu ta coi mỗi đỉnh trong đồ thị là một phần tử và mỗi thành phần liên thông trong đồ thị là một tập hợp, truy vấn thứ nhất sẽ trở thành gộp hai tập hợp lần lượt chứa phần tử <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> thành một tập hợp mới và truy vấn thứ hai trở thành hỏi hai phần tử <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> có nằm trong cùng một tập hợp hay không.</p>
+<p>Để giải bài toán này, ta sẽ xây dựng một cấu trúc dữ liệu có ba thao tác như sau:</p>
+<ul>
+<li><code>make_set(v)</code> - tạo ra một tập hợp mới chỉ chứa phần tử <code>v</code>.</li>
+<li><code>union_sets(a, b)</code> - gộp tập hợp chứa phần tử <code>a</code> và tập hợp chứa phần tử <code>b</code> thành một.</li>
+<li><code>find_set(v)</code> - cho biết <strong>đại diện</strong> của tập hợp có chứa phần tử <code>v</code>. Đại diện này sẽ là một phần tử của tập hợp đó và có thể thay đổi sau mỗi lần gọi thao tác <code>union_sets</code>. Ta có thể sử dụng đại diện đó để kiểm tra hai phần tử có nằm trong cùng một tập hợp hay không. <code>a</code> và <code>b</code> nằm trong cùng một tập hợp nếu như đại diện của hai tập chứa chúng là giống nhau và không nằm trong cùng một tập hợp nếu ngược lại.</li>
+</ul>
+<p>Ta có thể xử lí các thao tác một cách hiệu quả này với các tập hợp được biểu diễn dưới dạng các cây, mỗi phần tử là một đỉnh và mỗi cây tương ứng với một tập hợp. Gốc của mỗi cây sẽ là đại diện của tập hợp đó.</p>
+<p>Cấu trúc của cây được thể hiện qua ví dụ sau đây:</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img1.webp" alt=""></p>
+<p>Ban đầu, mỗi phần tử thuộc một tập hợp riêng biệt, vậy mỗi đỉnh là một cây riêng biệt. Bước tiếp theo, ta gộp hai tập hợp chứa phần tử <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>. Sau đó, ta gộp hai tập hợp chứa phần tử <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span>. Cuối cùng, ta gộp hai tập hợp chứa phần tử <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>.</p>
+<p>Với cách cài đặt này, ta sẽ lưu một mảng <code>parent</code> với <code>parent[v]</code> là cha của phần tử <code>v</code>.</p>
+<h2 id="cai-dat-ngay-tho">Cài đặt &quot;ngây thơ&quot;</h2>
+<p>Để tạo một tập hợp mới gồm phần tử <code>v</code> (hay <code>make_set(v)</code>), ta chỉ cần tạo một cây có gốc là <code>v</code>, với <code>parent[v] = v</code>.</p>
+<p>Để gộp hai tập hợp lần lượt chứa phần tử <code>a</code> và phần tử <code>b</code> (hay <code>union_sets(a, b)</code>), ta sẽ tìm gốc của cây có chứa phần tử <code>a</code> và gốc của cây có có chứa phần tử <code>b</code>. Nếu hai giá trị này giống nhau, ta sẽ không làm gì do hai phần tử này đã nằm trong cùng một tập hợp. Còn nếu không, ta sẽ đặt gốc cây này là cha của gốc cây còn lại. Dễ thấy điều này sẽ gộp hai cây lại thành một.</p>
+<p>Để tìm kí hiệu của một tập hợp có chứa phần tử <code>v</code> (hay <code>find_set(v)</code>), ta đơn giản nhảy lên các tổ tiên của đỉnh <code>v</code> cho đến khi ta đến gốc của cây. Thao tác này có thể dễ dàng được cài đặt bằng đệ quy.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">make_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    parent[v] = v; <span class="hljs-comment">// Tạo ra cây mới có gốc là đỉnh v</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-keyword">if</span> (v == parent[v])
+        <span class="hljs-keyword">return</span> v;               <span class="hljs-comment">// Trả về đỉnh v nếu như đỉnh v là gốc của cây</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">find_set</span>(parent[v]); <span class="hljs-comment">// Đệ quy lên cha của đỉnh v</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">union_sets</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
+    a = <span class="hljs-built_in">find_set</span>(a); <span class="hljs-comment">// Tìm gốc của cây có chứa đỉnh a</span>
+    b = <span class="hljs-built_in">find_set</span>(b); <span class="hljs-comment">// Tìm gốc của cây có chứa đỉnh b</span>
+    <span class="hljs-keyword">if</span> (a != b)
+        parent[b] = a; <span class="hljs-comment">// Gộp hai cây nếu như hai phần tử ở hai cây khác nhau</span>
+}
+</code></pre></div>
+</div>
+<p>Như đã nói, đây là cách cài đặt ngây thơ, ta có thể dễ dàng tạo ra một ví dụ sao cho khi sử dụng cách cài đặt này, cây sẽ trở thành một đoạn thẳng gồm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> phần tử. Trong trường hợp này, độ phức tạp của thao tác <code>find_set</code> sẽ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
+<p>Điều này đương nhiên là không thể chấp nhận được, vì vậy ta sẽ tìm hiểu hai phương pháp tối ưu thuật toán dưới đây.</p>
+<h2 id="toi-uu-1-gop-theo-kich-co-do-cao">Tối ưu 1 - Gộp theo kích cỡ / độ cao</h2>
+<p>Phương pháp tối ưu này sẽ thay đổi thao tác <code>union_sets</code>. Chính xác hơn, ta sẽ thay đổi cách xét trong hai cây đang gộp, gốc của cây nào sẽ là cha của gốc của cây còn lại.</p>
+<p>Có khá nhiều cách để xét điều này, nhưng hai cách được sử dụng nhiều nhất chính là gộp theo kích cỡ và gộp theo độ cao của cây.</p>
+<p>Giả dụ mỗi cây có một giá trị. Ở cách thứ nhất, giá trị đó là kích cỡ của cây, và ở cách thứ hai, giá trị đó là độ cao của cây. Ở cả hai cách này, ta sẽ luôn đặt gốc của cây có giá trị cao hơn là cha của gốc của cây có giá trị thấp hơn.</p>
+<p>Thao tác <code>union_sets</code> được tối ưu gộp theo kích cỡ:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">make_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    parent[v] = v;
+    sz[v] = <span class="hljs-number">1</span>; <span class="hljs-comment">// Ban đầu tập hợp chứa v có kích cỡ là 1</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">union_sets</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
+    a = <span class="hljs-built_in">find_set</span>(a);
+    b = <span class="hljs-built_in">find_set</span>(b);
+    <span class="hljs-keyword">if</span> (a != b) {
+        <span class="hljs-keyword">if</span> (sz[a] &lt; sz[b])
+            <span class="hljs-built_in">swap</span>(a, b); <span class="hljs-comment">// Đặt biến a là gốc của cây có kích cỡ lớn hơn</span>
+        parent[b] = a;
+        sz[a] += sz[b]; <span class="hljs-comment">// Cập nhật kích cỡ của cây mới gộp lại</span>
+    }
+}
+</code></pre></div>
+</div>
+<p>Thao tác <code>union_sets</code> được tối ưu gộp theo độ cao:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">make_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    parent[v] = v;
+    rank[v] = <span class="hljs-number">0</span>; <span class="hljs-comment">// Gốc của cây có độ cao là 0</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">union_sets</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
+    a = <span class="hljs-built_in">find_set</span>(a);
+    b = <span class="hljs-built_in">find_set</span>(b);
+    <span class="hljs-keyword">if</span> (a != b) {
+        <span class="hljs-keyword">if</span> (rank[a] &lt; rank[b])
+            <span class="hljs-built_in">swap</span>(a, b); <span class="hljs-comment">// Đặt biến a là gốc của cây có độ cao lớn hơn</span>
+        parent[b] = a;
+        <span class="hljs-keyword">if</span> (rank[a] == rank[b])
+            rank[a]++; <span class="hljs-comment">// Nếu như hai cây có cùng một độ cao, độ cao của cây mới sau khi gộp sẽ tăng 1</span>
+    }
+}
+</code></pre></div>
+</div>
+<p>Chỉ cần sử dụng phương pháp tối ưu này, độ phức tạp của thao tác <code>find_set</code> sẽ trở thành <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>. Tuy nhiên, ta vẫn còn có thể làm tốt hơn thế khi kết hợp với phương pháp tối ưu thứ hai.</p>
+<h2 id="toi-uu-2-nen-duong-di">Tối ưu 2 - Nén đường đi</h2>
+<p>Phương pháp tối ưu này nhằm tăng tốc thao tác <code>find_set</code>.</p>
+<p>Giả dụ ta gọi <code>find_set(v)</code> với một đỉnh <code>v</code> bất kì, chúng ta tìm được <code>p</code> là gốc của cây, đồng thời cũng là giá trị của mọi hàm <code>find_set(u)</code> với <code>u</code> là một đỉnh nằm trên đường đi từ <code>u</code> đến <code>p</code>. Cách tối ưu ở đây chính là làm cho đường đi đến gốc của các đỉnh <code>u</code> ngắn đi bằng cách gán trực tiếp cha của các đỉnh <code>u</code> này thành <code>p</code>.</p>
+<p>Có thể thấy sau khi thực hiện một thao tác như vậy, cấu trúc cả cây có thể thay đổi. Ta có thể thấy điều này trong ví dụ sau đây:</p>
+<center>
+<p>![](/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img2.png =700x)</p>
+</center>
+<p>Bên trái là cây ban đầu và bên phải là cây bị nén sau khi ta sử dụng thao tác <code>find_set(7)</code>, nén đường đi tới gốc của các đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">7</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span></span></span></span>.</p>
+<p>Thao tác <code>find_set</code> mới này được cài đặt như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-keyword">if</span> (v == parent[v])
+        <span class="hljs-keyword">return</span> v;                <span class="hljs-comment">// Trả về đỉnh v nếu như đỉnh v là gốc của cây</span>
+    <span class="hljs-type">int</span> p = <span class="hljs-built_in">find_set</span>(parent[v]); <span class="hljs-comment">// Đệ quy lên cha của đỉnh v</span>
+    parent[v] = p;               <span class="hljs-comment">// Nén đoạn từ v lên gốc của cây</span>
+    <span class="hljs-keyword">return</span> p;
+}
+</code></pre></div>
+</div>
+<p>Một cách cài đặt khác của thao tác <code>find_set</code> mà thường được sử dụng nhiều trong CP do tính ngắn gọn của nó:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-keyword">return</span> v == parent[v] ? v : parent[v] = <span class="hljs-built_in">find_set</span>(parent[v]);
+}
+</code></pre></div>
+</div>
+<h2 id="do-phuc-tap-thoi-gian">Độ phức tạp thời gian</h2>
+<p>Khi kết hợp cả hai phương pháp tối ưu bên trên lại, ta sẽ đạt được độ phức tạp trung bình cho thao tác <code>find_set</code> là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> là hàm Ackermann nghịch đảo. Tuy nhiên hàm này <strong>tăng rất chậm</strong> (với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">61</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> với xấp xỉ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">600</span></span></span></span></span></span></span></span></span></span></span></span>).</p>
+<p>Độ phức tạp trung bình, đúng như tên gọi của nó, là tổng độ phức tạp của các thao tác, chia cho số lượng thao tác. Điều này có nghĩa ở một số thao tác, độ phức tạp có thể lên tới <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span> nhưng ta thực hiện <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> thao tác như vậy, độ phức tạp sẽ trở thành <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span> (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4831em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">m</span><span class="mclose">)</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> đủ lớn).</p>
+<p>Một điều đáng lưu ý là nếu như chúng ta chỉ sử dụng phương pháp tối ưu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>, độ phức tạp trung bình của thao tác <code>find_set</code> cũng chỉ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>.</p>
+<h2 id="chung-minh-do-phuc-tap-thoi-gian">Chứng minh độ phức tạp thời gian</h2>
+<p><strong>Tối ưu gộp set theo kích cỡ</strong>: Gọi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> là độ lớn của cây con có gốc là đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> là độ lớn của cây con có gốc là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> (cha của đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>). Dễ thấy rằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> do số lượng đỉnh trong cây con gốc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> mà không thuộc cây con gốc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> lớn hơn hoặc bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>. Do vậy độ sâu tối đa của cây sẽ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span></span></span>.</p>
+<p><strong>Tối ưu gộp set theo độ cao</strong>: Ta sẽ chứng minh một cây có độ cao là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> có ít nhất <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span></span></span></span> đỉnh. Có thể thấy rằng số cây có độ cao là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> có chính xác <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> đỉnh. Một cây chỉ có thể có độ cao là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> nếu như trước đó độ cao của nó là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> và nó được gộp với một cây khác có độ cao là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Vì vậy, số đỉnh trong cây có độ cao là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> sẽ lớn hơn hoặc bằng hai lần số đỉnh trong cây có độ cao là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Do đó độ cao lớn nhất có thể của cây sẽ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span></span></span>.</p>
+<p><strong>Kết hợp hai phương pháp tối ưu</strong>: Phần chứng minh này khá dài dòng và khó hiểu, bạn đọc có thể tìm hiểu tại <a class="external-link" data-external="true" href="http://e-maxx.ru/bookz/files/dsu/Efficiency%20of%20a%20Good%20But%20Not%20Linear%20Set%20Union%20Algorithm.%20Tarjan.pdf">đây</a> hoặc <a class="external-link" data-external="true" href="https://codeforces.com/blog/entry/98275">đây</a>.</p>
+<h2 id="mot-cach-cai-dat-khac">Một cách cài đặt khác</h2>
+<p>Ở trong một số tài liệu như Giải thuật và lập trình (thầy Lê Minh Hoàng) hay thư viện Atcoder, thay vì cài đặt cấu trúc dữ liệu DSU bằng hai mảng <code>parent</code> và <code>sz</code>, chỉ một mảng <code>lab</code> được sử dụng.</p>
+<p>Nếu như <code>lab[v]</code> âm thì <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> là gốc của một cây và <code>-lab[v]</code> là số lượng đỉnh của cây đó. Còn nếu <code>lab[v]</code> dương thì <code>lab[v]</code> là cha của đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-5">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-5" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">make_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    lab[v] = <span class="hljs-number">-1</span>;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-keyword">return</span> lab[v] &lt; <span class="hljs-number">0</span> ? v : lab[v] = <span class="hljs-built_in">find_set</span>(lab[v]);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">union_sets</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
+    a = <span class="hljs-built_in">find_set</span>(a);
+    b = <span class="hljs-built_in">find_set</span>(b);
+
+    <span class="hljs-keyword">if</span> (a != b) {
+        <span class="hljs-keyword">if</span> (lab[a] &gt; lab[b])
+            <span class="hljs-built_in">swap</span>(a, b);
+        lab[a] += lab[b];
+        lab[b] = a;
+    }
+}
+</code></pre></div>
+</div>
+<h1 id="mot-so-ung-dung-cua-dsu">Một số ứng dụng của DSU</h1>
+<h2 id="luu-them-thong-tin-khac-cho-moi-tap-hop">Lưu thêm thông tin khác cho mỗi tập hợp</h2>
+<p>Ngoài việc lưu các thông tin về cấu trúc cây, ta có thể lưu các hàm có tính chất giao hoán và kết hợp của từng tập hợp. Ví dụ, ta có thể lưu tổng các phần tử/ giá trị phần tử bé nhất của từng tập hợp. Lúc này, các thao tác của dsu sẽ được cài đặt như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-6">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-6" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">make_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    parent[v] = v;
+    sz[v] = <span class="hljs-number">1</span>;
+    mn[v] = value[v];
+    sum[v] = value[v];
+    <span class="hljs-comment">// value[v] là giá trị của phần tử thứ v</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-keyword">return</span> v == parent[v] ? v : parent[v] = <span class="hljs-built_in">find_set</span>(parent[v]);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">union_sets</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
+    a = <span class="hljs-built_in">find_set</span>(a);
+    b = <span class="hljs-built_in">find_set</span>(b);
+    <span class="hljs-keyword">if</span> (a != b) {
+        <span class="hljs-keyword">if</span> (sz[a] &lt; sz[b])
+            <span class="hljs-built_in">swap</span>(a, b);
+        parent[b] = a;
+        sz[a] += sz[b];
+        sum[a] += sum[b];
+        mn[a] = <span class="hljs-built_in">min</span>(mn[a], mn[b]);
+    }
+}
+</code></pre></div>
+</div>
+<p>Có thể thấy rằng, tương tự như thông tin về độ lớn của cây (<code>sz</code>) hay độ cao của cây (<code>rank</code>), ta sẽ lưu các hàm này tại gốc của từng cây.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-7">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-7" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_sum</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{ <span class="hljs-comment">// Trả về tổng của các phần tử trong tập hợp chứa v</span>
+    v = <span class="hljs-built_in">find_set</span>(v);
+    <span class="hljs-keyword">return</span> sum[v];
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_min</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{ <span class="hljs-comment">// Trả về giá trị bé nhất của các phần tử trong tập hợp chứa v</span>
+    v = <span class="hljs-built_in">find_set</span>(v);
+    <span class="hljs-keyword">return</span> mn[v];
+}
+</code></pre></div>
+</div>
+<h2 id="bai-toan-xep-hang">Bài toán xếp hàng</h2>
+<h3 id="bai-toan-2">Bài toán</h3>
+<p>Cho <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> người đang xếp hàng ở các vị trí từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>. Viết chương trình xử lí các truy vấn:</p>
+<ul>
+<li>Người đứng ở vị trí thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> rời khỏi hàng.</li>
+<li>Tìm người gần nhất về bên phải vị trí <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> mà chưa rời khỏi hàng.</li>
+</ul>
+<h3 id="loi-giai">Lời giải</h3>
+<p>Với mỗi vị trí, ta sẽ có một con trỏ. Nếu người đứng ở vị trị này vẫn đang đứng trong hàng, con trỏ trỏ vào vị trị đó, nếu không thì con trỏ này sẽ trỏ vào vị trí ngay bên phải.</p>
+<p>Xét ví dụ sau với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>, ban đầu ta có:</p>
+<center>
+<p>![](/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img3.png =600x)</p>
+</center>
+<br>
+<p>Giả dụ người đứng ở vị trí <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> rời khỏi hàng:</p>
+<center>
+<p>![](/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img4.png =600x)</p>
+</center>
+<br>
+<p>Dễ thấy để tìm người gần nhất bên phải mà chưa rời khỏi hàng, ta đi dần dần sang phải cho đến khi gặp một vị trí có con trỏ trỏ đến chính nó.</p>
+<p>Chúng ta có thể sử dụng cấu trúc dữ liệu DSU để lưu trữ các thông tin trên và sử dụng phương pháp tối ưu nén đoạn để đạt được độ phức tạp trung bình <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span> với mỗi truy vấn.</p>
+<p>Để ý kĩ hơn, ta thấy vị trí ta cần tìm chính là vị trí có thứ tự lớn nhất trong tập hợp. Ta có thể lưu phần tử lớn nhất trong một tập hợp như đã nói ở phần trên, qua đó đạt được độ phức tạp trung bình <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span><span class="mclose">)</span></span></span></span> với mỗi truy vấn.</p>
+<h3 id="code-mau">Code mẫu</h3>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-8">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-8" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">make_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    parent[v] = v;
+    sz[v] = <span class="hljs-number">1</span>;
+    mx[v] = v;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-keyword">return</span> v == parent[v] ? v : parent[v] = <span class="hljs-built_in">find_set</span>(parent[v]);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">union_sets</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
+    a = <span class="hljs-built_in">find_set</span>(a);
+    b = <span class="hljs-built_in">find_set</span>(b);
+    <span class="hljs-keyword">if</span> (a != b) {
+        <span class="hljs-keyword">if</span> (sz[a] &lt; sz[b])
+            <span class="hljs-built_in">swap</span>(a, b);
+        parent[b] = a;
+        sz[a] += sz[b];
+        mx[a] = <span class="hljs-built_in">max</span>(mx[a], mx[b]);
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">leave</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{ <span class="hljs-comment">// Người thứ v rời khỏi hàng</span>
+    union_sets(v, v + <span class="hljs-number">1</span>);
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_next</span><span class="hljs-params">(<span class="hljs-type">int</span> p)</span> </span>{ <span class="hljs-comment">// Trả vè thứ tự của người gần nhất về bên phải</span>
+                       <span class="hljs-comment">// vị trí p mà chưa rời khỏi hàng</span>
+    p = <span class="hljs-built_in">find_set</span>(p);
+    <span class="hljs-keyword">return</span> mx[p];
+}
+</code></pre></div>
+</div>
+<h2 id="toi-uu-thuat-toan-tim-cay-khung-nho-nhat-trong-do-thi">Tối ưu thuật toán tìm cây khung nhỏ nhất trong đồ thị</h2>
+<p>Sử dụng DSU, ta có thể tối ưu độ phức tạp của thuật toán tìm cây khung nhỏ nhất của đồ thị từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> xuống <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>.</p>
+<p>Bạn đọc có thể tìm hiểu kĩ hơn ở <a href="selfstudy://article/algo/graph-theory/minimum-spanning-tree">blog</a> tìm cây khung nhỏ nhất trong đồ thị.</p>
+<h2 id="dao-nguoc-truy-van">Đảo ngược truy vấn</h2>
+<p>Do tính chất một chiều của cấu trúc dữ liệu DSU (chỉ thêm chứ không xóa được), ở một số bài ta phải đảo ngược thứ tự của các truy vấn trong bài để giải.</p>
+<h3 id="bai-toan-3">Bài toán</h3>
+<p><a class="external-link" data-external="true" href="https://codeforces.com/contest/722/problem/C">Codeforces 722C - Destroying Array</a></p>
+<p>Cho mảng gồm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> số nguyên không âm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> và một hoán vị các số từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>.</p>
+<p>Các phần tử sẽ lần lượt bị phá hủy theo thứ tự hoán vị trên. Sau mỗi lần một phần tử bị phá hủy, hãy in ra dãy con liên tiếp có tổng lớn nhất mà không có phần tử nào đã bị phá hủy. Tổng của một đoạn con rỗng là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>.</p>
+<p>Giới hạn: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.786em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span></span></span></span>.</p>
+<h3 id="loi-giai-2">Lời giải</h3>
+<p>Do các phần tử là các số nguyên không âm, ta có thể thấy rằng nếu sau khi một số phần tử bị phá hủy, dãy bị chia thành <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> đoạn con liên tiếp thì đáp án sẽ là một trong <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> đoạn con này.</p>
+<p>Đảo ngược thứ tự của các truy vấn, ta có thể thấy bài toán trở nên dễ dàng rất nhiều: Hồi sinh một số bị phá hủy trở về ban đầu và in ra đoạn con có tổng lớn nhất. Đến đây ta nghĩ tới cấu trúc dữ liệu DSU để xử lí các đoạn con liên tiếp.</p>
+<p>Khi một số được hồi sinh, ta sẽ kiểm tra bên trái số đó, nếu có số nào đã được hồi sinh từ trước thì ta sẽ thêm cạnh giữa số đó và số bên trái số đó. Tương tự với số bên phải. Dễ thấy rằng mọi lúc các thành phần liên thông trong DSU sẽ thể hiện cho một đoạn con liên tiếp. Việc lưu trữ tổng của một thành phần liên thông đã được nhắc đến ở phần trước.</p>
+<h3 id="code-mau-2">Code mẫu</h3>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-9">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-9" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">1e5</span> + <span class="hljs-number">5</span>;
+<span class="hljs-type">int</span> n, ans;
+<span class="hljs-type">int</span> a[N], p[N], res[N];
+<span class="hljs-type">bool</span> flag[N];
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">DSU</span> {
+    vector&lt;<span class="hljs-type">int</span>&gt; parent, sz, sum;
+
+    <span class="hljs-built_in">DSU</span>(<span class="hljs-type">int</span> n) : <span class="hljs-built_in">parent</span>(n), <span class="hljs-built_in">sz</span>(n), <span class="hljs-built_in">sum</span>(n) {};
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">make_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+        parent[v] = v;
+        sz[v] = <span class="hljs-number">1</span>;
+        sum[v] = a[v];
+    }
+
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+        <span class="hljs-keyword">return</span> v == parent[v] ? v : parent[v] = <span class="hljs-built_in">find_set</span>(parent[v]);
+    }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">join_sets</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
+        a = <span class="hljs-built_in">find_set</span>(a);
+        b = <span class="hljs-built_in">find_set</span>(b);
+        <span class="hljs-keyword">if</span> (a != b) {
+            <span class="hljs-keyword">if</span> (sz[a] &lt; sz[b])
+                <span class="hljs-built_in">swap</span>(a, b);
+            parent[b] = a;
+            sz[a] += sz[b];
+            sum[a] += sum[b];
+        }
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    ios_base::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">NULL</span>);
+
+    cin &gt;&gt; n;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+        cin &gt;&gt; a[i];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+        cin &gt;&gt; p[i];
+
+    <span class="hljs-function">DSU <span class="hljs-title">g</span><span class="hljs-params">(n + <span class="hljs-number">5</span>)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+        g.<span class="hljs-built_in">make_set</span>(i);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n; i &gt;= <span class="hljs-number">1</span>; i--) {
+        flag[p[i]] = <span class="hljs-literal">true</span>;
+
+        <span class="hljs-keyword">if</span> (p[i] &gt; <span class="hljs-number">1</span> &amp;&amp; flag[p[i] - <span class="hljs-number">1</span>])
+            g.<span class="hljs-built_in">join_sets</span>(p[i], p[i] - <span class="hljs-number">1</span>);
+        <span class="hljs-keyword">if</span> (p[i] &lt; n &amp;&amp; flag[p[i] + <span class="hljs-number">1</span>])
+            g.<span class="hljs-built_in">join_sets</span>(p[i], p[i] + <span class="hljs-number">1</span>);
+
+        ans = <span class="hljs-built_in">max</span>(ans, g.sum[g.<span class="hljs-built_in">find_set</span>(p[i])]);
+        res[i - <span class="hljs-number">1</span>] = ans;
+    }
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+        cout &lt;&lt; res[i] &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+}
+</code></pre></div>
+</div>
+<h2 id="kiem-tra-tinh-chat-hai-phia-cua-do-thi-online">Kiểm tra tính chất hai phía của đồ thị online</h2>
+<h3 id="bai-toan-4">Bài toán</h3>
+<p>Cho một đồ thị có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> đỉnh, ban đầu không có cạnh nào. Xử lí các truy vấn thêm cạnh vào đồ thị. Hỏi sau truy vấn nào thì đồ thị không còn là đồ thị hai phía?</p>
+<h3 id="loi-giai-3">Lời giải</h3>
+<p>Dựa vào tính chất của đồ thị hai phía, dễ thấy rằng với mọi cặp đỉnh thuộc cùng một phía sẽ có đường đi bắt kì giữa chúng có độ dài chẵn. Nói cách khác, nếu ta chọn một đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span> trong một thành phần liên thông, hai đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> sẽ nằm cùng một phía nếu như khoảng cách của hai đỉnh này tới đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span> có cùng tính chẵn lẻ.</p>
+<p>Chúng ta hoàn toàn có thể sử dụng cấu trúc dữ liệu DSU để lưu trữ thông tin này bằng cách lưu tính chẵn lẻ của đường đi từ mọi đỉnh tới gốc của cây. Lúc này, hàm <code>find_set</code> của ta sẽ trả về một cặp <code>{gốc của cây, tính chẵn lẻ của độ dài đường đi đến gốc của cây}</code> và được cài đặt như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-10">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-10" class="hljs language-cpp"><code><span class="hljs-function">pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; <span class="hljs-title">find_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-keyword">if</span> (v == parent[v])
+        <span class="hljs-keyword">return</span> {v, <span class="hljs-number">0</span>};
+    pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; val = <span class="hljs-built_in">find_set</span>(parent[v]);
+    parent[v] = val.first;
+    dist[v] = (dist[v] + val.second) % <span class="hljs-number">2</span>;
+    <span class="hljs-comment">// độ dài từ đỉnh đến cha mới</span>
+    <span class="hljs-comment">// = độ dài đến đỉnh cha cũ</span>
+    <span class="hljs-comment">// + độ dài từ cha cũ tới cha mới (gốc của cây)</span>
+    <span class="hljs-keyword">return</span> {parent[v], dist[v]};
+}
+</code></pre></div>
+</div>
+<p>Hàm <code>union_sets</code>, tương tự, cũng cần phải được thay đổi và được cài đặt như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-11">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-11" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">union_sets</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
+    pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; valA = <span class="hljs-built_in">find_set</span>(a),
+                   valB = <span class="hljs-built_in">find_set</span>(b);
+    a = valA.first;
+    b = valB.first;
+
+    <span class="hljs-keyword">if</span> (a == b) {
+        <span class="hljs-keyword">if</span> (valA.second != valB.second) {
+            <span class="hljs-comment">// Đồ thị không còn là đồ thị hai phía do có</span>
+            <span class="hljs-comment">// cạnh nối giữa hai đỉnh thuộc hai phía khác nhau.</span>
+        }
+    }
+
+    <span class="hljs-keyword">else</span> {
+        <span class="hljs-keyword">if</span> (sz[a] &lt; sz[b])
+            <span class="hljs-built_in">swap</span>(a, b);
+        parent[b] = a;
+        sz[a] += sz[b];
+        dist[b] = (valA.second + valB.second + <span class="hljs-number">1</span>) % <span class="hljs-number">2</span>;
+        <span class="hljs-comment">// Độ dài từ đỉnh b tới gốc cây</span>
+        <span class="hljs-comment">// = Độ dài từ đỉnh a tới gốc cây ban đầu chứa a</span>
+        <span class="hljs-comment">// + Dộ dài từ đỉnh b tới gốc cây ban đầu chứa b</span>
+        <span class="hljs-comment">// + 1 (Khoảng cách giữa hai đỉnh a và b)</span>
+    }
+}
+</code></pre></div>
+</div>
+<h1 id="mot-so-ki-thuat-su-dung-tinh-chat-cua-dsu">Một số kĩ thuật sử dụng tính chất của DSU</h1>
+<p>Ngoài ra tính chất của DSU còn được sử dụng trong một số kĩ thuật khá phổ biến.</p>
+<h2 id="ki-thuat-gop-set-small-to-large-merging">Kĩ thuật gộp set (Small-to-Large Merging)</h2>
+<p>Giả sử ta cần lưu trực tiếp các phần tử của một tập hợp bằng một cấu trúc dữ liệu như set/map, thì liệu có cách nào đủ hiệu quả để thực hiện thao tác <code>union_sets</code> hay không? Câu trả lời là có và kĩ thuật này được gọi là gộp set (small-to-large merging).</p>
+<h3 id="bai-toan-5">Bài toán</h3>
+<p><a class="external-link" data-external="true" href="https://oj.vnoi.info/problem/colquery">VNOJ - colquery</a></p>
+<p>Cho một đồ thị vô hướng có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> đỉnh, đỉnh thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> có màu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. Ban đầu đồ thị chưa có cạnh nào.</p>
+<p>Cho <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span> truy vấn, mỗi truy vấn thuộc một trong hai dạng sau:</p>
+<ul>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>: Thêm một cạnh nối giữa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>.</li>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span></span></span></span>: Tính số đỉnh có màu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> trong thành phần liên thông chứa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>.</li>
+</ul>
+<h3 id="loi-giai-4">Lời giải</h3>
+<p>Chúng ta vẫn sẽ sử dụng cấu trúc dữ liệu DSU trong bài này, và lưu thêm một map chứa số lượng từng màu tại gốc của từng cây.</p>
+<p>Trong thao tác <code>union_sets</code>, ta sẽ chuyển lần lượt các phần tử trong map của tập hợp bé hơn vào map của tập hợp lớn hơn. Thoạt nhìn ban đầu, việc làm này có độ phức tạp tổng là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, nhưng thực chất nó chỉ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>. Ta sẽ chứng minh tại sao.</p>
+<p>Gọi số phần tử nằm trong hai dãy số lớn hơn và bé hơn lần lượt là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>. Dễ thấy được rằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>, nên mỗi lần một phần tử bị di chuyển, nó sẽ bị di chuyển tới một dãy số có kích thước lớn hơn ít nhất hai lần kích thước dãy số ban đầu nó nằm trong. Vì vậy mà ta thấy rằng một phần tử chỉ bị di chuyển tối đa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span></span></span> lần, qua đó mà đạt được độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>.</p>
+<h3 id="code-mau-3">Code mẫu</h3>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-12">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-12" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">1e5</span> + <span class="hljs-number">5</span>;
+<span class="hljs-type">int</span> n, q;
+<span class="hljs-type">int</span> a[N];
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">DSU</span> {
+    vector&lt;map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt; color;
+    vector&lt;<span class="hljs-type">int</span>&gt; parent, sz;
+
+    <span class="hljs-built_in">DSU</span>(<span class="hljs-type">int</span> n) : <span class="hljs-built_in">color</span>(n), <span class="hljs-built_in">parent</span>(n), <span class="hljs-built_in">sz</span>(n) {};
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">make_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+        color[v][a[v]] = <span class="hljs-number">1</span>;
+        parent[v] = v;
+        sz[v] = <span class="hljs-number">1</span>;
+    }
+
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find_set</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+        <span class="hljs-keyword">if</span> (v == parent[v])
+            <span class="hljs-keyword">return</span> v;
+        <span class="hljs-type">int</span> p = <span class="hljs-built_in">find_set</span>(parent[v]);
+        parent[v] = p;
+        <span class="hljs-keyword">return</span> p;
+    }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">union_sets</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
+        a = <span class="hljs-built_in">find_set</span>(a);
+        b = <span class="hljs-built_in">find_set</span>(b);
+        <span class="hljs-keyword">if</span> (a != b) {
+            <span class="hljs-keyword">if</span> (sz[a] &lt; sz[b])
+                <span class="hljs-built_in">swap</span>(a, b);
+            parent[b] = a;
+            sz[a] += sz[b];
+
+            <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> p : color[b])
+                color[a][p.first] += p.second;
+            color[b].<span class="hljs-built_in">clear</span>();
+        }
+    }
+
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> v, <span class="hljs-type">int</span> c)</span> </span>{
+        v = <span class="hljs-built_in">find_set</span>(v);
+        <span class="hljs-keyword">return</span> color[v].<span class="hljs-built_in">find</span>(c) != color[v].<span class="hljs-built_in">end</span>() ? color[v][c] : <span class="hljs-number">0</span>;
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    ios_base::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">NULL</span>);
+
+    cin &gt;&gt; n &gt;&gt; q;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+        cin &gt;&gt; a[i];
+
+    <span class="hljs-function">DSU <span class="hljs-title">g</span><span class="hljs-params">(n + <span class="hljs-number">5</span>)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+        g.<span class="hljs-built_in">make_set</span>(i);
+    <span class="hljs-keyword">while</span> (q--) {
+        <span class="hljs-type">int</span> op, x, y;
+        cin &gt;&gt; op &gt;&gt; x &gt;&gt; y;
+        <span class="hljs-keyword">if</span> (op == <span class="hljs-number">1</span>)
+            g.union_sets(x, y);
+        <span class="hljs-keyword">else</span>
+            cout &lt;&lt; g.<span class="hljs-built_in">query</span>(x, y) &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+    }
+}
+</code></pre></div>
+</div>
+<p>Độ phức tạp thuật toán: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1484em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8984em;"><span style="top:-3.1473em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>, có thêm một <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span></span></span></span> do ta phải lưu giữ thông tin bằng cấu trúc dữ liệu map.</p>
+<h2 id="ki-thuat-dsu-tren-cay-sack">Kĩ thuật DSU trên cây (Sack)</h2>
+<p>Đây là một thuật toán sử dụng ý tưởng gộp set ở phần trước để giải quyết một số bài toán truy vấn trên cây một cách hiệu quả.</p>
+<h3 id="bai-toan-6">Bài toán</h3>
+<p>Cho một cây có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> đỉnh với gốc là đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, đỉnh thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> được tô màu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. Cho <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span> truy vấn có dạng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span></span></span></span>, với mỗi truy vấn in ra số lượng đỉnh có màu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> trong cây con gốc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>.</p>
+<h3 id="loi-giai-5">Lời giải</h3>
+<p>Sử dụng ý tưởng gộp set ở phần trước, ta có thể dễ dàng đạt được độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1484em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8984em;"><span style="top:-3.1473em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>. Tuy nhiên, ta còn có thể làm tốt hơn với kĩ thuật DSU trên cây</p>
+<p>Bằng cách thay đổi cách dfs, ta có thể loại bỏ một <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span></span></span></span> của cấu trúc dữ liệu map trong độ phức tạp, qua đó mà đạt được độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span></span></span></span>. Ta sẽ tham khảo đoạn code dưới đây để hiểu hơn kĩ thuật này:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-13">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-13" class="hljs language-cpp"><code><span class="hljs-type">int</span> sz[N];
+<span class="hljs-type">int</span> cnt[N];
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">pre_dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p)</span> </span>{ <span class="hljs-comment">// Một hàm dfs chạy trước</span>
+                             <span class="hljs-comment">// để tính được độ lớn của từng cây con</span>
+    sz[u] = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : g[u])
+        <span class="hljs-keyword">if</span> (v != p) {
+            <span class="hljs-built_in">pre_dfs</span>(v, u);
+            sz[u] += sz[v];
+        }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p, <span class="hljs-type">int</span> delta)</span> </span>{
+    cnt[color[u]] += delta;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : g[u])
+        <span class="hljs-keyword">if</span> (v != p)
+            <span class="hljs-built_in">update</span>(v, u, delta);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p)</span> </span>{
+    <span class="hljs-type">int</span> bigChild = <span class="hljs-number">-1</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : g[u])
+        <span class="hljs-keyword">if</span> (v != p) {
+            <span class="hljs-keyword">if</span> (bigChild == <span class="hljs-number">-1</span> || sz[v] &gt; sz[bigChild])
+                bigChild = v;
+        } <span class="hljs-comment">// Tìm cây con lớn nhất trong</span>
+    <span class="hljs-comment">// các con trực tiếp của đỉnh u</span>
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : g[u])
+        <span class="hljs-keyword">if</span> (v != p &amp;&amp; v != bigChild) {
+            <span class="hljs-built_in">dfs</span>(v, u);
+            <span class="hljs-built_in">update</span>(v, u, <span class="hljs-number">-1</span>);
+        }
+    <span class="hljs-keyword">if</span> (bigChild != <span class="hljs-number">-1</span>)
+        <span class="hljs-built_in">dfs</span>(bigChild, u);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : g[u])
+        <span class="hljs-keyword">if</span> (v != p &amp;&amp; v != bigChild)
+            <span class="hljs-built_in">update</span>(v, u, <span class="hljs-number">1</span>);
+    cnt[color[u]]++;
+
+    <span class="hljs-comment">// Trả lời các truy vấn tại đỉnh u, với cnt[c]</span>
+    <span class="hljs-comment">// là số lượng đỉnh có màu c trong cây con gốc u</span>
+}
+</code></pre></div>
+</div>
+<p>Với cây con gốc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> đang xét, ta sẽ dfs xuống giải bài toán với đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> là con trực tiếp của đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>. Nếu giải như bài toán colquery, ở mỗi đỉnh ta sẽ lưu một cấu trúc dữ liệu map để lưu số lượng từng màu trong cây con đó. Sau đó ta sẽ gộp chúng lại để có được map chứa số lượng từng màu trong cây con gốc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> (Gộp các map của cây con không phải cây con lớn nhất vào map của cây con lớn nhất).</p>
+<center>
+<p>![](/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img17.png =400x)</p>
+</center>
+<br>
+<p>Tuy nhiên, sự tối ưu của kỹ thuật này chính là ta có thể đảo thứ tự dfs và trả lời các truy vấn offline.</p>
+<center>
+<p>![](/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img16.png =800x)</p>
+</center>
+<br>
+<p>Ta sẽ sử dụng duy nhất một mảng để đếm số lượng từng màu trong một cây con. Bằng cách nào đó, đến cuối hàm dfs của cây con gốc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>, ta có sẽ có mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span><span class="mopen">[</span><span class="mord mathnormal">c</span><span class="mclose">]</span></span></span></span> là số lượng đỉnh có màu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> trong cây con gốc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>.</p>
+<p>Do dùng chung một mảng chứ không phải lưu riêng từng cây con trong map riêng biệt, nên trước khi ta dfs xuống để giải bài toán cho các con tiếp theo, ta phải cập nhật &quot;xóa&quot; đi các màu của các cây con đã dfs từ trước khỏi mảng để tránh ghi đè lên đáp án. Do đó ta thấy chỉ có màu trong cây con được dfs cuối cùng là không nhất thiết phải xóa đi ngay lập tức.</p>
+<p>Gọi đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> có cây con lớn nhất là <code>bigChild</code>. Với ý tưởng gộp màu trong các cây con khác vào cây con <code>bigChild</code>, hay nói cách khác ta không được phép di chuyển các màu trong cây con <code>bigChild</code>, ta sẽ đảo thứ tự dfs của <code>bigChild</code> xuống cuối cùng và giữ lại các màu trong mảng mà không xóa đi. Tiếp đó ta sẽ dfs xuống các cây không phải <code>bigChild</code> chỉ để thêm lại các màu vào mảng, qua đó mà tìm được số lượng từng màu trong cây con gốc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>. Dễ thấy bằng cách này ta đã loại bỏ hoàn toàn việc sử dụng cấu trúc dữ liệu map, qua đó mà giảm được một <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span></span></span></span> trong độ phức tạp thời gian.</p>
+<p>Ta có thể thấy rõ hơn thông tin mà mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span> lưu trữ trong quá trình sau đây:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chú thích</th>
+<th>Minh họa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dfs xuống cây con <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, lúc này trong mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span> chứa các màu trong cây con này</td>
+<td><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img5.webp" alt=""></td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> không phải <code>bigChild</code>,  do đó ta xóa các màu trong cây con này ra khỏi mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span></td>
+<td><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img6.webp" alt=""></td>
+</tr>
+<tr>
+<td>dfs xuống cây con <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, lúc này trong mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span> chứa các màu trong cây con này</td>
+<td><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img7.webp" alt=""></td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> không phải <code>bigChild</code>,  do đó ta xóa các màu trong cây con này ra khỏi mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span></td>
+<td><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img8.webp" alt=""></td>
+</tr>
+<tr>
+<td>dfs xuống cây con <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, lúc này trong mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span> chứa các màu trong cây con này</td>
+<td><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img9.webp" alt=""></td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> là <code>bigChild</code>,  do đó ta giữ nguyên các màu trong cây con này trong mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span></td>
+<td><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img10.webp" alt=""></td>
+</tr>
+<tr>
+<td>Thêm các màu trong cây con <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> vào mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span></td>
+<td><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img11.webp" alt=""></td>
+</tr>
+<tr>
+<td>Thêm các màu trong cây con <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> vào mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span></td>
+<td><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img12.webp" alt=""></td>
+</tr>
+<tr>
+<td>Thêm đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> vào mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span></td>
+<td><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set-union/disjoint-set-union_img13.webp" alt=""></td>
+</tr>
+</tbody>
+</table></div>
+<p>Lúc này mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5536em;"></span><span class="mord text"><span class="mord texttt">cnt</span></span></span></span></span> đã có đủ các màu trong cây con gốc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> và ta có thể trả lời các truy vấn của đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>.</p>
+<h3 id="code-mau-4">Code mẫu</h3>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-14">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-14" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">5e5</span> + <span class="hljs-number">5</span>;
+<span class="hljs-type">int</span> n, q, color[N];
+<span class="hljs-type">int</span> sz[N];
+<span class="hljs-type">int</span> cnt[N];
+<span class="hljs-type">int</span> res[N]; <span class="hljs-comment">// res[i] là đáp án của truy vấn thứ i</span>
+vector&lt;pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt; queries[N];
+<span class="hljs-comment">// cặp (a, b) trong queries[v] có nghĩa là ở đỉnh v</span>
+<span class="hljs-comment">// có truy vấn hỏi có bao nhiêu đỉnh trong cây con có màu a</span>
+<span class="hljs-comment">// và số thứ tự của truy vấn là b</span>
+vector&lt;<span class="hljs-type">int</span>&gt; g[N];
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">pre_dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p)</span> </span>{
+    sz[u] = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : g[u])
+        <span class="hljs-keyword">if</span> (v != p) {
+            <span class="hljs-built_in">pre_dfs</span>(v, u);
+            sz[u] += sz[v];
+        }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p, <span class="hljs-type">int</span> delta)</span> </span>{
+    cnt[color[u]] += delta;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : g[u])
+        <span class="hljs-keyword">if</span> (v != p)
+            <span class="hljs-built_in">update</span>(v, u, delta);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p)</span> </span>{
+    <span class="hljs-type">int</span> bigChild = <span class="hljs-number">-1</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : g[u])
+        <span class="hljs-keyword">if</span> (v != p) {
+            <span class="hljs-keyword">if</span> (bigChild == <span class="hljs-number">-1</span> || sz[v] &gt; sz[bigChild])
+                bigChild = v;
+        }
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : g[u])
+        <span class="hljs-keyword">if</span> (v != p &amp;&amp; v != bigChild) {
+            <span class="hljs-built_in">dfs</span>(v, u);
+            <span class="hljs-built_in">update</span>(v, u, <span class="hljs-number">-1</span>);
+        }
+    <span class="hljs-keyword">if</span> (bigChild != <span class="hljs-number">-1</span>)
+        <span class="hljs-built_in">dfs</span>(bigChild, u);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> v : g[u])
+        <span class="hljs-keyword">if</span> (v != p &amp;&amp; v != bigChild)
+            <span class="hljs-built_in">update</span>(v, u, <span class="hljs-number">1</span>);
+    cnt[color[u]]++;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> p : queries[u])
+        res[p.second] = cnt[p.first];
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    ios_base::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">NULL</span>);
+
+    cin &gt;&gt; n &gt;&gt; q;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+        cin &gt;&gt; color[i];
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) {
+        <span class="hljs-type">int</span> a, b;
+        cin &gt;&gt; a &gt;&gt; b;
+        g[a].<span class="hljs-built_in">push_back</span>(b);
+        g[b].<span class="hljs-built_in">push_back</span>(a);
+    }
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= q; i++) {
+        <span class="hljs-type">int</span> v, c;
+        cin &gt;&gt; v &gt;&gt; c;
+        queries[v].<span class="hljs-built_in">push_back</span>({c, i});
+    }
+
+    <span class="hljs-built_in">pre_dfs</span>(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>);
+    <span class="hljs-built_in">dfs</span>(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= q; i++)
+        cout &lt;&lt; res[i] &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+}
+</code></pre></div>
+</div>
+<h1 id="tham-khao">Tham khảo</h1>
+<ul>
+<li><a class="external-link" data-external="true" href="https://cp-algorithms.com/data_structures/disjoint_set_union.html">CP-Algorithms</a></li>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/edu/course/2/lesson/7">Codeforces ITMO Academy: pilot course</a></li>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/blog/entry/44351">Codeforces blog: DSU trên cây (Sack)</a></li>
+</ul>
+<h1 id="bai-tap">Bài tập</h1>
+<h2 id="disjoint-set-union-2">Disjoint Set Union</h2>
+<ul>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/edu/course/2/lesson/7">Codeforces ITMO Academy: pilot course</a></li>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/problemset?tags=dsu">Codeforces Problemset</a></li>
+<li><a class="external-link" data-external="true" href="https://oj.vnoi.info/problem/ilsbin">VNOJ ILSBIN</a></li>
+<li><a class="external-link" data-external="true" href="https://oj.vnoi.info/problem/upgranet">VOI 2011 Bài 6</a></li>
+<li><a class="external-link" data-external="true" href="https://oj.vnoi.info/problem/voi20bus">VOI 2020 Bài 2</a></li>
+</ul>
+<h2 id="ky-thuat-gop-set">Kỹ thuật Gộp set</h2>
+<ul>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/problemset/problem/1380/E">Codeforces 1380E</a></li>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/problemsets/acmsguru/problem/99999/507">SGU 507</a></li>
+<li>Các bài trong <a href="#K%E1%BB%B9-thu%E1%BA%ADt-DSU-tr%C3%AAn-c%C3%A2y">phần DSU trên cây</a></li>
+</ul>
+<h2 id="ky-thuat-dsu-tren-cay">Kỹ thuật DSU trên cây</h2>
+<ul>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/contest/208/problem/E">Codeforces 208E</a></li>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/contest/246/problem/E">Codeforecs 246E</a></li>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/problemset/problem/600/E">Codeforces 600E</a></li>
+<li><a class="external-link" data-external="true" href="https://codeforces.com/contest/570/problem/D">Codeforces 570D</a></li>
+<li><a class="external-link" data-external="true" href="https://oj.vnoi.info/problem/lqdrace">IOI 2011 - Race</a></li>
+</ul>
+
+  </article>
+</body>
+</html>

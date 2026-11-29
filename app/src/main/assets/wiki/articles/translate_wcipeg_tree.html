@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Cây (Tree)</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="cay-tree">Cây (Tree)</h1>
+<p>Nguồn: <a class="external-link" data-external="true" href="http://wcipeg.com/wiki/Tree">wcipeg</a></p>
+<h1 id="dinh-nghia">Định nghĩa</h1>
+<ul>
+<li><strong>Cây</strong> (<strong>tree</strong>) là một đồ thị vô hướng liên thông không có chu trình.</li>
+<li>Tập hợp các cây không có đỉnh chung gọi là một <strong>rừng</strong> (<strong>forest</strong>).</li>
+</ul>
+<h1 id="tinh-chat">Tính chất</h1>
+<p>Với một đồ thị bất kì, nếu 2 trong 3 mệnh đề sau là đúng, thì mệnh đề còn lại là đúng:</p>
+<ul>
+<li>Đồ thị liên thông</li>
+<li>Đồ thị không có chu trình</li>
+<li>Số đỉnh của đồ thị lớn hơn số cạnh của đồ thị đúng 1 đơn vị</li>
+</ul>
+<p>Điều đó có nghĩa là, chỉ cần thỏa 2 trong 3 điều kiện đó thì đồ thị chắc chắn sẽ là một cây, và cây đó sẽ thỏa cả 3 điều kiện trên (trừ cây rỗng - cây không có đỉnh nào).</p>
+<p>Ngoài ra, nếu mỗi cặp đỉnh của đồ thị đều có chính xác 1 đường đi thì đồ thị là cây và ngược lại.</p>
+<p>Mọi cây đều là đồ thị phẳng (<a class="external-link" data-external="true" href="https://vi.wikipedia.org/wiki/%C4%90%E1%BB%93_th%E1%BB%8B_ph%E1%BA%B3ng">planar graph</a>), nhưng không phải mọi đồ thị phẳng đều là cây.</p>
+<h1 id="cac-vi-du">Các ví dụ:</h1>
+<p><strong>Cây có gốc</strong> (<strong>rooted tree</strong>) là cây có một đỉnh cụ thể gọi là <strong>gốc</strong> (<strong>root</strong>) của cây. Một số cây không có gốc (<strong>unrooted tree</strong>), có thể là do cây không cần đỉnh nào đặc biệt để làm gốc.</p>
+<ul>
+<li>
+<p>Trong một cây trong tự nhiên, có một số điểm mà ở đó thân và cành cây phân nhánh. Ta coi những điểm đó, cùng với mặt đất và các điểm kết thúc của những cành cây nhỏ nhất là các <strong>đỉnh</strong> đồ thị, trong đó đỉnh ở mặt đất là <strong>gốc</strong> cây, còn thân cây và cành cây là các <strong>cạnh</strong>. Ý nghĩa của việc này là để thân và các cành đều được coi là xuất phát từ gốc. Một số định nghĩa xuất phát từ ví dụ này:</p>
+<ul>
+<li>Những đỉnh là điểm kết thúc của các cành cây nhỏ nhất, mà luôn có bậc là 1, được gọi là <strong>lá</strong> (<strong>leaf</strong>).</li>
+<li>Khoảng cách từ gốc đến các đỉnh khác đôi khi được gọi là <strong>chiều cao</strong> (<strong>height</strong>) của đỉnh (trong khoa học máy tính chúng ta thường vẽ cây ngược lại nên khoảng cách này thường được gọi là <strong>độ sâu</strong> (<strong>depth</strong>) của đỉnh).</li>
+<li>Chiều cao lớn nhất trong tất cả các đỉnh của cây được gọi là chiều cao của cây (<strong>tree's height</strong>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Gia phả</strong> (<strong>family tree</strong>): bao gồm tất cả hậu duệ của một người (cụ tổ). Xem mỗi người trong cây gia đình là một đỉnh, và giữa 2 đỉnh có cạnh nối nếu 1 trong 2 người là <strong>con</strong> (<strong>child</strong>) của người còn lại. Đỉnh ứng với cụ tổ là đỉnh gốc. Những đỉnh ứng với những người con của cụ tổ, được gọi là những đỉnh con của đỉnh gốc. Một số định nghĩa bắt nguồn từ ví dụ này:</p>
+<ul>
+<li>Nếu 2 đỉnh kề nhau thì đỉnh ở xa gốc hơn được coi là con của đỉnh ở gần gốc hơn, và đỉnh gần gốc hơn là <strong>cha</strong> (<strong>parent</strong>) của đỉnh xa gốc hơn. Mỗi đỉnh có đúng 1 cha, trừ gốc.</li>
+<li>Đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>, cùng các con của nó, các con của các con của nó,... được gọi là các <strong>hậu duệ</strong> (<strong>descendant</strong>) của nó. (tùy định nghĩa, u có thể không được coi là hậu duệ của chính nó).</li>
+<li>Đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>, cùng cha của nó, cha của cha của nó,... gọi là các <strong>tổ tiên</strong> (<strong>ancestor</strong>) của nó. (tùy định nghĩa, u có thể không được coi là tổ tiên của chính nó).</li>
+<li>Gốc là tổ tiên của tất cả các đỉnh.</li>
+</ul>
+</li>
+<li>
+<p>Cho một số thành phố không được nối với nhau, chúng ta muốn xây dựng một số con đường giữa các thành phố sao cho có đúng 1 đường đi giữa mỗi cặp thành phố. Ta sẽ xây dựng những con đường sao cho các thành phố là các đỉnh còn các con đường là các cạnh của cây. Đây là một ví dụ về cây không có gốc, bởi vì chẳng có lí do đặc biệt nào để để đánh dấu một thành phố là gốc cả.</p>
+</li>
+<li>
+<p>Đặt song song 2 tấm gỗ gần nhau và đóng đinh vào 2 tấm gỗ đó, nhúng chúng vào nước có xà phòng và glyxerin rồi lấy ra, các tấm phim xà phòng (soap film) sẽ nối các đinh với nhau mà không hình thành chu trình (<a class="external-link" data-external="true" href="https://www.youtube.com/watch?v=PI6rAOWu-Og">ví dụ</a>). Đây gọi là <strong>cây Steiner</strong> (<a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Steiner_tree_problem"><strong>Steiner tree</strong></a>), một ví dụ nữa cho cây không có gốc vì chẳng có lí gì lại đi đặt một đỉnh bất kì làm gốc.</p>
+</li>
+</ul>
+<p><em>Một vài chú ý:</em></p>
+<ul>
+<li>
+<p>Ta hoàn toàn có thể coi một cây có gốc là không gốc (bằng cách không quan tâm đỉnh nào là gốc) và ngược lại, coi một cây không gốc là 1 cây có gốc (bằng cách chọn một đỉnh bất kỳ làm gốc).</p>
+</li>
+<li>
+<p>Trong một cây có gốc, gốc không được coi là lá kể cả khi nó có bậc là 1 (trừ khi cây chỉ có 1 đỉnh). Mặt khác, trong một cây không gốc, mọi đỉnh có bậc 1 được coi là lá.</p>
+</li>
+<li>
+<p>Mọi đồ thị con liên thông của một cây cũng là một cây và được gọi là <strong>cây con</strong> (<strong>subtree</strong>).</p>
+</li>
+<li>
+<p>Nếu cây có gốc, một đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> và tất cả các hâu duệ của nó được gọi là <strong>cây con gốc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span></strong>. (Cây con có gốc ở đỉnh gốc chính là cây ban đầu).</p>
+</li>
+</ul>
+<h1 id="cay-nhi-phan-binary-tree-va-cay-k-phan-k-ary-tree">Cây nhị phân (binary tree) và cây k-phân (k-ary tree)</h1>
+<ul>
+<li>
+<p><strong>Cây nhị phân</strong> (<strong>binary tree</strong>) là cây có gốc mà mỗi đỉnh có <em>tối đa</em> 2 con, gọi là <strong>con trái</strong> (<strong>left</strong>) và <strong>phải</strong> (<strong>right</strong>). Cây con có gốc là đỉnh con trái của một đỉnh gọi là <strong>cây con trái</strong> (<strong>left subtree</strong>). <strong>Cây con phải</strong> (<strong>right subtree</strong>) cũng định nghĩa tương tự. Cây nhị phân được sử dụng rất nhiều ví dụ như trong <em>cây nhị phân tìm kiếm</em> (<em>binary search tree</em>), <a href="selfstudy://article/translate/wcipeg/Binary-Heap">Heap nhị phân</a>,...</p>
+</li>
+<li>
+<p>Một cây nhị phân được coi là có vô hạn số <strong>tầng</strong> (<strong>level</strong>), nhưng chỉ có một số tầng thường được sử dụng. Mỗi tầng của cây bao gồm tất cả các đỉnh có cùng độ sâu. Tầng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> của cây chỉ bao gồm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> đỉnh là gốc; tầng thứ nhất chứa những đỉnh con của gốc, như vậy tầng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> chứa tối đa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> đỉnh; tầng thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> chứa tất cả đỉnh cháu của gốc (con của con của gốc), như vậy tầng này chứa tối đa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> đỉnh;... tổng quát: tầng thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> của cây nhị phân có thể chứa tới <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">h</span></span></span></span></span></span></span></span></span></span></span></span> đỉnh. Nếu một cây nhị phân có chiều cao <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> thì số đỉnh tối đa nó có thể chứa là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">h</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9324em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">h</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Mặt khác, cây nhị phân có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> đỉnh sẽ có chiều cao ít nhất là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">⌈</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">⌉</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+</li>
+<li>
+<p>Một cây nhị phân được gọi là <strong>hoàn chỉnh</strong> (<strong>complete</strong>) nếu tất cả các đỉnh từ tầng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> đến tầng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> đều được sử dụng, và tất cả các đỉnh trên tầng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> đều dồn về bên trái nhiều nhất có thể. Một cây nhị phân hoàn chỉnh sẽ luôn có chiều cao <em>thấp nhất</em> có thể có.</p>
+</li>
+<li>
+<p>Một cây nhị phân gọi là <strong>cân bằng</strong> (<strong>balance</strong>) nếu chênh lệnh chiều cao của 2 đỉnh lá bất kì đều không quá 1, nếu tất cả đỉnh lá đều có cùng chiều cao thì nó được coi là <strong>hoàn toàn cân bằng</strong> (<strong>perfectly balanced</strong>). Các cây cân bằng thường được sử dụng rất hiệu quả trong việc tìm kiếm dữ liệu.</p>
+</li>
+<li>
+<p>Tổng quát, một <strong>cây k-phân</strong> (<strong>k-ary tree</strong>) là một cây có gốc mà mỗi đỉnh có tối đa k con, các thuật ngữ khác định nghĩa tương tự như cây nhị phân.</p>
+</li>
+</ul>
+<h1 id="duyet-cay-tree-traversal">Duyệt cây (tree traversal)</h1>
+<p><strong>Duyệt cây</strong> là việc thăm tất cả đỉnh của cây. Liệt kê các đỉnh được thăm theo thứ tự, ta thu được một thứ tự duyệt cây. Nếu một cây có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> đỉnh thì sẽ có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">!</span></span></span></span> thứ tự duyệt cây. Có 2 cách duyệt quan trọng là duyệt theo <strong>thứ tự trước</strong> (<strong>preoder</strong>) và duyệt theo <strong>thứ tự sau</strong> (<strong>postorder</strong>).</p>
+<h2 id="duyet-theo-thu-tu-truoc-preorder">Duyệt theo thứ tự trước (preorder)</h2>
+<p>Trong cách duyệt theo thứ tự trước, chúng ta sẽ thực hiện một phép tìm kiếm theo chiều sâu (<strong>DFS</strong>) bắt đầu từ đỉnh gốc, mỗi đỉnh sẽ được đánh dấu đã đi qua ngay khi nó được đưa vào stack lần đầu.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-plaintext"><code>DFS(u):
+  preorder &lt;- u
+  for v in children(u):
+    DFS(v)
+</code></pre></div>
+</div>
+<h2 id="duyet-theo-thu-tu-sau-postorder">Duyệt theo thứ tự sau (postorder)</h2>
+<p>Phép duyệt theo thứ tự sau cũng tương tự, nhưng khác ở chỗ là một đỉnh được coi là đã thăm ngay khi <em>tất cả</em> các con của nó đã được thăm (các đỉnh lá được đánh dấu đã thăm khi chúng vừa được đưa vào stack vì chúng không có con).</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-plaintext"><code>DFS(u):
+  for v in children(u):
+    DFS(v)
+  postorder &lt;- u
+</code></pre></div>
+</div>
+<p>Ta có thể định nghĩa thứ tự cho các con của 1 đỉnh: &quot;con thứ nhất&quot;, &quot;con thứ hai&quot;,... Khi đó, phép duyệt theo thứ tự trước hay sau đều chỉ sinh ra một thứ tự duy nhất.</p>
+<h2 id="duyet-theo-thu-tu-giua-inorder">Duyệt theo thứ tự giữa (inorder)</h2>
+<p>Ngoài duyệt theo thứ tự trước và sau, cây <strong>nhị phân</strong> còn có cách duyệt theo <strong>thứ tự giữa</strong> (<strong>inorder traversal</strong>). Một đỉnh được coi là đã thăm sau khi tất cả đỉnh thuộc cây con trái của nó được thăm và trước khi bất kì đỉnh nào thuộc cây con phải của nó được thăm. Trình tự duyệt theo thứ tự giữa là duy nhất đối với mỗi cây nhị phân, và duyệt cây nhị phân tìm kiếm theo thứ tự giữa luôn trả về một danh sách đã sắp xếp.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-plaintext"><code>DFS(u)
+  DFS(u.left_child)
+  in_order &lt;- u
+  DFS(u.right_child)
+</code></pre></div>
+</div>
+<h1 id="cac-cau-truc-du-lieu">Các cấu trúc dữ liệu</h1>
+<p>Các cấu trúc dữ liệu sau đều dựa trên cây có gốc, và thường là cây nhị phân:</p>
+<ul>
+<li>
+<p><strong>Cây nhị phân tìm kiếm</strong> (<a class="external-link" data-external="true" href="https://vi.wikipedia.org/wiki/C%C3%A2y_t%C3%ACm_ki%E1%BA%BFm_nh%E1%BB%8B_ph%C3%A2n"><strong>binary search tree</strong></a>): nhãn của một đỉnh luôn không nhỏ hơn nhãn của đỉnh con trái của nó (nếu có) và không lớn hơn nhãn của đỉnh con phải của nó (nếu có). <a class="external-link" data-external="true" href="https://vi.wikipedia.org/wiki/C%C3%A2y_2-3-4">Cây 2-3-4</a> hay <a class="external-link" data-external="true" href="https://vi.wikipedia.org/wiki/B-c%C3%A2y">B-tree</a> cũng giống vậy, nhưng mỗi đỉnh có thể có hơn 2 con.</p>
+</li>
+<li>
+<p><strong>Heap</strong> (<a class="external-link" data-external="true" href="https://vi.wikipedia.org/wiki/%C4%90%E1%BB%91ng_nh%E1%BB%8B_ph%C3%A2n"><strong>binary heap</strong></a>): một cây nhị phân hoàn chỉnh mà nhãn của mỗi đỉnh luôn không nhỏ hơn nhãn của các con của nó (nếu có) (heap max, tương tự với heap min)</p>
+<ul>
+<li><a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Binomial_heap"><strong>Binomial Heap</strong></a>: chức năng cũng như Heap nhị phân nhưng có thêm phương thức kết hợp 2 heap.</li>
+<li><a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Fibonacci_heap"><strong>Fibonaci Heap</strong></a>: cũng như Binomial Heap nhưng thường nhanh hơn cả Binomial Heap.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cây phân đoạn</strong> (<strong>segment tree</strong>, <strong>range tree</strong> hay <a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Interval_tree"><strong>interval tree</strong></a>): một cây nhị phân quản lý một dãy, với mỗi lá biểu diễn một phần tử của dãy, và giá trị của mỗi đỉnh khác lá là một hàm kết hợp giá trị 2 con của nó.</p>
+</li>
+<li>
+<p><a class="external-link" data-external="true" href="https://www.topcoder.com/community/data-science/data-science-tutorials/binary-indexed-trees/"><strong>Binary indexed tree</strong></a>) hay <strong>Fenwick tree</strong>: cho phép tính toán và truy vấn trên các <strong>tiền tố</strong> (<strong>prefix</strong>) của một dãy số.</p>
+</li>
+<li>
+<p><a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Parse_tree"><strong>Parse tree</strong></a>: cây biểu diễn việc phân tích cú pháp của một chuỗi. Khi viết liên tiếp các ký tự trên các lá của cây từ trái sang phải thì ta được chuỗi ban đầu. Mỗi cây con quản lý một đoạn con của chuỗi, và các đỉnh không phải là lá mang thông tin về quan hệ cú pháp giữa các đoạn con mà các con của nó quản lí.</p>
+</li>
+<li>
+<p><a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Abstract_syntax_tree"><strong>Abstract syntax tree</strong></a>: cũng giống như cây phân tích cú pháp nhưng nó mang thông tin trừu tượng hơn so với cây phân tích cú pháp. Lá của nó mang những <em>khái niệm</em> (<em>concept</em>) cơ bản và các đỉnh lưu giữ quan hệ logic hơn là quan hệ cú pháp của cây phân tích cú pháp (mối quan hệ <em>có nghĩa</em>).</p>
+</li>
+<li>
+<p><strong>Cây kd</strong> (<strong>k-dimensional tree</strong> hay <a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/K-d_tree"><strong>kd-tree</strong></a>): lưu trữ và quản lý các điểm thuộc không gian k-chiều.</p>
+</li>
+<li>
+<p><strong>Cây trie</strong> hay <strong>cây tiền tố</strong> (<a class="external-link" data-external="true" href="http://vnoi.info/library/121/4973/"><strong>prefix tree</strong></a>): mỗi đỉnh lưu giữ một ký tự và mỗi đường đi từ gốc đến một đỉnh thể hiện một tiền tố của chuỗi.</p>
+</li>
+<li>
+<p><a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Suffix_tree"><strong>Suffix tree</strong></a>: cũng giống như trie, nhưng mỗi đường đi sẽ thể hiện một hậu tố.</p>
+</li>
+</ul>
+<h1 id="cac-bai-toan-ve-cay">Các bài toán về cây</h1>
+<ul>
+<li>
+<p><strong>Cây khung nhỏ nhất</strong> (<strong>minium spanning tree</strong>): cây <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> gọi là <strong>cây khung</strong> (<strong>span</strong>) của đồ thị <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span> khi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> là đồ thị con của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span> và chứa tất cả đỉnh của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span>. Trọng số của cây là tổng trọng số của tất cả các cạnh trên cây. Cần tìm cây khung có trọng số nhỏ nhất.</p>
+<ul>
+<li><strong>Cây khung nhỏ nhất</strong> (<strong>minimum diameter spanning tree</strong>): tìm cây khung sao cho khoảng cách lớn nhất giữa 2 đỉnh bất kì là nhỏ nhất.</li>
+<li>Cây khung cũng tình cờ được sinh ra trong các phép duyệt đồ thị như DFS hay BFS, tạo nên cây DFS và cây BFS. Dijkstra cho ta một <strong>cây đường đi ngắn nhất</strong> (<strong>shortest paths tree</strong>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Tổ tiên chung gần nhất</strong> (<a class="external-link" data-external="true" href="https://www.topcoder.com/community/data-science/data-science-tutorials/range-minimum-query-and-lowest-common-ancestor/"><strong>Lowest Common Ancestor - LCA</strong></a>): cho một cặp đỉnh trên cây, yêu cầu tìm tổ tiên chung thấp nhất của 2 đỉnh này, tức đỉnh thấp nhất là tổ tiên của cả 2 đỉnh này.</p>
+</li>
+<li>
+<p>Chúng ta có thể dễ dàng tìm khoảng cách giữa các cặp đỉnh trong cây dù có trọng số hay không trọng số bởi vì chỉ có một đường đi duy nhất, ta có thể thực hiện bằng phép duyệt DFS hay BFS</p>
+<ul>
+<li>Để tìm <strong>đường kính</strong> (<strong>diameter</strong>) của một cây, ta chọn một đỉnh bắt đầu bất kì <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>, tìm đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> xa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> nhất sử dụng DFS hay BFS, rồi tìm đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> xa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> nhất. Khoảng cách giữa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> là kích thước của cây.</li>
+<li>Trong bài toán <strong>dynamic distance query</strong>, chúng ta muốn tìm khoảng cách giữa các cặp đỉnh trong cây, đồng thời ta cũng cần có thể thay đổi trọng số của các cạnh. Bài toán này có thể được giải bằng cấu trúc <a class="external-link" data-external="true" href="http://vnoi.info/forum/5/5012/"><strong>heavy-light decomposition</strong></a>.</li>
+</ul>
+</li>
+<li>
+<p>Bài toán <strong>cặp ghép cực đại</strong> (<a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Matching_(graph_theory)"><strong>maximum matching</strong></a>), <strong>tập phủ đỉnh cực đại</strong> (<a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Vertex_cover"><strong>minimum vertex cover</strong></a>), <strong>tập phủ cạnh cực đại</strong> (<a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Edge_cover"><strong>minimum edge cover</strong></a>) và <strong>tập độc lập cực đại</strong> (<a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Independent_set_(graph_theory)"><strong>maximum independent set</strong></a>) đều nhận những lời giải quy hoạch động (dynamic programming) đơn giản khi mà đồ thị là một cây.</p>
+</li>
+</ul>
+
+  </article>
+</body>
+</html>

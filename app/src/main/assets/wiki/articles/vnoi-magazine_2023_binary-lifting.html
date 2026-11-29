@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>&quot;Nhảy nhị phân&quot; với bộ nhớ O(n)</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="nhay-nhi-phan-voi-bo-nho-mathcal-o-n">&quot;Nhảy nhị phân&quot; với bộ nhớ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></h1>
+<p><strong>Người viết</strong>: Ngô Nhật Quang - Trường THPT Chuyên Khoa học Tự nhiên, Đại học Quốc gia Hà Nội</p>
+<h1 id="gioi-thieu">Giới thiệu</h1>
+<p>Trước khi đọc bài viết bài, người viết giả dụ bạn đọc đã đọc và hiểu về <a class="external-link" data-external="true" href="https://vnoi.info/wiki/algo/data-structures/lca-binlift.md">binary lifting</a> (Nâng nhị phân)</p>
+<p>Bài viết này sẽ giới thiệu một thuật toán được công bố năm 1983 bởi tiến sĩ Eugene W. Myers. Như thuật toán binary lifting đã được giới thiệu trước trên VNOI Wiki, thuật toán giới thiệu trong bài này cũng có độ phức tạp truy vấn là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>. Tuy nhiên, với thuật toán này, ta có thể thêm hoặc bớt một lá trong cây trong <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>, tức tổng bộ nhớ cần thiết chỉ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> thay vì <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>.</p>
+<p><strong>Lưu ý: Các đoạn code mẫu chỉ dùng để tham khảo chứ không thể biên dịch, ban đọc có thể tham khảo code trong phần Thử nghiệm thời gian chạy.</strong></p>
+<h1 id="cau-truc">Cấu trúc</h1>
+<p>Cơ bản nhất, cấu trúc cây được cài đặt như sau với ba biến cho mỗi đỉnh trên cây:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-java"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span> {
+  <span class="hljs-type">int</span> depth;
+  Node parent;
+  Node jump;
+}
+</code></pre></div>
+</div>
+<p>Chức năng của <code>id</code>, <code>depth</code> và <code>parent</code> ta có thể đoán được qua tên. Biến <code>id</code> lưu trữ số thứ tự của đỉnh này, <code>depth</code> sẽ lưu trữ độ sâu của đỉnh này, còn biến <code>parent</code> sẽ là con trỏ trỏ đến cha của đỉnh này. Biến <code>jump</code> lúc này ta sẽ &quot;tạm&quot; định nghĩa nó là một con trỏ trỏ đến một đỉnh tổ tiên bất kì. Ta sẽ đi sâu hơn việc cài đặt biến <code>jump</code> ở phần sau. Biến <code>root</code> sẽ là gốc của cây.</p>
+<p>Với đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> là đỉnh gốc của cây, ta định nghĩa</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-java"><code>root.parent = <span class="hljs-literal">null</span>;
+root.depth = <span class="hljs-number">0</span>;
+root.jump = root;
+</code></pre></div>
+</div>
+<h1 id="binary-lifting">Binary Lifting</h1>
+<p>Với định nghĩa trên, ta đã có thể dựng ra một đoạn code để tìm tổ tiên có độ sâu là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> của của đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-java"><code><span class="hljs-type">Node</span> <span class="hljs-title function_">find</span><span class="hljs-params">(Node u, <span class="hljs-type">int</span> d)</span> {
+  <span class="hljs-comment">// Lặp đến khi độ sâu đỉnh hiện tại là d</span>
+  <span class="hljs-keyword">while</span> (u.depth &gt; d) {
+      <span class="hljs-comment">// Nếu đỉnh jump có độ sâu</span>
+      <span class="hljs-comment">// bé hơn d thì ta chỉ nhảy lên cha</span>
+      <span class="hljs-keyword">if</span> (u.jump.depth &lt; d) {
+        u = u.parent;
+      }
+      <span class="hljs-keyword">else</span> {
+        <span class="hljs-comment">// Còn không ta sẽ nhảy lên qua con trỏ jump</span>
+        u = u.jump;
+      }
+  }
+  <span class="hljs-keyword">return</span> u;
+}
+</code></pre></div>
+</div>
+<p>Đoạn code khá đơn giản vì ta cũng khó làm được gì nhiều với hai con trỏ lên trên. Ta sẽ đi lên trên bằng cách &quot;nhảy&quot; liên tục lên đỉnh <code>jump</code> mà kiểm tra rằng ta không nhảy quá đỉnh mà ta đang cần tìm.</p>
+<h1 id="dinh-nghia-con-tro-jump">Định nghĩa con trỏ <code>jump</code></h1>
+<p>Rõ ràng, với đoạn code như trên, ta đến được đỉnh cần tìm hoàn toàn phụ thuộc vào việc các biến <code>jump</code> đưa ta đến đỉnh cần tìm nhanh như nào. Hàm thêm một lá vào cây trông như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-java"><code><span class="hljs-type">Node</span> <span class="hljs-title function_">makeLeaf</span><span class="hljs-params">(Node p)</span> {
+  <span class="hljs-type">Node</span> <span class="hljs-variable">leaf</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Node</span>();
+  leaf.parent = p;
+  leaf.depth = p.depth + <span class="hljs-number">1</span>;
+
+  <span class="hljs-keyword">if</span> (p.depth - p.jump.depth == p.jump.depth - p.jump.jump.depth) {
+     leaf.jump = p.jump.jump;
+  }
+  <span class="hljs-keyword">else</span> {
+      leaf.jump = p;
+  }
+
+  <span class="hljs-keyword">return</span> leaf;
+}
+</code></pre></div>
+</div>
+<p>Phần gán biến <code>id</code>, <code>parent</code> và <code>depth</code> khá dễ hiểu, nhưng còn đoạn này thì nghĩa là gì?</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-java"><code>p.depth - p.jump.depth == p.jump.depth - p.jump.jump.depth
+</code></pre></div>
+</div>
+<p>Chứng minh tính đúng đắn của nó khá dài, bạn đọc muốn tìm hiểu có thể đọc bài nghiên cứu của tiến sĩ Myers có tên là &quot;<a class="external-link" data-external="true" href="http://myerslab.mpi-cbg.de/wp-content/uploads/2014/06/applicative.stack_.pdf">An applicative random-access stack</a>&quot;.</p>
+<p>Dưới đây sẽ là một số hình ảnh để bạn đọc có thể có một số ý tưởng tại sao nó lại đúng.</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/vnoi-magazine/2023/binary-lifting/binary-lifting_img1.webp" alt=""></p>
+<p>Ở đây, đỉnh <code>y</code> là lá ta vừa thêm vào cây. Các mũi tên màu đỏ thể hiện các cú nhảy qua con trỏ <code>jump</code>, còn mũi tên màu xanh là đi lên cha nó qua con trỏ <code>parent</code>. Dễ thấy khi xem lại hàm <code>find</code> của ta, nó sẽ thử nhảy bước <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, nếu không được thì sẽ nhảy lên đỉnh cha. Bước nhảy ở đỉnh cha sẽ luôn luôn ngắn hơn bước nhảy của đỉnh con, ngắn hơn ít nhất <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> lần.</p>
+<p>Nhớ lại, đây không phải giống hệt binary lifting mà ta biết hay sao? Chỉ là thay vì nhồi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span></span></span></span> bước nhảy vào trong một đỉnh, ta dàn đều nó ra khắp các đỉnh tổ tiên của nó.</p>
+<p>Điều này giúp ta giải thích việc ta luôn tìm được đỉnh có bước nhảy bé hơn nhanh. Thế nếu ta ở một đỉnh rất sâu, mà nó lại không có bước nhảy đủ to thì sao? Vậy thì việc có bước nhảy bé hơn thì có tác dụng gì? Ta nhìn vào bức ảnh lớn hơn:</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/vnoi-magazine/2023/binary-lifting/binary-lifting_img2.webp" alt=""></p>
+<p>Bức ảnh không lớn lắm, nhưng mong bạn đọc có thể nhận ra bức tranh tổng thể mà thuật toán muốn thực hiện. Nhận thấy rằng sau tối đa hai bước nhảy qua con trỏ <code>jump</code>, ta sẽ đến được một đỉnh có bước nhảy lớn hơn ít nhất gấp đôi. Tức là, nếu ta cứ nhảy qua con trỏ <code>jump</code> liên tục, độ dài của bước nhảy sẽ tăng theo cấp số nhân.</p>
+<p>Qua hai bức ảnh này, ta có thể phần nào đó nhận ra cách mà hàm <code>find</code> hoạt động:</p>
+<ul>
+<li>Tăng tốc (tìm bước nhảy lớn hơn) bằng cách nhảy liên tục</li>
+<li>Giảm tốc (tìm bước nhảy ngắn hơn) bằng cách sử dụng bước nhảy của cha nó.</li>
+</ul>
+<p>Rõ ràng, lúc này ta có thể thấy ta không thể đảm bảo sử dụng tối đa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span></span></span></span> bước nhảy để đến đích. Bài nghiên cứu của tiến sĩ Myers cho ta cận trên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mopen">⌊</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span></span><span class="mclose">⌋</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> là độ sâu của đỉnh khởi đầu.</p>
+<h1 id="thu-nghiem-thoi-gian-chay">Thử nghiệm thời gian chạy</h1>
+<p>Như phần trước, ta có được cận trên của thuật toán là sử dụng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mopen">⌊</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span></span><span class="mclose">⌋</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>. Vậy có nghĩa là thực tế code ta sẽ chạy lâu gấp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> lần code binary lifting bình thường đúng không?</p>
+<p><s>Nếu đúng thì đã không có phần này.</s> Ta xem các submission sau đây:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Link bài</th>
+<th>Bộ nhớ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></th>
+<th>Bộ nhớ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="external-link" data-external="true" href="https://oj.vnoi.info/problem/secondthread_tree_sloth">VNOJ - Sloth Naptime</a></td>
+<td><a class="external-link" data-external="true" href="https://oj.vnoi.info/submission/2147925">441ms</a></td>
+<td><a class="external-link" data-external="true" href="https://oj.vnoi.info/submission/336556">1265ms</a></td>
+</tr>
+<tr>
+<td><a class="external-link" data-external="true" href="https://codeforces.com/contest/609/problem/E">Codeforces - Minimum spanning tree for each edge</a></td>
+<td><a class="external-link" data-external="true" href="https://codeforces.com/contest/609/submission/189027148">265 ms</a></td>
+<td><a class="external-link" data-external="true" href="https://codeforces.com/contest/609/submission/136238260">358 ms</a></td>
+</tr>
+<tr>
+<td><a class="external-link" data-external="true" href="https://judge.yosupo.jp/problem/lca">Library Checker - Lowest Common Ancestor</a></td>
+<td><a class="external-link" data-external="true" href="https://judge.yosupo.jp/submission/120907">436 ms</a></td>
+<td><a class="external-link" data-external="true" href="https://judge.yosupo.jp/submission/120909">664 ms</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Điều này cho ta thấy, ít nhất là trên các bộ test ngẫu nhiên, thì binary lifting bộ nhớ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> chạy nhanh hơn, thậm chí là nhanh gấp đôi, gấp ba lần. Theo suy đoán của tác giả, điều này liên quan đến cách sử dụng bộ nhớ đệm của mỗi thuật toán. Bạn đọc muốn tìm hiểu thêm có ở đọc tại <a class="external-link" data-external="true" href="https://stackoverflow.com/questions/16699247/what-is-a-cache-friendly-code">đây</a>. Đây cũng là lí do mà tại sao quy hoạch động cuốn chiếu không chỉ dùng ít bộ nhớ hơn mà còn thường chạy nhanh hơn quy hoạch động thông thường.</p>
+<h1 id="tim-to-tien-chung-sau-nhat-cua-hai-dinh">Tìm tổ tiên chung sâu nhất của hai đỉnh</h1>
+<p>Như cách ta định nghĩa con trỏ <code>jump</code> như trên, ta có thể thấy rằng với hai đỉnh bất kì với cùng độ sâu, thì hai đỉnh <code>jump</code> của chúng cũng sẽ có độ sâu giống nhau. Do vậy, giả dụ hai đỉnh được cho là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> và đỉnh sâu hơn là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span>, thì ta tìm đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> là tổ tiên của đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> có độ sâu bằng đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>. Sau đó, ta nhảy lên dần dần ở cả hai đỉnh cho đến khi chúng giống nhau.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Java</span>
+    <button type="button" class="copy-btn" data-copy-target="code-5">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-5" class="hljs language-java"><code><span class="hljs-type">Node</span> <span class="hljs-title function_">lca</span><span class="hljs-params">(Node u, Node v)</span> {
+  <span class="hljs-keyword">if</span> (u.depth &lt; v.depth) swap(u, v);
+  u = find(u, v.depth);
+
+  <span class="hljs-keyword">while</span> (u != v) {
+      <span class="hljs-keyword">if</span> (u.jump == v.jump) {
+          u = u.parent;
+          v = v.parent;
+      }
+      <span class="hljs-keyword">else</span> {
+          u = u.jump;
+          v = v.jump;
+      }
+  }
+
+  <span class="hljs-keyword">return</span> u;
+}
+</code></pre></div>
+</div>
+<h1 id="tham-khao">Tham khảo</h1>
+<ul>
+<li>&quot;<a class="external-link" data-external="true" href="https://codeforces.com/blog/entry/74847">Binary Lifting, No Memory Wasted</a>&quot; - Urbanowicz</li>
+</ul>
+
+  </article>
+</body>
+</html>

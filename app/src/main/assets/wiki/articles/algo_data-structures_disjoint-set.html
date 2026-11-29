@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Disjoints Sets</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<p><strong>Kính mời độc giả tham khảo bài viết mới của VNOI tại <a href="selfstudy://article/algo/data-structures/disjoint-set-union">đây</a>.</strong></p>
+<h1 id="disjoints-sets">Disjoints Sets</h1>
+<p><strong>Disjoint Sets</strong> là 1 CTDL rất hữu dụng, sử dụng rất nhanh, gọn và dễ dàng. Nó được dùng làm nền tảng cho một số thuật toán, như <strong>Kruskal’s</strong> và <strong>Prim’s</strong>, 2 thuật toán tìm <strong>cây khung</strong> nhỏ nhất trên đồ thị.</p>
+<p><strong>Disjoint Sets</strong>, hoặc <strong>DSU</strong> (<strong>Disjoint Sets Union</strong>) như tên gọi của nó, là một tập hợp các tập hợp.</p>
+<p>Hãy tưởng tượng chúng ta có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> cái hộp và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> viên sỏi. Các viên sỏi phân biệt. Ban đầu mỗi viên sỏi nằm trong một cái hộp. ta cần thực hiện 2 loại truy vấn:</p>
+<ol>
+<li>Cho hết sỏi ở 2 hộp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> vào cùng một hộp.</li>
+<li>Kiểm tra 2 viên sỏi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span> có thuộc cùng một hộp hay không</li>
+</ol>
+<p>Giả sử, chỉ có duy nhất 1 bộ dụng cụ trong 1 hộp. Ta có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> bộ dụng cụ, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> hộp, và ban đầu, bộ thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> sẽ nằm trong hộp thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span>.</p>
+<p>Với những yêu cầu trên, ta có thể sử dụng nhiều cấu trúc, như:</p>
+<h2 id="cai-dat-disjoint-set-voi-cay">Cài đặt Disjoint Set với Cây</h2>
+<p>Cây là cấu trúc hữu hiệu nhất dùng cho DSU. Với mỗi đỉnh, ta lưu lại đỉnh cha của nó (đỉnh cha của đỉnh gốc là -1). Ban đầu, mọi đỉnh cha được set là -1. Có các truy vấn <strong>tìm đỉnh gốc</strong> của mỗi hộp (có được gốc, ta có thể truy ra vị trí của hộp) và các truy vấn yêu cầu <strong>hợp</strong> 2 cây lại. Để thuật toán nhanh hơn, mỗi lần tìm gốc của mỗi đỉnh, ta đặt đỉnh cha của nó là gốc cho truy vấn tiếp theo. Luôn muốn độ cao của cây là nhỏ nhất có thể, vì vậy, mỗi khi nhập các hộp lại với nhau, ta bỏ các bộ dụng cụ trong hộp có ít bộ hơn vào hộp còn lại.</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/disjoint-set/tree1.webp" alt=""></p>
+<p><em>Code C++ (<a class="external-link" data-external="true" href="http://codeforces.com/profile/bmerry">bmerry</a>)</em></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code>
+<span class="hljs-comment">// par[i] = x nếu viên sỏi i và viên sỏi x nằm trong cùng một hộp</span>
+<span class="hljs-comment">// Nếu par[i] &lt; 0 thì viên sỏi i nằm trong hộp i, và -par[i] chính là số sỏi trong hộp đó.</span>
+<span class="hljs-comment">// Ban đầu, khởi tạo par[i] = -1 với mọi i.</span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">root</span><span class="hljs-params">(<span class="hljs-type">int</span> v)</span> </span>{
+    <span class="hljs-comment">// Cho 1 số v, tìm hộp chứa viên sỏi v</span>
+    <span class="hljs-keyword">return</span> par[v] &lt; <span class="hljs-number">0</span>
+               ? v
+               : (par[v] = <span class="hljs-built_in">root</span>(par[v])); <span class="hljs-comment">// Viên sỏi v nằm trong cùng hộp với viên sỏi chứa par[v]</span>
+                                          <span class="hljs-comment">// Chú ý ở đây ta gán lại par[v] = root(par[v]), kĩ thuật này</span>
+                                          <span class="hljs-comment">// được gọi là Path Compression, giúp giảm độ phức tạp mỗi</span>
+                                          <span class="hljs-comment">// thao tác xuống log(n)</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">merge</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span> </span>{
+    <span class="hljs-comment">// Gộp 2 hộp chứa viên sỏi x và y vào cùng 1 hộp</span>
+    <span class="hljs-keyword">if</span> ((x = <span class="hljs-built_in">root</span>(x)) == (y = <span class="hljs-built_in">root</span>(y))) {
+        <span class="hljs-comment">// 2 viên sỏi x và y đã thuộc cùng 1 hộp, ta không cần làm gì cả</span>
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-keyword">if</span> (par[y] &lt; par[x]) {
+        <span class="hljs-comment">// Ta gộp vào hộp chứa nhiều sỏi hơn. Kĩ thuật này gọi là Union-by-rank, và cũng giúp giảm</span>
+        <span class="hljs-comment">// độ phức tạp mỗi thao tác xuống log(n).</span>
+        <span class="hljs-comment">// Nếu kết hợp cả Union-by-rank và Path-compression thì độ phức tạp mỗi thao tác là ackerman(n),</span>
+        <span class="hljs-comment">// rất rất nhỏ với n.</span>
+        <span class="hljs-built_in">swap</span>(x, y);
+    }
+    par[x] += par[y];
+    par[y] = x;
+}
+</code></pre></div>
+</div>
+<h2 id="cai-dat-disjoint-set-voi-mang-vector">Cài đặt Disjoint set với Mảng &amp; Vector</h2>
+<p>Ta lưu vị trí các viên sỏi trong một <strong>vector</strong> (hoặc <strong>mảng</strong>) và mỗi khi có truy vấn yêu cầu <strong>nhập</strong> hai hộp, ta bỏ các viên sỏi ở hộp có ít viên sỏi hơn vào hộp còn lại.</p>
+<p>Độ phức tạp không cao vì với mỗi viên sỏi, tổng số lần lấy và bỏ nó vào hộp chỉ tối đa là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span></span></span>.</p>
+<p>Độ phức tạp cho <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> thao tác sẽ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>.</p>
+<p>Khi cài đặt DSU, cách này không được sử dụng (do phức tạp hơn cách trên), tuy nhiên ý tưởng này có thể được áp dụng cho nhiều bài khác.</p>
+<h2 id="cai-dat-disjoint-set-voi-sets-cay-do-den-red-black-trees">Cài đặt Disjoint Set với Sets (Cây Đỏ Đen; Red-Black Trees)</h2>
+<p>Một cách khác là lưu chúng trong một cây đỏ đen (trong C++ là <strong>set</strong> thư viện <strong>STL</strong>). Ta làm y như đã làm với vectors, độ phức tạp sẽ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1484em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8984em;"><span style="top:-3.1473em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span></span><span class="mclose">)</span></span></span></span>. (1 log cho việc nhập vào).</p>
+<p><em>Bài tập: (Phải tham gia nhóm <a class="external-link" data-external="true" href="http://codeforces.com/group/L1Sf9F4uBt">ACM-OI</a>)</em></p>
+<ul>
+<li><a class="external-link" data-external="true" href="http://codeforces.com/group/L1Sf9F4uBt/contest/200499/problem/E">Hamro &amp; Tools</a></li>
+<li><a class="external-link" data-external="true" href="http://codeforces.com/gym/100571/problem/F">TROY Query</a></li>
+</ul>
+<h1 id="tai-lieu-tham-khao">Tài liệu tham khảo:</h1>
+<ul>
+<li><a class="external-link" data-external="true" href="http://codeforces.com/blog/entry/15729">Codeforces</a></li>
+</ul>
+
+  </article>
+</body>
+</html>

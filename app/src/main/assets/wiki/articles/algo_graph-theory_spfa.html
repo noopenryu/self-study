@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Thuật toán SPFA</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="cac-thuat-toan-tim-duong-di-ngan-nhat-phan-3-thuat-toan-spfa">Các thuật toán tìm đường đi ngắn nhất - Phần 3 - Thuật toán SPFA</h1>
+<p><strong>Tác giả:</strong></p>
+<ul>
+<li>Phạm Hoàng Hiệp - University of Georgia</li>
+</ul>
+<p><strong>Reviewers:</strong></p>
+<ul>
+<li>Nguyễn Đức Kiên, Trường Đại học Công nghệ, ĐHQGHN</li>
+<li>Nguyễn Minh Nhật - Trường THPT chuyên Khoa học Tự nhiên, ĐHQGHN</li>
+<li>Đặng Đoàn Đức Trung - UT Austin</li>
+</ul>
+<p>Chuỗi bài viết: <a href="selfstudy://article/algo/graph-theory/shortest-path">Phần 1</a> • <a href="selfstudy://article/algo/graph-theory/shortest-path-2">Phần 2</a> • <a href="selfstudy://article/algo/graph-theory/spfa"><strong>Phần 3</strong></a></p>
+<h2 id="gioi-thieu">Giới thiệu</h2>
+<p>Tiếp tục <a href="selfstudy://article/algo/graph-theory/shortest-path-2">phần 2</a>, trong bài viết này, ta sẽ khám phá tiếp thuật toán SPFA.</p>
+<p>Cho bài toán như sau:</p>
+<blockquote>
+<p>Cho một đồ thị có hướng có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> đỉnh và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> cạnh có trọng số. Tìm đường đi ngắn nhất từ một đỉnh bất kỳ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> đến tất cả các đỉnh còn lại trong đồ thị.</p>
+</blockquote>
+<p>Trong các bài viết trước, ta đã được làm quen với một cách xử lý thông dụng và hiệu quả cho bài toán này là <em>thuật toán Dijkstra</em> trong <a href="selfstudy://article/algo/graph-theory/shortest-path">phần 1</a>. Tuy nhiên, ở một số trường hợp hiếm hoi mà đồ thị bao gồm cạnh âm, ta cần một thuật toán khác để có thể giải quyết được trường hợp này.</p>
+<p>Trong bài viết này, chúng ta sẽ cùng tìm hiểu về một số lựa chọn khác để giải quyết bài toán trên.</p>
+<h2 id="thuat-toan-bellman-ford">Thuật toán Bellman-Ford</h2>
+<p>Tham khảo <em>thuật toán Bellman-Ford</em> trong <a href="selfstudy://article/algo/graph-theory/shortest-path-2">phần 2</a>.</p>
+<p>Dù độ phức tạp lý thuyết tệ hơn khá nhiều so với Dijkstra, nhưng Bellman-Ford cũng có những ưu điểm và những điểm có thể cải thiện để thuật toán trở nên hiệu quả và có tính ứng dụng cao hơn.</p>
+<p><strong>1) Dễ hiểu và dễ cài đặt</strong></p>
+<p>Thuật toán Bellman-Ford có ý tưởng rất cơ bản và tự nhiên. Nếu gặp những bài toán hoặc subtask có giới hạn thấp thì Bellman-Ford có thể tiết kiệm thời gian cài đặt.</p>
+<p><strong>2) Có thể chạy trên đồ thị với cạnh có trọng số âm</strong></p>
+<p>Vấn đề lớn nhất mà các thuật toán tìm đường đi ngắn nhất như Dijkstra gặp phải khi chạy trên đồ thị có cạnh có trọng số âm là có thể tồn tại một chu trình mà tổng trọng số là âm. Khi đó, việc chạy lại liên tục trong chu trình này sẽ tạo ra vòng lặp vô tận do khoảng cách từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> đến các đỉnh trên đồ thị liên tục giảm.</p>
+<p>Do thuật toán Bellman-Ford dựa trên ý tưởng không một đường đi dài nhất nào có quá <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> cạnh, nên nếu có chu trình có tổng trọng số âm thì sẽ tồn tại một đường đi có trên <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> và Dist vẫn có thể được cập nhất sau <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> bước. Chính vì vậy, kết hợp với ưu điểm thứ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>, thuật toán Bellman-Ford có thể tìm được chu trình với tổng trọng số âm và giải bài toán như bình thường trong trường hợp không có chu trình nào như thế.</p>
+<h2 id="shortest-path-faster-algorithm-spfa">Shortest Path Faster Algorithm (SPFA)</h2>
+<p>Mặc dù thời gian chạy lý thuyết tệ hơn nhiều so với Dijkstra nhưng trên một số đồ thị, Bellman-Ford có thời gian chạy rất ngắn. Giả sử trên một đồ thị mà đường đi ngắn nhất đến một đỉnh bất kỳ từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> chứa không quá <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> cạnh thì thực tế độ phức tạp chỉ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mclose">)</span></span></span></span>. Chúng ta có thể dừng việc duyệt qua các cạnh ngay khi không có đỉnh nào có khoảng cách ngắn hơn từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> sau khi duyệt. (Tuy nhiên, cũng cần lưu ý rằng rất dễ để sinh test khiến Bellman-Ford có thời gian chạy tệ nhất).</p>
+<p>Từ nhận xét trên, chúng ta đến với phần chính của bài viết này - <strong>Shortest Path Faster Algorithm (SPFA)</strong>.</p>
+<p>Đúng như tên gọi, SPFA là phiên bản tối ưu hơn về thời gian của Bellman-Ford. Khi cài đặt Bellman-Ford, chúng ta lưu một danh sách các cạnh và duyệt qua tất cả các cạnh nếu như vẫn còn đỉnh chưa tối ưu. Có thể dễ dàng nhận ra chúng ta đã tốn khá nhiều lần duyệt với những đỉnh đã tối ưu sau những lần duyệt đầu tiên.</p>
+<p>Để dễ hiểu hơn, giả sử chúng ta có một đồ thị dạng đường thẳng có độ dài <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> (đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> nối với đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>) và cần tìm đường đi ngắn nhất từ đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Tuy nhiên, danh sách cạnh lại chạy ngược từ các cạnh từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> về <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Như vậy chúng ta sẽ duyệt qua <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> cạnh đúng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> lần vì mỗi lần duyệt qua <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> cạnh chỉ cải thiện được đúng một đỉnh duy nhất.</p>
+<p>Ý tưởng chính là thay vì duyệt qua các cạnh, chúng ta sử dụng một hàng đợi (<code>queue</code>) để chứa các đỉnh mà đỉnh đó còn có thể cải thiện những đỉnh kề nó.</p>
+<p>SPFA cũng có thể phát hiện được cycle với tổng trọng số âm vì về bản chất, SPFA chính là Bellman-Ford.</p>
+<h3 id="code">Code</h3>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp has-line-numbers"><code><span class="line-num" aria-hidden="true">1</span><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="line-num" aria-hidden="true">2</span>
+<span class="line-num" aria-hidden="true">3</span><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="line-num" aria-hidden="true">4</span><span class="hljs-keyword">typedef</span> pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; ii;
+<span class="line-num" aria-hidden="true">5</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> MaxN = <span class="hljs-number">1e5</span> + <span class="hljs-number">5</span>;
+<span class="line-num" aria-hidden="true">6</span><span class="hljs-type">const</span> <span class="hljs-type">int</span> Inf = <span class="hljs-number">1e9</span>;
+<span class="line-num" aria-hidden="true">7</span>vector&lt;vector&lt;ii&gt;&gt; AdjList;
+<span class="line-num" aria-hidden="true">8</span><span class="hljs-type">int</span> Dist[MaxN];
+<span class="line-num" aria-hidden="true">9</span><span class="hljs-type">int</span> Cnt[MaxN];
+<span class="line-num" aria-hidden="true">10</span><span class="hljs-type">bool</span> inqueue[MaxN];
+<span class="line-num" aria-hidden="true">11</span><span class="hljs-type">int</span> S;
+<span class="line-num" aria-hidden="true">12</span><span class="hljs-type">int</span> N;
+<span class="line-num" aria-hidden="true">13</span>queue&lt;<span class="hljs-type">int</span>&gt; q;
+<span class="line-num" aria-hidden="true">14</span>
+<span class="line-num" aria-hidden="true">15</span><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">spfa</span><span class="hljs-params">()</span> </span>{
+<span class="line-num" aria-hidden="true">16</span>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= N; i++) {
+<span class="line-num" aria-hidden="true">17</span>        Dist[i] = Inf;
+<span class="line-num" aria-hidden="true">18</span>        Cnt[i] = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">19</span>        inqueue[i] = <span class="hljs-literal">false</span>;
+<span class="line-num" aria-hidden="true">20</span>    }
+<span class="line-num" aria-hidden="true">21</span>    Dist[S] = <span class="hljs-number">0</span>;
+<span class="line-num" aria-hidden="true">22</span>    q.<span class="hljs-built_in">push</span>(S);
+<span class="line-num" aria-hidden="true">23</span>    inqueue[S] = <span class="hljs-literal">true</span>;
+<span class="line-num" aria-hidden="true">24</span>    <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) {
+<span class="line-num" aria-hidden="true">25</span>        <span class="hljs-type">int</span> u = q.<span class="hljs-built_in">front</span>();
+<span class="line-num" aria-hidden="true">26</span>        q.<span class="hljs-built_in">pop</span>();
+<span class="line-num" aria-hidden="true">27</span>        inqueue[u] = <span class="hljs-literal">false</span>;
+<span class="line-num" aria-hidden="true">28</span>
+<span class="line-num" aria-hidden="true">29</span>        <span class="hljs-keyword">for</span> (ii tmp : AdjList[u]) {
+<span class="line-num" aria-hidden="true">30</span>            <span class="hljs-type">int</span> v = tmp.first;
+<span class="line-num" aria-hidden="true">31</span>            <span class="hljs-type">int</span> w = tmp.second;
+<span class="line-num" aria-hidden="true">32</span>
+<span class="line-num" aria-hidden="true">33</span>            <span class="hljs-keyword">if</span> (Dist[u] + w &lt; Dist[v]) {
+<span class="line-num" aria-hidden="true">34</span>                Dist[v] = Dist[u] + w;
+<span class="line-num" aria-hidden="true">35</span>                <span class="hljs-keyword">if</span> (!inqueue[v]) {
+<span class="line-num" aria-hidden="true">36</span>                    q.<span class="hljs-built_in">push</span>(v);
+<span class="line-num" aria-hidden="true">37</span>                    inqueue[v] = <span class="hljs-literal">true</span>;
+<span class="line-num" aria-hidden="true">38</span>                    Cnt[v]++;
+<span class="line-num" aria-hidden="true">39</span>                    <span class="hljs-keyword">if</span> (Cnt[v] &gt; N)
+<span class="line-num" aria-hidden="true">40</span>                        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; <span class="hljs-comment">// Chu trình âm</span>
+<span class="line-num" aria-hidden="true">41</span>                }
+<span class="line-num" aria-hidden="true">42</span>            }
+<span class="line-num" aria-hidden="true">43</span>        }
+<span class="line-num" aria-hidden="true">44</span>    }
+<span class="line-num" aria-hidden="true">45</span>    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+<span class="line-num" aria-hidden="true">46</span>}</code></pre></div>
+</div>
+<p>Trong đó:</p>
+<ul>
+<li>Mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Dist</span></span></span></span></span> được dùng để lưu đáp án.</li>
+<li>Mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Cnt</span></span></span></span></span> để lưu lại số lần một đỉnh được cải thiện đáp án (phục vụ việc tìm cycle có tổng trọng số âm). Cũng như Bellman-Ford, nếu đáp án của một đỉnh được cải thiện quá <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> lần thì tồn tại cycle có tổng trọng số âm.</li>
+<li>Mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.2222em;"></span><span class="mord text"><span class="mord texttt">inqueue</span></span></span></span></span> dùng để kiểm tra xem đỉnh đã ở trong queue hay chưa vì chúng ta không muốn một đỉnh ở trong queue nhiều lần cùng một lúc. Đỉnh sẽ được đẩy vào queue ngay khi đáp án của đỉnh cải thiện.</li>
+</ul>
+<h3 id="do-phuc-tap-va-mot-vai-cach-toi-uu">Độ phức tạp và một vài cách tối ưu</h3>
+<h4>Độ phức tạp</h4>
+<p>Về cơ bản, cách implement của SPFA gần giống với BFS hay Dijkstra. Tuy nhiên khác biệt lớn nhất là việc queue trong BFS hay <code>priority_queue</code> trong Dijkstra được sử dụng để đảm bảo các đỉnh tuân theo một thứ tự nhất định (đáp án tốt nhất có thể). Queue trong SPFA chỉ đơn giản là để lưu lại các đỉnh còn có khả năng cải thiện, do vậy độ phức tạp về mặt lý thuyết của SPFA trong trường hợp tệ nhất vẫn là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span>.</p>
+<p>Tuy nhiên, thời gian chạy trung bình của SPFA là rất nhanh. Một số thử nghiệm cho thấy thời gian chạy trên đồ thị trung bình của SPFA chỉ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mclose">)</span></span></span></span>. Tuy nhiên, việc sinh test để chống lại SPFA vẫn là rất dễ tuy có khó hơn Bellman-Ford thông thường.</p>
+<h4>Khi nào nên sử dụng SPFA</h4>
+<p>Trên thực tế, có thể thấy rằng SPFA hoạt động tốt hơn nhiều khi đồ thị thưa, vì thế bạn đọc có thể cân nhắc sử dụng SPFA cho những bài toán với đồ thị có giới hạn số đỉnh và số cạnh gần bằng nhau (ví dụ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span>).</p>
+<p>Đặc biệt, trong những cuộc thi chấm điểm theo test (thay vì subtask) hoặc trong những bài toán đồ thị được sinh random, SPFA có thể sẽ rất hiệu quả trong nhiều bài toán trong trường hợp cần tối ưu thời gian.</p>
+<p>Ngoài ra, SPFA còn nên được sử dụng trong những bài toán có cạnh âm. Ví dụ như một số cách cài đặt thuật toán min-cost max flow phổ biến sử dụng SPFA thay vì dijkstra trong việc tìm đường tăng luồng ngắn nhất <a class="external-link" data-external="true" href="https://github.com/kth-competitive-programming/kactl/blob/main/content/graph/MinCostMaxFlow.h">MCMF</a></p>
+<h4>Một số cách tối ưu</h4>
+<p>Thời gian chạy của SPFA phụ thuộc khá nhiều vào thứ tự của các đỉnh trong queue. Nếu thay queue bằng priority_queue thì cơ bản thuật toán gần như biến thành Dijkstra.</p>
+<p>Nếu không muốn sử dụng priority_queue nhưng cũng không muốn thứ tự các đỉnh trong hàng đợi quá tệ, có thể sử dụng phương pháp tối ưu cơ bản như sau.</p>
+<p><strong>1) Small Label First</strong></p>
+<p>Giả sử chúng ta có một đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> đang chuẩn bị được cho vào queue. Nếu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">Dist</span></span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">Dist</span></span><span class="mopen">[</span><span class="mord text"><span class="mord texttt">front</span></span><span class="mopen">(</span><span class="mord mathnormal">Q</span><span class="mclose">)]</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">front</span></span><span class="mopen">(</span><span class="mord mathnormal">Q</span><span class="mclose">)</span></span></span></span> là đỉnh đầu tiên trong queue thì chúng ta sẽ đẩy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> vào đầu thay vì cuối hàng đợi.</p>
+<p><strong>2) Large Label Last</strong></p>
+<p>Giả sử đỉnh chuẩn bị xét có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Dist</span></span></span></span></span> tệ hơn trung bình của các đỉnh trong hàng đợi, chúng ta đẩy đỉnh này xuống cuối và xét các đỉnh khác trước.</p>
+<p>Bạn đọc có thể kết hợp cả hai cách tối ưu và nghĩ ra những cách tối ưu tương tự (đẩy những đỉnh có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Dist</span></span></span></span></span> nhỏ hơn lên đầu, hạn chế dùng những đỉnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Dist</span></span></span></span></span> to) mà không tốn nhiều thời gian.</p>
+<p>Do thời gian có thể phụ thuộc nhiều vào thứ tự các đỉnh, việc đảo lộn thứ tự theo một cách nhất định hoặc ngẫu nhiên đôi khi có thể tránh được những test được sinh để chống lại SPFA.</p>
+<h2 id="tong-ket">Tổng kết</h2>
+<ul>
+<li>Bảng so sánh các thuật toán đã được đề cập:</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><strong>Thuật toán</strong></th>
+<th><strong>Bài toán</strong></th>
+<th><strong>Độ phức tạp</strong></th>
+<th><strong>Sử dụng được trọng số âm</strong></th>
+<th><strong>Tìm được chu trình âm</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DP theo thứ tự topo</strong></td>
+<td>Một nguồn</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span></td>
+<td>Có</td>
+<td>Yêu cầu thuật toán: Đồ thị không chu trình</td>
+</tr>
+<tr>
+<td><strong>Dijkstra</strong></td>
+<td>Một nguồn</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mclose">)</span></span></span></span></td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td><strong>Dijkstra + Min Heap</strong></td>
+<td>Một nguồn</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">((</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span></td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td><strong>Bellman-Ford</strong></td>
+<td>Một nguồn</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mclose">)</span></span></span></span></td>
+<td>Có</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><strong>Floyd-Warshall</strong></td>
+<td>Mọi cặp đỉnh</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td>
+<td>Có</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><strong>SPFA</strong></td>
+<td>Một nguồn</td>
+<td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mclose">)</span></span></span></span></td>
+<td>Có</td>
+<td>Có</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bai-tap-luyen-tap">Bài tập luyện tập</h2>
+<ul>
+<li><a class="external-link" data-external="true" href="https://www.e-olymp.com/en/problems/1453">E-OLYMP #1453 &quot;Ford-Bellman&quot; </a></li>
+<li><a class="external-link" data-external="true" href="http://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;page=show_problem&amp;problem=364">UVA #423 &quot;MPI Maelstrom&quot; </a></li>
+<li><a class="external-link" data-external="true" href="http://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;category=7&amp;page=show_problem&amp;problem=475">UVA #534 &quot;Frogger&quot; </a></li>
+<li><a class="external-link" data-external="true" href="http://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;category=12&amp;page=show_problem&amp;problem=1040">UVA #10099 &quot;The Tourist Guide&quot; </a></li>
+<li><a class="external-link" data-external="true" href="http://uva.onlinejudge.org/index.php?option=onlinejudge&amp;page=show_problem&amp;problem=456">UVA #515 &quot;King&quot; </a></li>
+<li><a class="external-link" data-external="true" href="https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;page=show_problem&amp;problem=3964">UVA 12519 - The Farnsworth Parabox</a></li>
+<li><a class="external-link" data-external="true" href="https://cses.fi/problemset/task/1673">CSES - High Score</a></li>
+<li><a class="external-link" data-external="true" href="https://cses.fi/problemset/task/1197">CSES - Cycle Finding</a></li>
+</ul>
+
+  </article>
+</body>
+</html>

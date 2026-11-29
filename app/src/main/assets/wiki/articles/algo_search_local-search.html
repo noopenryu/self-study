@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Local Search</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="local-search">Local Search</h1>
+<p>Tác giả: Nguyễn Thành Trung (RR)</p>
+<h1 id="bai-toan-mo-dau-tsp">Bài toán mở đầu (TSP)</h1>
+<p>Cho N điểm trên mặt phẳng, đánh số từ 1 đến N. Tìm một chu trình xuất phát từ điểm thứ 1, đi qua tất cả các điểm, mỗi đỉnh đúng 1 lần và quay trở về đỉnh ban đầu.</p>
+<p>Bài toán này là NP, không có thuật toán tối ưu với độ phức tạp đa thức. Tên gọi phổ biến của bài này là Traveling Salesman Problem (TSP).</p>
+<p>Khi gặp bài NP, ta chỉ có thể tìm cách đưa ra một kết quả càng tối ưu càng tốt. Một số phương pháp thường dùng là <a href="selfstudy://article/translate/topcoder/Greedy-is-Good">tham lam</a> hoặc local search - sẽ được nói trong bài viết này.</p>
+<p>Bạn có thể nộp thử bài này ở <a class="external-link" data-external="true" href="https://oj.vnoi.info/problem/torch/">VNOJ</a>.</p>
+<h1 id="tham-lam">Tham Lam</h1>
+<p>Một thuật toán rất hồn nhiên nhất là, xuất phát từ điểm thứ 1, tại mỗi bước, ta sẽ di chuyển đến điểm gần nó nhất (mà chưa được di chuyển đến trước đó). Lặp lại N lần, ta thu được một chu trình.</p>
+<p>Cài đặt 1 số phần chính:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Point</span> {
+    <span class="hljs-type">double</span> x, y;
+    <span class="hljs-built_in">Point</span>(<span class="hljs-type">double</span> x = <span class="hljs-number">0</span>, <span class="hljs-type">double</span> y = <span class="hljs-number">0</span>) : <span class="hljs-built_in">x</span>(x), <span class="hljs-built_in">y</span>(y) {
+    }
+
+    Point <span class="hljs-keyword">operator</span>-(Point a) {
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">Point</span>(x - a.x, y - a.y);
+    }
+    <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">len</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">sqrt</span>(x * x + y * y);
+    }
+} a[MAXN];
+
+<span class="hljs-type">bool</span> used[MAXN]; <span class="hljs-comment">// Đánh dấu điểm đã được đi qua.</span>
+<span class="hljs-type">int</span> id[MAXN];    <span class="hljs-comment">// Lưu chỉ số của các điểm trong kết quả tìm được.</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-built_in">memset</span>(used, <span class="hljs-literal">false</span>, <span class="hljs-keyword">sizeof</span> used);
+    used[<span class="hljs-number">1</span>] = <span class="hljs-literal">true</span>;
+    id[<span class="hljs-number">1</span>] = <span class="hljs-number">1</span>;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; ++i) {
+        <span class="hljs-type">double</span> bestDist = <span class="hljs-number">1e6</span>;
+        <span class="hljs-type">int</span> save = <span class="hljs-number">-1</span>;
+
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; ++j) {
+            <span class="hljs-type">double</span> curDist = (a[id[i - <span class="hljs-number">1</span>]] - a[j]).<span class="hljs-built_in">len</span>();
+            <span class="hljs-keyword">if</span> (!used[j] &amp;&amp; curDist &lt; bestDist) {
+                bestDist = curDist;
+                save = j;
+            }
+        }
+        id[i] = save;
+        used[save] = <span class="hljs-literal">true</span>;
+    }
+}
+</code></pre></div>
+</div>
+<p>Dưới đây là kết quả khi mình chạy với một bộ test được sinh random gồm 50 đỉnh:</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/search/local-search/local_search_greedy.webp" alt=""></p>
+<p>Khi quan sát kết quả của thuật toán trên, dễ thấy có rất nhiều cặp cạnh cắt nhau. Khi tồn tại 2 cạnh AB và CD cắt nhau, ta có thể đảo nó thành AC và BD hoặc AD và BC, và giữ nguyên phần còn lại của chu trình. Như vậy ta có thể thu được một kết quả tốt hơn. Nhận xét này đưa ta đến với ý tưởng thứ 2:</p>
+<h1 id="local-search-2">Local Search</h1>
+<p>Xét một chu trình ban đầu bất kỳ. Xét tất cả <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span> cặp cạnh, với mỗi cặp cạnh u, v, ta có chu trình <code>1 --&gt; u-1 --&gt; u --&gt; v-1 --&gt; v --&gt; 1</code>, ta thử đổi nó thành <code>1 --&gt; u-1 --&gt; v-1 --&gt; u --&gt; v --&gt; 1</code>. Nếu việc đổi này cho ta một chu trình có trọng số nhỏ hơn, ta giữ lại chu trình mới này.</p>
+<p>Cài đặt:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">optimize</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+        <span class="hljs-type">bool</span> stop = <span class="hljs-literal">true</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">2</span>; u &lt;= n; ++u) {
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v = n - <span class="hljs-number">1</span>; v &gt; u; --v) {
+                <span class="hljs-comment">// t1 = (cạnh (u-1) --&gt; u) + (cạnh (v --&gt; (v+1))</span>
+                <span class="hljs-type">double</span> t1 = (a[id[u - <span class="hljs-number">1</span>]] - a[id[u]]).<span class="hljs-built_in">len</span>() + (a[id[v]] - a[id[v + <span class="hljs-number">1</span>]]).<span class="hljs-built_in">len</span>();
+                <span class="hljs-comment">// t2 = (cạnh (u-1) --&gt; v) + (cạnh (u --&gt; (v+1))</span>
+                <span class="hljs-type">double</span> t2 = (a[id[u - <span class="hljs-number">1</span>]] - a[id[v]]).<span class="hljs-built_in">len</span>() + (a[id[u]] - a[id[v + <span class="hljs-number">1</span>]]).<span class="hljs-built_in">len</span>();
+                <span class="hljs-keyword">if</span> (t1 &gt; t2) { <span class="hljs-comment">// Nếu đổi chu trình cho kết quả tốt hơn</span>
+                    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = u, j = v; i &lt;= j; ++i, --j) {
+                        <span class="hljs-built_in">swap</span>(id[i], id[j]);
+                    }
+                    stop = <span class="hljs-literal">false</span>;
+                }
+            }
+        }
+        <span class="hljs-keyword">if</span> (stop)
+            <span class="hljs-keyword">break</span>;
+    }
+}
+</code></pre></div>
+</div>
+<p>Minh họa cho test trên (chú ý rằng mình cài đặt sai và không xét cạnh nối từ đỉnh cuối đến đỉnh 1, nên còn một cặp cạnh cắt nhau ^_^):</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/search/local-search/local_search_reverse.webp" alt=""></p>
+<p>Ý tưởng này chính là nền tảng của Local Search: Xuất phát từ một cấu hình kết quả, ta tìm cách thay đổi một phần của cấu hình để đạt được một cấu hình tốt hơn. Thông thường, cài đặt local search gồm 3 bước chính:</p>
+<ul>
+<li>Khởi tạo một cấu hình kết quả bất kỳ</li>
+<li>Gọi C là cấu hình hiện tại. Ta xét các cấu hình &quot;kề&quot; với C, chọn ra cấu hình tốt nhất. Cập nhật cấu hình này cho C.</li>
+<li>Lặp lại đến khi ta không thể cập nhật được C.</li>
+</ul>
+<p>Trong các bước trên có đề cập đến khái niệm &quot;kề&quot; của 2 cấu hình. Khái niệm này chỉ đơn giản là tập những cấu hình mà ta xét đến khi đang ở một cấu hình nhất định. Chẳng hạn trong bài toán mở đầu, với mỗi đường đi, các cấu hình kề nó là các đường đi nhận được khi đổi một cặp cạnh.</p>
+<h1 id="local-search-duoi-cach-hieu-cua-dai-so">Local Search dưới cách hiểu của đại số</h1>
+<p>Xét một bài toán tìm giá trị lớn nhất của một hàm 2 chiều J(theta0, theta1).</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/search/local-search/local_search_2d_func.webp" alt=""></p>
+<p>Hình vẽ trên mô tả cách làm của local search: Xuất phát từ điểm xanh đậm, ta xét các điểm ở gần nó, tìm điểm mà J lớn nhất, rồi di chuyển đến điểm đó.</p>
+<h1 id="bai-tap-ap-dung">Bài tập áp dụng:</h1>
+<ul>
+<li><a class="external-link" data-external="true" href="https://open.kattis.com/contests/vietnam-national17-open/problems/europeantrip">ACM ICPC National Vietnam 2017 - Bài E</a>
+<ul>
+<li>Đây là một bài tập điển hình về áp dụng Local Search trong lập trình thi đấu (Competitive programming). Các bạn nên làm thử bài này trước khi làm những bài khác.</li>
+<li><a class="external-link" data-external="true" href="https://docs.google.com/document/d/1cDQEaf_YabpefiG7PiQZErHbr7AJIFjt7IIiDv9n4N4/edit">Lời giải chi tiết</a></li>
+</ul>
+</li>
+<li><a class="external-link" data-external="true" href="http://www.spoj.com/problems/PANEL/">SPOJ - PANEL</a></li>
+<li><a class="external-link" data-external="true" href="http://ipsc.ksp.sk/2013/real/problems/i.html">IPSC 2013 - Invisible cats</a></li>
+<li><a class="external-link" data-external="true" href="https://www.facebook.com/note.php?note_id=10150106829298920">https://www.facebook.com/note.php?note_id=10150106829298920</a></li>
+</ul>
+
+  </article>
+</body>
+</html>

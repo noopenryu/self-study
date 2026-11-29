@@ -1,0 +1,29 @@
+[
+  {
+    "id": "math",
+    "name": "Toán học",
+    "subtitle": "Từ THCS đến Đại học • Định lý, lịch sử & giai thoại",
+    "iconKey": "functions",
+    "accentColorHex": "#2B59C3",
+    "sortOrder": 1,
+    "isAvailable": true
+  },
+  {
+    "id": "dsa",
+    "name": "Thuật toán (DSA)",
+    "subtitle": "Kho bài viết VNOI Wiki về giải thuật & CTDL",
+    "iconKey": "code",
+    "accentColorHex": "#0F766E",
+    "sortOrder": 2,
+    "isAvailable": true
+  },
+  {
+    "id": "history",
+    "name": "Lịch sử",
+    "subtitle": "Việt Nam (968–1945) & Trung Quốc — Nhà Thanh (1616–1912)",
+    "iconKey": "history_edu",
+    "accentColorHex": "#B45309",
+    "sortOrder": 3,
+    "isAvailable": true
+  }
+]

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Kinh nghiệm thi VOI</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="kinh-nghiem-thi-voi">Kinh nghiệm thi VOI</h1>
+<p><strong>Tác giả</strong>:</p>
+<ul>
+<li>Trần Xuân Bách - HUS High School for Gifted Students</li>
+</ul>
+<p>Khác với các kì thi khác, bản chất thi offline của VOI khiến thí sinh phải rất cẩn trọng và tỉ mỉ khi code. Bài viết dưới đây sẽ chỉ ra các lỗi sai mà các bạn thường gặp, đồng thời chỉ ra cách khắc phục chúng.</p>
+<h1 id="cac-loi-sai-thuong-gap">Các lỗi sai thường gặp</h1>
+<p>Hai lỗi đầu tiên rất dễ tránh nếu bạn làm như sau:</p>
+<p>5-7 phút trước khi hết giờ, các bạn nên chạy lại tất cả các bài <strong>bằng file</strong>. Kiểm tra xem tất cả ví dụ đúng chưa, rồi sau đó đóng code lại và <strong>không sửa</strong> gì nữa.</p>
+<h2 id="dich-loi">Dịch lỗi</h2>
+<figure style="text-align: center">
+<img decoding="async" loading="lazy" width="70%" src="/assets/wiki/media/uploads/algo/skill/kinh-nghiem-thi-voi/imtnf6p.webp">
+<img decoding="async" loading="lazy" width="70%" src="/assets/wiki/media/uploads/algo/skill/kinh-nghiem-thi-voi/kiphy94.webp">
+<img decoding="async" loading="lazy" width="70%" src="/assets/wiki/media/uploads/algo/skill/kinh-nghiem-thi-voi/e997wjd.webp">
+<figcaption>Các nạn nhân xấu số :(</figcaption>
+</figure>
+<p>Một trong những lỗi &quot;ngớ ngẩn&quot; nhất có thể xảy ra trong kì thi, nhưng đã có không ít trường hợp như trên xảy ra ở PreVOI và thậm chí là VOI nữa.</p>
+<p>Để phòng tránh thì đơn giản thôi: Trước khi bạn hoàn thành một bài, hãy compile lại nó một lần nữa để kiểm tra, sau đó đóng nó lại và không sửa gì nữa.</p>
+<figure style="text-align: center">
+<img decoding="async" loading="lazy" width="70%" src="/assets/wiki/media/uploads/algo/skill/kinh-nghiem-thi-voi/qfkdgvi.webp">
+<figcaption>Đừng thêm #define int long long lúc cuối giờ...</figcaption>
+</figure>
+<h2 id="doc-ghi-file-sai">Đọc/ghi file sai</h2>
+<p>Do thể thức đọc/ghi qua file của VOI khác với các trang thi như Codeforces hay AtCoder, nên nhiều bạn còn cẩu thả ở phần này. Các bạn nên:</p>
+<ul>
+<li><strong>Đọc kĩ (ít nhất hai lần) tên file dữ liệu</strong> ở trang đầu tiên của đề thi.</li>
+</ul>
+<figure style="text-align: center">
+<img decoding="async" loading="lazy" width="70%" src="/assets/wiki/media/uploads/algo/skill/kinh-nghiem-thi-voi/jrwhtac.webp">
+<img decoding="async" loading="lazy" width="70%" src="/assets/wiki/media/uploads/algo/skill/kinh-nghiem-thi-voi/mfogwjk.webp">
+<figcaption>Bạn có thấy lỗi sai không?</figcaption>
+</figure>
+<ul>
+<li>
+<p>Khi chạy thử ví dụ, hãy chạy luôn trên các file dữ liệu thay vì nhập xuất trên terminal.</p>
+</li>
+<li>
+<p>Nếu bạn cảm thấy cách trên bất tiện, bạn có thể tham khảo đoạn code dưới đây để test bằng terminal trên máy nhưng vẫn đọc được file khi chấm bài.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code><span class="hljs-comment">// Kiểm tra xem file &quot;SEI.inp&quot; có tồn tại hay không</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-built_in">fopen</span>(<span class="hljs-string">&quot;SEI.inp&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>)) {
+    <span class="hljs-comment">// Nếu có, mở file &quot;SEI.inp&quot; để đọc và file &quot;SEI.out&quot; để ghi</span>
+    <span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;SEI.inp&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>, stdin);
+    <span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;SEI.out&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>, stdout);
+}
+</code></pre></div>
+</div>
+<p><strong>Lưu ý:</strong> Chỉ nên dùng cách này nếu bạn chắc chắn bạn code đúng trong phòng thi.</p>
+</li>
+</ul>
+<figure style="text-align: center">
+<img decoding="async" loading="lazy" width="70%" src="/assets/wiki/media/uploads/algo/skill/kinh-nghiem-thi-voi/gxdrlyx.webp">
+<figcaption style="text-align:center">Nạn nhân xấu số khác</figcaption>
+</figure>
+<h2 id="loi-khi-input-output">Lỗi khi input/output</h2>
+<h3 id="in-thua-debug">In thừa debug</h3>
+<p>Trước khi nộp bài, hãy gõ <code>Ctrl+F</code> để tìm tất cả các lần xuất hiện của <code>cout</code>/<code>printf</code>, khi đó <em>gần như</em> chắc chắn bạn sẽ không bỏ sót dòng debug nào hết!
+Trừ khi bạn dùng <code>cerr</code>...</p>
+<p><strong>Lưu ý:</strong> Đừng xoá nhầm cả dòng output <a class="external-link" data-external="true" href="https://discord.com/channels/660930260405190688/660934748566454276/1000076316147724378">như mình</a></p>
+<h3 id="doc-chua-het-input">Đọc chưa hết input</h3>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-cpp"><code><span class="hljs-type">int</span> n, a[N];
+<span class="hljs-type">int</span> tests;
+cin &gt;&gt; tests;
+<span class="hljs-keyword">while</span> (tests--) {
+    cin &gt;&gt; n;
+    <span class="hljs-keyword">if</span> (n % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>) {
+        cout &lt;&lt; <span class="hljs-string">&quot;NO&quot;</span> &lt;&lt; endl;
+        <span class="hljs-keyword">continue</span>;
+    }
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+    }
+    ...
+}
+</code></pre></div>
+</div>
+<p>Ở code trên, trong trường hợp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> chẵn, ta đã <code>continue</code> sang test tiếp theo luôn mà không đọc nốt mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>, dẫn đến việc input các test sau bị sai.</p>
+<p>Để tránh việc này xảy ra, bạn nên <strong>đọc tất cả dữ liệu của test</strong> trước khi đi vào phần xử lí trong code.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-cpp"><code><span class="hljs-type">int</span> n, a[N];
+<span class="hljs-type">int</span> tests;
+cin &gt;&gt; tests;
+<span class="hljs-keyword">while</span> (tests--) {
+    cin &gt;&gt; n;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+    }
+
+    <span class="hljs-comment">// Để phần xử lí trường hợp xuống dưới phần đọc dữ liệu</span>
+    <span class="hljs-keyword">if</span> (n % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>) {
+        cout &lt;&lt; <span class="hljs-string">&quot;NO&quot;</span> &lt;&lt; endl;
+        <span class="hljs-keyword">continue</span>;
+    }
+    ...
+}
+</code></pre></div>
+</div>
+<h3 id="output-thua">Output thừa</h3>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-cpp"><code><span class="hljs-type">int</span> n, m, a[N][N];
+... <span class="hljs-comment">// Đọc input</span>
+<span class="hljs-type">bool</span> has_answer = <span class="hljs-literal">false</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= m; j++) {
+        <span class="hljs-comment">// Nếu a[i][j] = 0, thì in ra i j và dừng lại</span>
+        <span class="hljs-keyword">if</span> (a[i][j] == <span class="hljs-number">0</span>) {
+            cout &lt;&lt; i &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; j &lt;&lt; endl;
+            has_answer = <span class="hljs-literal">true</span>;
+            <span class="hljs-keyword">break</span>;
+        }
+    }
+}
+<span class="hljs-comment">// Nếu không có phần tử nào thoả mãn, thì in ra -1 -1</span>
+<span class="hljs-keyword">if</span> (!has_answer) {
+    cout &lt;&lt; <span class="hljs-number">-1</span> &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; <span class="hljs-number">-1</span> &lt;&lt; endl;
+}
+</code></pre></div>
+</div>
+<p>Lỗi ở trên rất phổ biến: Nếu có hai hàng khác nhau chứa ô có giá trị bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, thì code trên sẽ in ra cả hai ô đó!</p>
+<p>Cách sửa dễ thấy nhất là thêm một lần if biến <code>has_answer</code> ở cuối vòng for trong, tuy nhiên code nhìn sẽ khá xấu. Mình thường viết một hàm riêng để kiểm tra như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-cpp"><code><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">check</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= m; j++) {
+            <span class="hljs-keyword">if</span> (a[i][j] == <span class="hljs-number">0</span>) {
+                cout &lt;&lt; i &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; j &lt;&lt; endl;
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+            }
+        }
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+}
+...
+<span class="hljs-keyword">if</span> (!<span class="hljs-built_in">check</span>()) {
+    cout &lt;&lt; <span class="hljs-number">-1</span> &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; <span class="hljs-number">-1</span> &lt;&lt; endl;
+}
+</code></pre></div>
+</div>
+<h2 id="tran-mang">Tràn mảng</h2>
+<p>Vì VOI không cho phép bạn được sai sót, nên việc để thừa mảng không phải là việc đáng bận tâm lắm. Bình thường mình sẽ khai báo mảng như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-5">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-5" class="hljs language-cpp"><code><span class="hljs-comment">// Kích cỡ tối đa của mảng, nên lưu vào một biến constant</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">1e5</span> + <span class="hljs-number">5</span>;
+
+<span class="hljs-comment">// Mình thường để thừa hẳn 5 phần tử để vừa có thể</span>
+<span class="hljs-comment">// truy cập mảng bắt đầu từ 1 mà vẫn không lo tràn mảng.</span>
+<span class="hljs-type">int</span> a[N];
+</code></pre></div>
+</div>
+<p><strong>Lưu ý: Đọc kĩ giới hạn mảng.</strong> Khi soát lại bài, hãy kiểm tra lại giới hạn của từng mảng một.</p>
+<p>Không nên truy cập mảng từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> vì ai biết khi nào bạn truy cập nhầm vào <code>a[i - 1]</code> đâu, tốt nhất là bắt đầu từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> để bạn tạo cho chính mình một vùng an toàn. Đây cũng chính là lí do bạn nên đặc biệt chú ý khi dùng std::vector hay bitmask, vốn hay được sử dụng để duyệt trâu các subtask nhỏ.</p>
+<p>Lưu ý một số giới hạn mảng đặc biệt: Segment Tree có giới hạn là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>, Euler Tour (trong cách cài đặt &lt;<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>&gt; của LCA) có giới hạn là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>.</p>
+<h2 id="tran-so">Tràn số</h2>
+<p>Cách dễ nhất để đề phòng tràn số là thêm một dòng <code>#define int long long</code> ngay sau khi include thư viện. Bạn sẽ không phải lo chuyện cast biến từ int sang long long, tuy nhiên thời gian chạy của code sẽ lâu hơn gấp đôi.</p>
+<h3 id="tran-so-khi-modulo">Tràn số khi modulo</h3>
+<p>Với các bài yêu cầu tính đáp án theo một modulo nào đó (thường là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span> hoặc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">998244353</span></span></span></span>), thì bạn phải đặc biệt cẩn thận khi code. Chỉ cần quên một phép <code>%</code> thôi là bạn sẽ bay phần lớn điểm của bài.</p>
+<p>Vậy các lỗi nào các bạn hay gặp?</p>
+<ul>
+<li>
+<p>Quên mod sau từng phép tính</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-6">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-6" class="hljs language-cpp"><code><span class="hljs-type">int</span> a, b;
+cin &gt;&gt; a &gt;&gt; b;
+
+<span class="hljs-type">int</span> x1 = a + b;         <span class="hljs-comment">// Sai vì a + b có thể vượt quá mod</span>
+<span class="hljs-type">int</span> x2 = (a + b) % mod; <span class="hljs-comment">// Đúng</span>
+
+<span class="hljs-type">int</span> y1 = a * b;                    <span class="hljs-comment">// Sai vì a * b có thể vượt quá mod</span>
+<span class="hljs-type">int</span> y2 = (a * b) % mod;            <span class="hljs-comment">// Sai vì a * b vẫn có thể tràn số</span>
+<span class="hljs-type">int</span> y3 = ((<span class="hljs-type">long</span> <span class="hljs-type">long</span>)a * b) % mod; <span class="hljs-comment">// Đúng</span>
+
+<span class="hljs-type">int</span> z1 = ((<span class="hljs-type">long</span> <span class="hljs-type">long</span>)a * b * c) % mod;         <span class="hljs-comment">// Sai vì a * b * c có thể tràn số</span>
+<span class="hljs-type">int</span> z2 = (((<span class="hljs-type">long</span> <span class="hljs-type">long</span>)a * b) % mod * c) % mod; <span class="hljs-comment">// Đúng</span>
+</code></pre></div>
+</div>
+<p>Các phép tính <code>*</code>, <code>/</code>, <code>%</code> <a class="external-link" data-external="true" href="https://en.cppreference.com/w/cpp/language/operator_precedence">có cùng thứ tự ưu tiên và được tính từ trái qua phải</a>, nên cách code này cũng đúng:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-7">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-7" class="hljs language-cpp"><code><span class="hljs-type">int</span> z3 = (<span class="hljs-type">long</span> <span class="hljs-type">long</span>)a * b % mod * c % mod; <span class="hljs-comment">// Đúng</span>
+</code></pre></div>
+</div>
+</li>
+<li>
+<p>Số âm sau khi trừ</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-8">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-8" class="hljs language-cpp"><code><span class="hljs-type">int</span> x1 = (a - b) % mod;               <span class="hljs-comment">// Sai</span>
+<span class="hljs-type">int</span> x2 = ((a - b) % mod + mod) % mod; <span class="hljs-comment">// Đúng</span>
+</code></pre></div>
+</div>
+<p>Lí do là vì phép mod số âm sẽ ra số âm, nên bạn phải cộng thêm mod để đảm bảo giá trị không âm trước khi mod thêm lần nữa.</p>
+</li>
+</ul>
+<h4>Cách giải quyết</h4>
+<p>Mình sẽ code riêng các phép tính cộng, trừ, nhân ra thành hàm để đảm bảo mình mod sau mỗi phép tính và không cần phải xử lí phép trừ mỗi bước nữa.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-9">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-9" class="hljs language-cpp"><code><span class="hljs-comment">// Các hàm này giả sử 0 &lt;= x, y &lt; mod</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">add</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span> </span>{
+    <span class="hljs-keyword">return</span> (x + y) % mod;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">sub</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span> </span>{
+    <span class="hljs-keyword">return</span> ((x - y) % mod + mod) % mod;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">mul</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span> </span>{
+    <span class="hljs-keyword">return</span> (<span class="hljs-type">long</span> <span class="hljs-type">long</span>)x * y % mod;
+}
+</code></pre></div>
+</div>
+<h3 id="cac-dang-tran-so-khac">Các dạng tràn số khác</h3>
+<ul>
+<li>Tràn số khi shift bit: <code>1 &lt;&lt; x</code> sẽ tràn int nếu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">31</span></span></span></span>.
+Để kết quả là long long, hãy dùng <code>1ll &lt;&lt; x</code>.</li>
+<li>Dùng <code>builtin_popcount</code>, <code>builtin_clz</code> cho long long.
+Đúng ra phải dùng <code>builtin_popcountll</code>, <code>builtin_clzll</code>.</li>
+<li>Tràn số khi chặt nhị phân.
+Cách tính thông thường <code>int mid = (l + r) / 2</code> sẽ tràn số nếu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">31</span></span></span></span></span></span></span></span></span></span></span></span>.
+Nếu chẳng may gặp tình huống này, sửa dòng trên thành <code>int mid = l + (r - l) / 2</code> --- Giá trị của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">mi</span><span class="mord mathnormal">d</span></span></span></span> vẫn không thay đổi.</li>
+<li><code>accumulate(a + 1, a + n + 1, 0)</code> sẽ tràn số nếu tổng của mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> tràn số --- Phải thay bằng <code>accumulate(a + 1, a + n + 1, 0ll)</code>.</li>
+</ul>
+<p>Mình có lời khuyên là đừng dùng <code>INT_MAX</code> hay <code>LLONG_MAX</code> vì bạn sẽ phải cẩn thận hơn với việc cộng / trừ các giá trị này --- ví dụ như khi DP hay Dijkstra, có bạn để giá trị ban đầu như trên, khi đó việc transition sẽ bị lỗi.</p>
+<p>Thay vào đó, hãy dùng các biến <code>const int inf = 1e9 + 7</code>, <code>const long long infll = (long long)1e18 + 7</code>. Nếu dùng memset thì các bạn có thể dùng biến &quot;cách tư duy của Trung Quốc&quot; <code>memset(dist, 0x3f, sizeof(dist));</code><sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup> --- các giá trị của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">i</span><span class="mord mathnormal">s</span><span class="mord mathnormal">t</span></span></span></span> sẽ được gán bằng 1061109567.</p>
+<h2 id="su-dung-iterator-va-stl">Sử dụng iterator và STL</h2>
+<h3 id="cong-tru-iterator-va-dereference">Cộng trừ iterator và dereference</h3>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-10">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-10" class="hljs language-cpp"><code>vector&lt;<span class="hljs-type">int</span>&gt; b;
+...         <span class="hljs-comment">// Đọc vào b</span>
+<span class="hljs-built_in">sort</span>(b.<span class="hljs-built_in">begin</span>(), b.<span class="hljs-built_in">end</span>()); <span class="hljs-comment">// Lưu ý: đừng quên sort trước khi chặt nhị phân!</span>
+<span class="hljs-type">int</span> x;
+cin &gt;&gt; x;
+vector&lt;<span class="hljs-type">int</span>&gt;::iterator itr1 = <span class="hljs-built_in">lower_bound</span>(b.<span class="hljs-built_in">begin</span>(), b.<span class="hljs-built_in">end</span>(), x);
+cout &lt;&lt; (*itr1) &lt;&lt; endl;
+vector&lt;<span class="hljs-type">int</span>&gt;::iterator itr2 = itr1;
+itr2--;
+cout &lt;&lt; (*itr2) &lt;&lt; endl;
+</code></pre></div>
+</div>
+<p>Nếu mọi phần tử trong <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> đều bé hơn <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>, thì <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord">1</span></span></span></span> sẽ chỉ về <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mord">.</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">d</span><span class="mopen">(</span><span class="mclose">)</span></span></span></span>, là iterator chỉ về phần tử <em>ngay sau</em> phần tử cuối của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>. Việc dereference (tạm hiểu là lấy giá trị được chỉ đến) <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord">1</span></span></span></span> lúc này là <a class="external-link" data-external="true" href="https://en.cppreference.com/w/cpp/language/ub">UB</a>, và nhiều khả năng là code bạn sẽ RTE :).</p>
+<p>Ngoài ra, nếu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord">1</span></span></span></span> là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mord">.</span><span class="mord mathnormal">b</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">in</span><span class="mopen">(</span><span class="mclose">)</span></span></span></span>, thì dòng <code>itr2--;</code> cũng sẽ bị UB do bạn không giảm iterator xuống dưới begin được.</p>
+<p>Để phòng tránh thì tốt nhất là bạn đừng động đến iterator luôn :D. Trong trường hợp bất đắc dĩ, thì bạn phải cố gắng xét hết mọi trường hợp corner case thôi.</p>
+<h3 id="cac-ham-stl-dac-biet-can-luu-y">Các hàm STL đặc biệt cần lưu ý</h3>
+<ul>
+<li>Để chặt nhị phân trên <code>set</code>, các bạn phải dùng hàm riêng <code>set::lower_bound(value)</code>.
+Dùng hàm <code>lower_bound(set::begin(), set::end(), value)</code> có độ phức tạp <strong>ít nhất</strong> là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>. Tương tự cho các hàm khác như <code>upper_bound</code> và cấu trúc dữ liệu khác như <code>multiset</code>.</li>
+<li><code>multiset::erase(value)</code> xoá <strong>toàn bộ</strong> các giá trị <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">u</span><span class="mord mathnormal">e</span></span></span></span> trong multiset đó.
+Để xoá một phần tử duy nhất, dùng <code>multiset::erase(multiset::find(value))</code>. Lưu ý <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">u</span><span class="mord mathnormal">e</span></span></span></span> phải tồn tại trong multiset đó.</li>
+<li><code>multiset::count(value)</code> có độ phức tạp là số phần tử bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">u</span><span class="mord mathnormal">e</span></span></span></span> trong multiset đó, tức là có thể lên đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.
+Để đếm trong <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>, bạn nên dùng <code>map</code>.</li>
+<li>Bạn sẽ bị tràn số nếu bạn dùng <code>a.size() - 1</code> khi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> rỗng, do <code>a.size()</code> trả về một số unsigned.
+Để sửa thì bạn có thể dùng một dòng define chắp vá của mình: <code>#define isz(a) ((signed)(a).size()</code></li>
+</ul>
+<h2 id="cac-loi-sai-khac">Các lỗi sai khác</h2>
+<h3 id="truyen-ctdl-vao-ham">Truyền CTDL vào hàm</h3>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-11">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-11" class="hljs language-cpp"><code><span class="hljs-comment">// Pass by value</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">ssize</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt; a)</span> </span>{
+    <span class="hljs-keyword">return</span> (<span class="hljs-type">int</span>)a.<span class="hljs-built_in">size</span>();
+}
+
+<span class="hljs-type">int</span> n = <span class="hljs-number">1e5</span>;
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">a</span><span class="hljs-params">(n)</span></span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+    cout &lt;&lt; <span class="hljs-built_in">ssize</span>(a) &lt;&lt; endl;
+}
+</code></pre></div>
+</div>
+<p>Code trên có độ phức tạp là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, vì hàm <code>ssize</code> mất độ phức tạp là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>. Lí do là vì mỗi khi gọi hàm, <strong>toàn bộ</strong> vector <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> được copy lại, sau đó hàm <code>size</code> mới được gọi cho vector mới để trả về kết quả.</p>
+<p>Để hàm <code>ssize</code> có độ phức tạp là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>, ta sẽ sửa lại thành:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-12">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-12" class="hljs language-cpp"><code><span class="hljs-comment">// Pass by const reference</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">ssize</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt; &amp;a)</span> </span>{
+    <span class="hljs-keyword">return</span> (<span class="hljs-type">int</span>)a.<span class="hljs-built_in">size</span>();
+}
+</code></pre></div>
+</div>
+<p>Còn nếu ta muốn sửa giá trị của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> trong hàm:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-13">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-13" class="hljs language-cpp"><code><span class="hljs-comment">// Pass by reference</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">ssize</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt; &amp;a)</span> </span>{
+    <span class="hljs-keyword">return</span> (<span class="hljs-type">int</span>)a.<span class="hljs-built_in">size</span>();
+}
+</code></pre></div>
+</div>
+<p>Các bạn có thể đọc thêm tại <a class="external-link" data-external="true" href="https://stackoverflow.com/questions/5060137/passing-as-const-and-by-reference-worth-it">đây</a>.</p>
+<h3 id="reset-mang">Reset mảng</h3>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-14">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-14" class="hljs language-cpp"><code><span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">1e5</span> + <span class="hljs-number">5</span>;
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">int</span> ck[N];
+
+<span class="hljs-type">int</span> tests;
+cin &gt;&gt; tests;
+<span class="hljs-keyword">while</span> (tests--) {
+    cin &gt;&gt; n;
+    <span class="hljs-built_in">memset</span>(ck, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(ck));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+        <span class="hljs-type">int</span> x;
+        cin &gt;&gt; x; <span class="hljs-comment">// 1 &lt;= x &lt;= n</span>
+        ck[x] = <span class="hljs-number">1</span>;
+    }
+}
+</code></pre></div>
+</div>
+<p>Nếu bài có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span> test <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, thì code trên chạy <code>memset</code> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span> lần và do vậy độ phức tạp của code là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>!.</p>
+<p>Với các bài multitest, <strong>tuyệt đối không được memset</strong> (trừ khi bạn biết chính xác bạn đang làm gì). Bạn có thể dùng hàm <code>fill</code> hoặc for trâu để thay thế.</p>
+<p><strong>Lưu ý:</strong> Khi soát lại bài, hãy kiểm tra lại xem mình đã reset mọi biến trước mỗi test chưa.</p>
+<h2 id="fast-i-o">Fast I/O</h2>
+<h3 id="khong-dung-endl">Không dùng endl</h3>
+<p><code>cout &lt;&lt; endl</code> tương đương với <code>cout &lt;&lt; '\n' &lt;&lt; flush</code>. Flush được dùng để đưa output đang ở trong buffer ra ngay lập tức, nhằm đồng bộ dữ liệu được đưa ra từ chương trình ra bên ngoài như terminal chẳng hạn. Tuy nhiên vì ta đọc/ghi qua file nên flush không để làm gì cả và nó còn rất chậm nữa.</p>
+<p>Cách dùng thay thế là <code>cout &lt;&lt; '\n'</code>. Nếu bạn quen tay dùng <code>endl</code> rồi, thì có thể thêm dòng <code>#define endl '\n'</code> ở bên trên code.</p>
+<p>Các bạn có thể đọc thêm tại <a class="external-link" data-external="true" href="https://stackoverflow.com/questions/64253865/whats-the-difference-between-stdendl-and-n">đây</a>.</p>
+<h3 id="dung-sync-with-stdio-va-cin-tie">Dùng sync_with_stdio và cin.tie</h3>
+<p>Để đẩy tốc độ nhập/xuất nhanh hơn nữa, thêm hai dòng này ở trên cùng hàm <code>main</code>:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-15">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-15" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    ios_base::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-number">0</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-number">0</span>);
+}
+</code></pre></div>
+</div>
+<p><code>sync_with_stdio</code> dùng để đồng bộ thứ tự nhập/xuất của cin -- scanf, cout -- printf. Vì bạn không dùng lẫn cả hai cái nên bạn có thể thoải mái đặt nó về <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, khi đó tốc độ input/output sẽ được cải thiện nhiều.</p>
+<p><code>cin.tie</code> được dùng để đồng bộ thứ tự nhập/xuất của cin -- cout. Nếu không đồng bộ, thứ tự input/output của code bạn nhiều khả năng sẽ bị xáo trộn, nhưng vì bạn đọc/ghi qua file nên có thể đặt nó về <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, khi đó tốc độ cũng sẽ được cải thiện nhiều.</p>
+<p>Các bạn có thể đọc thêm tại <a class="external-link" data-external="true" href="https://stackoverflow.com/questions/31162367/significance-of-ios-basesync-with-stdiofalse-cin-tienull">đây</a></p>
+<h1 id="nhung-kinh-nghiem-khac">Những kinh nghiệm khác</h1>
+<h2 id="toi-uu">Tối ưu</h2>
+<p>Nếu code bạn đã chính xác rồi, nhưng khi bạn chạy thử một test to thì bị TLE, thì phải làm thế nào để tối ưu?</p>
+<p><strong>Lưu ý: Không dùng pragma!!!</strong></p>
+<h3 id="dung-mang">Dùng mảng</h3>
+<p>Dùng mảng so với dùng <code>vector</code> có thể làm code bạn nhanh hơn một chút, nhưng như thế là quá ít ;). Hiệu quả của việc này sẽ cao hơn nhiều nếu bạn dùng để tối ưu <code>stack</code>, <code>queue</code> hay <code>deque</code>, vì cả stack và queue đều được cài đặt &quot;ngầm&quot; bằng deque, và deque có constant rất cao cả về time và memory.</p>
+<h3 id="khu-de-quy">Khử đệ quy</h3>
+<p>Các bạn có thể đọc bài viết <a href="selfstudy://article/algo/data-structures/Stack#su-dung-stack-de-khu-de-quy">này</a> trên VNOI wiki. Nếu có thể thì bạn hãy cài stack trong này bằng mảng như đã nói ở trên.</p>
+<h2 id="dung-struct">Dùng struct</h2>
+<p>Mình thấy nhiều bạn khi lưu cạnh của đồ thị thường hay dùng <code>pair &lt;pair &lt;int, int&gt;, int&gt;</code> hoặc <code>tuple &lt;int, int, int&gt;</code>. Code thế này sẽ làm giảm tốc độ code của bạn (phải gõ liên tục <code>edge[i].first.second</code>) và còn dễ bug nữa. Những lúc như thế này các bạn có thể dùng <code>struct</code> trong C++, là một công cụ khá hữu ích trong việc &quot;đóng gói&quot; dữ liệu.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-16">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-16" class="hljs language-cpp"><code><span class="hljs-keyword">struct</span> <span class="hljs-title class_">edge</span> {
+    <span class="hljs-type">int</span> u, v, w;
+
+    <span class="hljs-comment">// Default constructor, khi bạn khởi tạo edge mà không có thông tin gì thêm</span>
+    <span class="hljs-built_in">edge</span>() : <span class="hljs-built_in">u</span>(<span class="hljs-number">0</span>), <span class="hljs-built_in">v</span>(<span class="hljs-number">0</span>), <span class="hljs-built_in">w</span>(<span class="hljs-number">0</span>) {
+    }
+
+    <span class="hljs-comment">// Constructor để bạn khởi tạo edge với hai đầu mút và trọng số của cạnh</span>
+    <span class="hljs-built_in">edge</span>(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v, <span class="hljs-type">int</span> w) : <span class="hljs-built_in">u</span>(u), <span class="hljs-built_in">v</span>(v), <span class="hljs-built_in">w</span>(w) {
+    }
+};
+
+<span class="hljs-comment">// Input cạnh</span>
+edge a[N];
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+    <span class="hljs-type">int</span> u, v, w;
+    cin &gt;&gt; u &gt;&gt; v &gt;&gt; w;
+    a[i] = <span class="hljs-built_in">edge</span>(u, v, w);
+}
+</code></pre></div>
+</div>
+<p>Giờ đây bạn có thể truy cập các biến trong cạnh rất dễ dàng: <code>a[i].u</code>, <code>a[i].v</code> và <code>a[i].w</code>. Nhưng không chỉ thế, bạn còn có thể code hàm nhập/xuất tuỳ ý cho struct nữa!</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-17">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-17" class="hljs language-cpp"><code><span class="hljs-keyword">struct</span> <span class="hljs-title class_">edge</span> {
+    <span class="hljs-type">int</span> u, v, w;
+    ...
+    <span class="hljs-comment">// Hàm nhập edge vào từ in</span>
+    istream &amp;<span class="hljs-keyword">operator</span>&gt;&gt;(istream &amp;in, edge &amp;e) {
+        in &gt;&gt; e.u &gt;&gt; e.v &gt;&gt; e.w;
+        <span class="hljs-keyword">return</span> in;
+    }
+
+    <span class="hljs-comment">// Hàm xuất edge ra out</span>
+    ostream &amp;<span class="hljs-keyword">operator</span>&lt;&lt;(ostream &amp;out, <span class="hljs-type">const</span> edge &amp;e) {
+        out &lt;&lt; e.u &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; e.v &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; e.w;
+        <span class="hljs-keyword">return</span> out;
+    }
+};
+
+<span class="hljs-comment">// Input/output cạnh</span>
+edge a[N];
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) {
+    cin &gt;&gt; a[i];
+    cout &lt;&lt; a[i] &lt;&lt; endl;
+}
+</code></pre></div>
+</div>
+<p>Các bạn có thể đọc thêm tại <a class="external-link" data-external="true" href="https://en.cppreference.com/w/cpp/language/operators">đây</a></p>
+<h1 id="sinh-test">Sinh test</h1>
+<p>Trên VNOI đã có bài viết rất tốt tại <a href="selfstudy://article/algo/skill/viet-trinh-cham">đây</a>. Mình muốn bổ sung thêm trường hợp khi các bạn cần viết checker:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-18">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-18" class="hljs language-cpp"><code><span class="hljs-function">ifstream <span class="hljs-title">out1</span><span class="hljs-params">(NAME + <span class="hljs-string">&quot;.out&quot;</span>)</span>, <span class="hljs-title">out2</span><span class="hljs-params">(NAME + <span class="hljs-string">&quot;.ans&quot;</span>)</span></span>;
+
+<span class="hljs-comment">// Viết checker. Output của code chuẩn đọc ở out1, của code trâu đọc ở out2.</span>
+
+out1.<span class="hljs-built_in">close</span>();
+out2.<span class="hljs-built_in">close</span>();
+cout &lt;&lt; <span class="hljs-string">&quot;Test &quot;</span> &lt;&lt; iTest &lt;&lt; <span class="hljs-string">&quot;: CORRECT!\n&quot;</span>;
+</code></pre></div>
+</div>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p><a class="external-link" data-external="true" href="https://codeforces.com/blog/entry/18163?#comment-230614">link giải thích</a>. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+
+  </article>
+</body>
+</html>

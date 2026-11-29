@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Seam Carving Algorithm</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="seam-carving-algorithm">Seam Carving Algorithm</h1>
+<p>Bài viết gốc: <a class="external-link" data-external="true" href="http://kirilllykov.github.io/blog/2013/06/06/seam-carving-algorithm/">Seam Carving Algorithm - K. Lykov Blog</a></p>
+<h2 id="gioi-thieu">Giới thiệu</h2>
+<p><strong>Seam carving</strong> là một thuật toán dùng để thay đổi kích thước hình ảnh, nó được giới thiệu trong bài báo cáo khoa học của <a class="external-link" data-external="true" href="http://www.win.tue.nl/~wstahw/edu/2IV05/seamcarving.pdf">S. Avidan &amp; A. Shamir</a>. Trong bài báo, việc thay đổi kích thước ảnh được thực hiện bằng cách loại bỏ đi các điểm ảnh ít quan trọng và giữ lại các điểm ảnh quan trọng. Bức ảnh dưới đây là minh họa điều này (ảnh bên trên là ảnh gốc với kích thước 332x480 và ảnh bên dưới là ảnh sau khi áp dụng thuật toán seam carving đẻ thu nhỏ còn lại kích thước là 272x400).</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/comp-sci/imageprocessing/seam-carving/sea-thai.webp" alt=""></p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/comp-sci/imageprocessing/seam-carving/sea-thai-reduced.webp" alt=""></p>
+<p>Thuật toán này khá phổ biến nên có thể dễ dàng tìm thấy rất nhiều bài viết nói về nó. Tuy nhiên hầu hết đa số các tác giả đã không đọc bài báo cáo ban đầu và chỉ cung cấp cách cài đặt thuật toán khá cơ bản. Trong bài viết này tôi sẽ mô tả thuật toán đầy đủ các chi tiết như trong bài viết của Avidan &amp; Shamir, dưới góc nhìn của một lập trình viên. Ở đây ta sẽ sử dụng matlab để cài đặt thuật toán. Phần chứng minh cụ thể các bạn xem ở phần tham khảo.</p>
+<h2 id="nang-luong-energy">Năng lượng (Energy)</h2>
+<p>Để đơn giản, bài viết này chỉ tập trung nói về việc làm giảm kích thước hình ảnh. Tuy nhiên việc làm tăng kích thước hình ảnh cũng có thể làm tương tự, và sẽ được mô tả sơ qua ở phần sau. Ý tưởng chính của thuật toán là việc loại bỏ các nội dung có ít ý nghĩa đối với người sử dụng (chứa ít thông tin). Ta gọi thông tin này là <strong>Năng lượng</strong> (Energy). Vì vậy ta cần định nghĩa hàm năng lượng để tính năng lượng điểm ảnh từ các điểm ảnh của ảnh gốc. Ví dụ, ở đây ta có thể tính năng lượng của ảnh thông qua đạo hàm của từng điểm ảnh theo các hướng:</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.45em;"><span class="pstrut" style="height:4.4em;"></span><span style="width:0.556em;height:2.4em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.556em" height="2.4em" viewBox="0 0 556 2400"><path d="M145 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z
+M367 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M410 15 H367 v585 v1200 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal">x</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.45em;"><span class="pstrut" style="height:4.4em;"></span><span style="width:0.556em;height:2.4em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.556em" height="2.4em" viewBox="0 0 556 2400"><path d="M145 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z
+M367 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M410 15 H367 v585 v1200 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.45em;"><span class="pstrut" style="height:4.4em;"></span><span style="width:0.556em;height:2.4em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.556em" height="2.4em" viewBox="0 0 556 2400"><path d="M145 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z
+M367 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M410 15 H367 v585 v1200 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.45em;"><span class="pstrut" style="height:4.4em;"></span><span style="width:0.556em;height:2.4em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.556em" height="2.4em" viewBox="0 0 556 2400"><path d="M145 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z
+M367 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M410 15 H367 v585 v1200 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span></span></span></span></div>
+<p>Nếu như ảnh có 3 kênh màu thì ta lấy tổng giá trị năng lượng của 3 kênh này lại với nhau. Đoạn code Matlab dưới đây sẽ mô tả quá trình tính. Hàm <code>imfilter</code> được áp dụng cho các điểm ảnh được đánh dấu, do đó kết quả là</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.355em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">x</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.355em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">x</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">i</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+<p>Tương tự cho <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.4911em;vertical-align:-0.4811em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4811em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>:</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.4911em;vertical-align:-0.4811em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4811em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.4911em;vertical-align:-0.4811em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4811em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">MATLAB</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-matlab"><code><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">res</span> = <span class="hljs-title">energyRGB</span><span class="hljs-params">(I)</span></span>
+<span class="hljs-comment">% Input: Ảnh màu (3 kênh màu)</span>
+<span class="hljs-comment">% Output: Một mảng 2 chiều thể hiện năng lượng của các điểm trong ảnh.</span>
+<span class="hljs-comment">% e = |dI/dx| + |dI/dy|</span>
+<span class="hljs-comment">% Vì ảnh có 3 kênh màu nên ta trả ra tổng năng lượng theo 3 kênh màu</span>
+    res = energyGrey(I(:, :, <span class="hljs-number">1</span>)) + energyGrey(I(:, :, <span class="hljs-number">2</span>)) + energyGrey(I(:, :, <span class="hljs-number">3</span>));
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">res</span> = <span class="hljs-title">energyGrey</span><span class="hljs-params">(I)</span></span>
+<span class="hljs-comment">% Input: Ảnh đen trắng</span>
+<span class="hljs-comment">% Output: Một mảng 2 chiều thể hiện năng lượng của các điểm trong ảnh.</span>
+<span class="hljs-comment">% e = |dI/dx| + |dI/dy|</span>
+    res = <span class="hljs-built_in">abs</span>(imfilter(I, [<span class="hljs-number">-1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>], <span class="hljs-string">&#x27;replicate&#x27;</span>)) + <span class="hljs-built_in">abs</span>(imfilter(I, [<span class="hljs-number">-1</span>;<span class="hljs-number">0</span>;<span class="hljs-number">1</span>], <span class="hljs-string">&#x27;replicate&#x27;</span>));
+<span class="hljs-keyword">end</span>
+</code></pre></div>
+</div>
+<p>Năng lượng thu được:</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/comp-sci/imageprocessing/seam-carving/sea-thai-energy.webp" alt=""></p>
+<h2 id="seam">Seam</h2>
+<p>Nếu chúng ta xóa đi các điểm ảnh có nặng lượng thấp nhất ở các vị trí ngẫu nhiên, ta sẽ ra một hình ảnh méo mó. Nếu chúng ta xóa theo cột hoặc hàng với năng lượng tối thiểu, ta sẽ nhận được một bức ảnh hoàn chỉnh được thu nhỏ kích thước lại. Ở đây cột j nghĩa là tập hợp <em>{(i, j) với j cố định}</em> và một hàng i nghĩa là tập hợp <em>{(i, j) với i cố định}</em>.</p>
+<p>Thuật toán Seam Carving xóa các hàng và cột tổng quát (được gọi là đường seam). Cụ thể hơn, gọi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> là một bức ảnh có kích thước <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>, một đường seam dọc là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">))</span><span class="mord text"><span class="mord"> s.t. </span></span><span class="mord">∀</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∥</span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord">∥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> trong đó <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mopen">[</span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span><span class="mclose">]</span></span></span></span>. Nói một cách dễ hiểu hơn, một đường seam dọc (<strong>vertical seam</strong>) là một đường đi từ biên trên của bức ảnh xuống biên dưới của bức ảnh với độ dài đường đi bằng chiều cao của bức ảnh, và với mỗi phần vị trí <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span> của đường seam, ta có thể đi tiếp đến các phần tử <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>. Tương tự ta cũng có thể định nghĩa cho đường seam ngang (<strong>horizontal seam</strong>). Ví dụ về các đường màu đen là các đường seam trong hình dưới đây.</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/comp-sci/imageprocessing/seam-carving/sea-thai-seams.webp" alt=""></p>
+<p>Chúng ta sẽ tìm kiếm một đường seam sao cho có tổng giá trị năng lượng là nhỏ nhất (theo chiều chúng ta chọn): <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∗</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4277em;vertical-align:-0.9777em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">[</span></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.4em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3514em;"><span style="top:-2.1223em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop op-symbol small-op">∑</span></span></span><span style="top:-3.95em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">]</span></span></span></span></span></span>. Cách để tìm được kết quả tối ưu cho bài toàn là sử dụng phương pháp quy hoạch động.</p>
+<ol>
+<li>
+<p>Tìm đường seam tối ưu từ biên trên của ảnh đến mỗi điểm ảnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span>.</p>
+<ul>
+<li>Gọi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> là giá trị năng lượng nhỏ nhất đi từ biên trên của ảnh đến điểm ảnh <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span>.</li>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span> với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span> là năng lượng điểm ảnh tại <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span>.</li>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">e</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span>.</li>
+</ul>
+</li>
+<li>
+<p>Ở biên dưới của ảnh, ta tìm điểm đường seam tối ưu (tổng giá trị năng lượng thấp nhất thông qua bảng phương án <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span>) và đi ngược về để tìm đường đi tối ưu.</p>
+</li>
+</ol>
+<p><strong>Lưu ý</strong>: trong đoạn code dưới đây trả về một ma trận <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> chỉ gồm 0 và 1 với các điểm ảnh trên đường đi seam sẽ có giá trị là 0 và ngược lại. Để tìm đường seam ngang, ta chỉ cần chuyển vị ma trận năng lượng lại.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">MATLAB</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-matlab"><code><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-params">[optSeamMask, seamEnergy]</span> = <span class="hljs-title">findOptSeam</span><span class="hljs-params">(energy)</span></span>
+<span class="hljs-comment">% Input: mảng 2 chiều là năng lượng của các điểm ảnh</span>
+<span class="hljs-comment">% Output: Đường seam dọc tối ưu &amp; năng lượng</span>
+<span class="hljs-comment">% Mảng optSeamMask gồm 0/1, với 0 thể hiện điểm đó thuộc đường seam</span>
+<span class="hljs-comment">% Để tìm đường seam ngang tối ưu, cho Input là ma trận chuyển vị</span>
+
+    <span class="hljs-comment">% Tính mảng quy hoạch động M cho các đường seam dọc</span>
+    M = padarray(energy, [<span class="hljs-number">0</span> <span class="hljs-number">1</span>], <span class="hljs-built_in">realmax</span>(<span class="hljs-string">&#x27;double&#x27;</span>)); <span class="hljs-comment">% M = mảng energy thêm 2 cột có giá trị cực đại ở đầu và cuối để tránh xử lý biên</span>
+
+    sz = <span class="hljs-built_in">size</span>(M);
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = <span class="hljs-number">2</span> : sz(<span class="hljs-number">1</span>)
+        <span class="hljs-keyword">for</span> <span class="hljs-built_in">j</span> = <span class="hljs-number">2</span> : (sz(<span class="hljs-number">2</span>) - <span class="hljs-number">1</span>)
+            neighbors = [M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, <span class="hljs-built_in">j</span> - <span class="hljs-number">1</span>) M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, <span class="hljs-built_in">j</span>) M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, <span class="hljs-built_in">j</span> + <span class="hljs-number">1</span>)];
+            M(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>) = M(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>) + <span class="hljs-built_in">min</span>(neighbors);
+        <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-comment">% Tìm phần tử nhỏ nhất hàng cuối</span>
+    [val, indJ] = <span class="hljs-built_in">min</span>(M(sz(<span class="hljs-number">1</span>), :));
+    seamEnergy = val;
+
+    optSeamMask = <span class="hljs-built_in">zeros</span>(<span class="hljs-built_in">size</span>(energy), <span class="hljs-string">&#x27;uint8&#x27;</span>);
+
+    <span class="hljs-comment">% Đi ngược lại và truy vết</span>
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = sz(<span class="hljs-number">1</span>) : <span class="hljs-number">-1</span> : <span class="hljs-number">2</span>
+        <span class="hljs-comment">% optSeam(i) = indJ - 1;</span>
+        optSeamMask(<span class="hljs-built_in">i</span>, indJ - <span class="hljs-number">1</span>) = <span class="hljs-number">1</span>; <span class="hljs-comment">% -1 vì lúc đầu ta thêm một cột 0 vào bên trái</span>
+        neighbors = [M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, indJ - <span class="hljs-number">1</span>) M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, indJ) M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, indJ + <span class="hljs-number">1</span>)];
+        [val, indIncr] = <span class="hljs-built_in">min</span>(neighbors);
+
+        seamEnergy = seamEnergy + val;
+
+        indJ = indJ + (indIncr - <span class="hljs-number">2</span>); <span class="hljs-comment">% (x - 2): [1,2]-&gt;[-1,1]]</span>
+    <span class="hljs-keyword">end</span>
+
+    optSeamMask(<span class="hljs-number">1</span>, indJ - <span class="hljs-number">1</span>) = <span class="hljs-number">1</span>; <span class="hljs-comment">% -1 vì lúc đầu ta thêm một cột 0 vào bên trái</span>
+    optSeamMask = ~optSeamMask;
+<span class="hljs-keyword">end</span>
+</code></pre></div>
+</div>
+<h2 id="tim-phuong-an-toi-uu-de-xoa-duong-seam">Tìm phương án tối ưu để xóa đường seam</h2>
+<p>Bây giờ ta có thể tính toán ra được đường seam và sử dụng đoạn code dưới đây, ta có thể loại bỏ đường seam ra khỏi bức ảnh.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">MATLAB</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-matlab"><code><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">imageReduced</span> = <span class="hljs-title">reduceImageByMaskVertical</span><span class="hljs-params">(image, seamMask)</span></span>
+    <span class="hljs-comment">% Input: Ảnh &amp; mask của đường seam</span>
+    <span class="hljs-comment">% Output: Ảnh sau khi xóa đường seam dọc</span>
+    imageReduced = <span class="hljs-built_in">zeros</span>(<span class="hljs-built_in">size</span>(image, <span class="hljs-number">1</span>), <span class="hljs-built_in">size</span>(image, <span class="hljs-number">2</span>) - <span class="hljs-number">1</span>, <span class="hljs-built_in">size</span>(image, <span class="hljs-number">3</span>));
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = <span class="hljs-number">1</span> : <span class="hljs-built_in">size</span>(seamMask, <span class="hljs-number">1</span>)
+        imageReduced(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">1</span>) = image(<span class="hljs-built_in">i</span>, seamMask(<span class="hljs-built_in">i</span>, :), <span class="hljs-number">1</span>);
+        imageReduced(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">2</span>) = image(<span class="hljs-built_in">i</span>, seamMask(<span class="hljs-built_in">i</span>, :), <span class="hljs-number">2</span>);
+        imageReduced(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">3</span>) = image(<span class="hljs-built_in">i</span>, seamMask(<span class="hljs-built_in">i</span>, :), <span class="hljs-number">3</span>);
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">imageReduced</span> = <span class="hljs-title">reduceImageByMaskHorizontal</span><span class="hljs-params">(image, seamMask)</span></span>
+    <span class="hljs-comment">% Input: Ảnh &amp; mask của đường seam</span>
+    <span class="hljs-comment">% Output: Ảnh sau khi xóa đường seam ngang</span>
+    imageReduced = <span class="hljs-built_in">zeros</span>(<span class="hljs-built_in">size</span>(image, <span class="hljs-number">1</span>) - <span class="hljs-number">1</span>, <span class="hljs-built_in">size</span>(image, <span class="hljs-number">2</span>), <span class="hljs-built_in">size</span>(image, <span class="hljs-number">3</span>));
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">j</span> = <span class="hljs-number">1</span> : <span class="hljs-built_in">size</span>(seamMask, <span class="hljs-number">2</span>)
+        imageReduced(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>) = image(seamMask(:, <span class="hljs-built_in">j</span>), <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>);
+        imageReduced(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>) = image(seamMask(:, <span class="hljs-built_in">j</span>), <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>);
+        imageReduced(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>) = image(seamMask(:, <span class="hljs-built_in">j</span>), <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>);
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</code></pre></div>
+</div>
+<p>Đây là một thuật toán hiệu quả để làm giám kích thước ảnh theo một chiều - chỉ cần việc tìm và xóa các đường seam nhiều lần như bạn cần. Nhưng nếu làm giảm kích thước theo cả hai chiều, ta cần phải làm như thế nào? Làm sao để quyết định rằng ở mỗi lần lắp đưa ra quyết định là xóa theo dòng hay cột sẽ tốt hơn? Vấn đề này một lần nữa được giải quyết bằng quy hoạch động. Ta gọi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span> là giá trị năng lượng thấp nhất khi ta loại bỏ i đường seam theo chiều dọc và j đường seam theo chiều ngang.  Cụ thể: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">(</span><span class="mord text"><span class="mord texttt">seamVertical</span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">(</span><span class="mord text"><span class="mord texttt">seamHorizontal</span></span><span class="mclose">))</span></span></span></span>. Trong đó <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">(</span><span class="mord text"><span class="mord texttt">seamVertical</span></span><span class="mclose">)</span></span></span></span> là giá trị nhỏ nhất (tối ưu) đường seam dọc loại bỏ đi, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">(</span><span class="mord text"><span class="mord texttt">seamHorizontal</span></span><span class="mclose">)</span></span></span></span> là giá trị nhỏ nhất (tối ưu) đường seam ngang loại bỏ đi.
+Ta sử dụng thêm một mảng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">transBitMask</span></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span> lưu truy vết đường đi cho bản phương án <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span>.  <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">transBitMask</span></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> bỏ đi đường seam dọc, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">transBitMask</span></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>  bỏ đi đường seam ngang. Nhìn một đoạn code giả dưới đây để có thể dễ hình dung.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-plaintext"><code>1) T(0, 0) = 0;
+2) Khởi tạo T:
+   for all j {
+       T(0, j) = T(0, j - 1) + E(seamVertical); 
+   }
+   for all i {
+       T(i, 0) = T(j - 1, 0) + E(seamHorizontal);
+    }
+3) Initialize borders of TransBitMask (TBM):
+   for all j { TBM(0, j) = 1; }
+   for all i { TBM(0, i) = 0; }
+4) Tính T và TBM:
+   for i = 2 to r {
+       imageWithoutRow = image;
+       for j = 2 to c {
+            energy = computeEnergy(imageWithoutRow);
+
+            horizontalSeamEnergy = findHorizontalSeamEnergy(energy);
+            verticalSeamEnergy = findVerticalSeamEnergy(energy);
+            tVertical = T(i - 1, j) + verticalSeamEnergy;
+            tHorizontal = T(i, j - 1) _ horizontalSeamEnergy;
+            if (tVertical &lt; tHorizontal) {
+                T(i, j) = tVertical;
+                TBM(i, j) = 1
+            } else {
+                T(i, j) = tHorizontal;    
+                TBM(i, j) = 0
+            }
+            // Xóa đường seam dọc
+            imageWithoutRow = removeVerticalSeam(energy);
+        }
+
+        energy = computeEnergy(image);
+        image = removeHorizontalSeam(energy);
+    }
+
+5) Truy vết theo T và TBM.
+</code></pre></div>
+</div>
+<p>Đoạn code bằng matlab. Chú ý ở pseduocode dùng zerobased index, do matlab sử dụng onebased index nên cần phải đẩy index lên 1 đơn vị.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">MATLAB</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-matlab"><code><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-params">[T, transBitMask]</span> = <span class="hljs-title">findTransportMatrix</span><span class="hljs-params">(sizeReduction, image)</span></span>
+<span class="hljs-comment">% Input: Kích thước cần giảm &amp; ảnh gốc</span>
+<span class="hljs-comment">% Output: T, TBM định nghĩa ở trên</span>
+
+    T = <span class="hljs-built_in">zeros</span>(sizeReduction(<span class="hljs-number">1</span>) + <span class="hljs-number">1</span>, sizeReduction(<span class="hljs-number">2</span>) + <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;double&#x27;</span>);
+    transBitMask = <span class="hljs-built_in">ones</span>(<span class="hljs-built_in">size</span>(T)) * <span class="hljs-number">-1</span>;
+
+    <span class="hljs-comment">% Khởi tạo T(i, 1), T(1, i), TBM(i, 1), TBM(1, i)</span>
+    imageNoRow = image;
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = <span class="hljs-number">2</span> : <span class="hljs-built_in">size</span>(T, <span class="hljs-number">1</span>)
+        <span class="hljs-comment">% Tính năng lượng</span>
+        energy = energyRGB(imageNoRow);
+        <span class="hljs-comment">% Tìm đường seam ngang tối ưu</span>
+        [optSeamMask, seamEnergyRow] = findOptSeam(energy&#x27;);
+        <span class="hljs-comment">% Xóa đường seam</span>
+        imageNoRow = reduceImageByMask(imageNoRow, optSeamMask, <span class="hljs-number">0</span>);
+
+        <span class="hljs-comment">% Tính T và TBM</span>
+        T(<span class="hljs-built_in">i</span>, <span class="hljs-number">1</span>) = T(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, <span class="hljs-number">1</span>) + seamEnergyRow;
+        transBitMask(<span class="hljs-built_in">i</span>, <span class="hljs-number">1</span>) = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">end</span>;
+
+    imageNoColumn = image;
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">j</span> = <span class="hljs-number">2</span> : <span class="hljs-built_in">size</span>(T, <span class="hljs-number">2</span>)
+        <span class="hljs-comment">% Tính năng lượng</span>
+        energy = energyRGB(imageNoColumn);
+        <span class="hljs-comment">% Tìm đường seam dọc</span>
+        [optSeamMask, seamEnergyColumn] = findOptSeam(energy);
+        <span class="hljs-comment">% Xóa đường seam dọc</span>
+        imageNoColumn = reduceImageByMask(imageNoColumn, optSeamMask, <span class="hljs-number">1</span>);
+
+        <span class="hljs-comment">% Tính TBM &amp; T</span>
+        transBitMask(<span class="hljs-number">1</span>, <span class="hljs-built_in">j</span>) = <span class="hljs-number">1</span>;
+        T(<span class="hljs-number">1</span>, <span class="hljs-built_in">j</span>) = T(<span class="hljs-number">1</span>, <span class="hljs-built_in">j</span> - <span class="hljs-number">1</span>) + seamEnergyColumn;
+    <span class="hljs-keyword">end</span>;
+
+    <span class="hljs-comment">% Xóa 1 hàng và 1 cột</span>
+    energy = energyRGB(image);
+    [optSeamMask, seamEnergyRow] = findOptSeam(energy&#x27;);
+    image = reduceImageByMask(image, optSeamMask, <span class="hljs-number">0</span>);
+
+    energy = energyRGB(image);
+    [optSeamMask, seamEnergyColumn] = findOptSeam(energy);
+    image = reduceImageByMask(image, optSeamMask, <span class="hljs-number">1</span>);
+
+    <span class="hljs-comment">% fill in internal part</span>
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = <span class="hljs-number">2</span> : <span class="hljs-built_in">size</span>(T, <span class="hljs-number">1</span>)
+
+        imageWithoutRow = image; <span class="hljs-comment">% Ta sẽ xóa 1 hàng của imageWithoutRow</span>
+
+        <span class="hljs-keyword">for</span> <span class="hljs-built_in">j</span> = <span class="hljs-number">2</span> : <span class="hljs-built_in">size</span>(T, <span class="hljs-number">2</span>)
+            energy = energyRGB(imageWithoutRow);
+
+            [optSeamMaskRow, seamEnergyRow] = findOptSeam(energy&#x27;);
+            imageNoRow = reduceImageByMask(imageWithoutRow, optSeamMaskRow, <span class="hljs-number">0</span>);
+
+            [optSeamMaskColumn, seamEnergyColumn] = findOptSeam(energy);
+            imageNoColumn = reduceImageByMask(imageWithoutRow, optSeamMaskColumn, <span class="hljs-number">1</span>);
+
+            neighbors = [(T(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, <span class="hljs-built_in">j</span>) + seamEnergyRow) (T(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span> - <span class="hljs-number">1</span>) + seamEnergyColumn)];
+            [val, ind] = <span class="hljs-built_in">min</span>(neighbors);
+
+            T(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>) = val;
+            transBitMask(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>) = ind - <span class="hljs-number">1</span>;
+
+            <span class="hljs-comment">% Ta xóa lần lượt từng cột</span>
+            imageWithoutRow = imageNoColumn;
+        <span class="hljs-keyword">end</span>;
+
+        energy = energyRGB(image);
+        [optSeamMaskRow, seamEnergyRow] = findOptSeam(energy&#x27;);
+         <span class="hljs-comment">% move from top to bottom</span>
+        image = reduceImageByMask(image, optSeamMaskRow, <span class="hljs-number">0</span>);
+    <span class="hljs-keyword">end</span>;
+
+<span class="hljs-keyword">end</span>
+</code></pre></div>
+</div>
+<h2 id="phong-to-hinh-anh">Phóng to hình ảnh</h2>
+<p>Để phóng to hình ảnh, thay vì ta loại bỏ đường seam ra khỏi ảnh, thì ta thêm một đường seam mới vào với giá trị trung bình của các điểm ảnh lận cận.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">MATLAB</span>
+    <button type="button" class="copy-btn" data-copy-target="code-5">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-5" class="hljs language-matlab"><code><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">imageEnlarged</span> = <span class="hljs-title">enlargeImageByMaskVertical</span><span class="hljs-params">(image, seamMask)</span></span>
+<span class="hljs-comment">% Input: Ảnh và đường seam</span>
+<span class="hljs-comment">% Output: Ảnh đã được phóng to thêm 1 cột</span>
+
+    avg = @(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, k) (image(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span><span class="hljs-number">-1</span>, k) + image(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>+<span class="hljs-number">1</span>, k))/<span class="hljs-number">2</span>;
+
+    imageEnlarged = <span class="hljs-built_in">zeros</span>(<span class="hljs-built_in">size</span>(image, <span class="hljs-number">1</span>), <span class="hljs-built_in">size</span>(image, <span class="hljs-number">2</span>) + <span class="hljs-number">1</span>, <span class="hljs-built_in">size</span>(image, <span class="hljs-number">3</span>));
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = <span class="hljs-number">1</span> : <span class="hljs-built_in">size</span>(seamMask, <span class="hljs-number">1</span>)
+        <span class="hljs-built_in">j</span> = <span class="hljs-built_in">find</span>(seamMask(<span class="hljs-built_in">i</span>, :) ~= <span class="hljs-number">1</span>);
+        imageEnlarged(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">1</span>) = [image(<span class="hljs-built_in">i</span>, <span class="hljs-number">1</span>:<span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>), avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>), image(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-number">1</span>)];
+        imageEnlarged(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">2</span>) = [image(<span class="hljs-built_in">i</span>, <span class="hljs-number">1</span>:<span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>), avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>), image(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-number">2</span>)];
+        imageEnlarged(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">3</span>) = [image(<span class="hljs-built_in">i</span>, <span class="hljs-number">1</span>:<span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>), avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>), image(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-number">3</span>)];
+    <span class="hljs-keyword">end</span>;
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">imageEnlarged</span> = <span class="hljs-title">enlargeImageByMaskHorizontal</span><span class="hljs-params">(image, seamMask)</span></span>
+<span class="hljs-comment">% Input: Ảnh và đường seam</span>
+<span class="hljs-comment">% Output: Ảnh đã được phóng to thêm 1 hàng</span>
+
+    avg = @(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, k) (image(<span class="hljs-built_in">i</span><span class="hljs-number">-1</span>, <span class="hljs-built_in">j</span>, k) + image(<span class="hljs-built_in">i</span>+<span class="hljs-number">1</span>, <span class="hljs-built_in">j</span>, k))/<span class="hljs-number">2</span>;
+
+    imageEnlarged = <span class="hljs-built_in">zeros</span>(<span class="hljs-built_in">size</span>(image, <span class="hljs-number">1</span>) + <span class="hljs-number">1</span>, <span class="hljs-built_in">size</span>(image, <span class="hljs-number">2</span>), <span class="hljs-built_in">size</span>(image, <span class="hljs-number">3</span>));
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">j</span> = <span class="hljs-number">1</span> : <span class="hljs-built_in">size</span>(seamMask, <span class="hljs-number">2</span>)
+        <span class="hljs-built_in">i</span> = <span class="hljs-built_in">find</span>(seamMask(:, <span class="hljs-built_in">j</span>) ~= <span class="hljs-number">1</span>);
+        imageEnlarged(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>) = [image(<span class="hljs-number">1</span>:<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>); avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>); image(<span class="hljs-built_in">i</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>)];
+        imageEnlarged(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>) = [image(<span class="hljs-number">1</span>:<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>); avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>); image(<span class="hljs-built_in">i</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>)];
+        imageEnlarged(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>) = [image(<span class="hljs-number">1</span>:<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>); avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>); image(<span class="hljs-built_in">i</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>)];
+    <span class="hljs-keyword">end</span>;
+<span class="hljs-keyword">end</span>
+</code></pre></div>
+</div>
+<h2 id="source-code">Source code</h2>
+<p>Dưới đây là toàn bộ code của tác giả (giữ nguyên lại comment gốc bằng tiếng Anh)</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">MATLAB</span>
+    <button type="button" class="copy-btn" data-copy-target="code-6">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-6" class="hljs language-matlab"><code><span class="hljs-comment">% (C) Copyright Kirill Lykov 2013.</span>
+<span class="hljs-comment">%</span>
+<span class="hljs-comment">% Distributed under the FreeBSD Software License (See accompanying file license.txt)</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">image</span> = <span class="hljs-title">seamCarving</span><span class="hljs-params">(newSize, image)</span></span>
+<span class="hljs-comment">% apply seam carving to the image</span>
+<span class="hljs-comment">% following paper by Avidan and Shamir &#x27;07</span>
+    sizeReductionX = <span class="hljs-built_in">size</span>(image, <span class="hljs-number">1</span>) - newSize(<span class="hljs-number">1</span>);
+    sizeReductionY = <span class="hljs-built_in">size</span>(image, <span class="hljs-number">2</span>) - newSize(<span class="hljs-number">2</span>);
+    
+    mmax = @(left, right) <span class="hljs-built_in">max</span>([left right]);
+    
+    image = seamCarvingReduce([mmax(<span class="hljs-number">0</span>, sizeReductionX), mmax(<span class="hljs-number">0</span>, sizeReductionY)], image);
+    
+    image = seamCarvingEnlarge([mmax(<span class="hljs-number">0</span>, -sizeReductionX), mmax(<span class="hljs-number">0</span>, -sizeReductionY)], image);
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">image</span> = <span class="hljs-title">seamCarvingReduce</span><span class="hljs-params">(sizeReduction, image)</span></span>
+    <span class="hljs-keyword">if</span> (sizeReduction == <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">end</span>;
+    [T, transBitMask] = findTransportMatrix(sizeReduction, image);
+    image = addOrDeleteSeams(transBitMask, sizeReduction, image, @reduceImageByMask);
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-comment">% TODO Bug: enlarge gives artifacts althout I chouse different seams as described </span>
+<span class="hljs-comment">% in 4.3 in the paper</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">image</span> = <span class="hljs-title">seamCarvingEnlarge</span><span class="hljs-params">(sizeEnlarge, image)</span></span>
+    <span class="hljs-keyword">if</span> (sizeEnlarge == <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">end</span>;
+    [T, transBitMask] = findTransportMatrix(sizeEnlarge, image);
+    image = addOrDeleteSeams(transBitMask, sizeEnlarge, image, @enlargeImageByMask);
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-params">[T, transBitMask]</span> = <span class="hljs-title">findTransportMatrix</span><span class="hljs-params">(sizeReduction, image)</span></span>
+<span class="hljs-comment">% find optimal order of removing raws and columns</span>
+
+    T = <span class="hljs-built_in">zeros</span>(sizeReduction(<span class="hljs-number">1</span>) + <span class="hljs-number">1</span>, sizeReduction(<span class="hljs-number">2</span>) + <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;double&#x27;</span>);
+    transBitMask = <span class="hljs-built_in">ones</span>(<span class="hljs-built_in">size</span>(T)) * <span class="hljs-number">-1</span>;
+
+    <span class="hljs-comment">% fill in borders</span>
+    imageNoRow = image;
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = <span class="hljs-number">2</span> : <span class="hljs-built_in">size</span>(T, <span class="hljs-number">1</span>)
+        energy = energyRGB(imageNoRow);
+        [optSeamMask, seamEnergyRow] = findOptSeam(energy&#x27;);
+        imageNoRow = reduceImageByMask(imageNoRow, optSeamMask, <span class="hljs-number">0</span>);
+        transBitMask(<span class="hljs-built_in">i</span>, <span class="hljs-number">1</span>) = <span class="hljs-number">0</span>;
+
+        T(<span class="hljs-built_in">i</span>, <span class="hljs-number">1</span>) = T(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, <span class="hljs-number">1</span>) + seamEnergyRow;
+    <span class="hljs-keyword">end</span>;
+
+    imageNoColumn = image;
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">j</span> = <span class="hljs-number">2</span> : <span class="hljs-built_in">size</span>(T, <span class="hljs-number">2</span>)
+        energy = energyRGB(imageNoColumn);
+        [optSeamMask, seamEnergyColumn] = findOptSeam(energy);
+        imageNoColumn = reduceImageByMask(imageNoColumn, optSeamMask, <span class="hljs-number">1</span>);
+        transBitMask(<span class="hljs-number">1</span>, <span class="hljs-built_in">j</span>) = <span class="hljs-number">1</span>;
+
+        T(<span class="hljs-number">1</span>, <span class="hljs-built_in">j</span>) = T(<span class="hljs-number">1</span>, <span class="hljs-built_in">j</span> - <span class="hljs-number">1</span>) + seamEnergyColumn;
+    <span class="hljs-keyword">end</span>;
+
+    <span class="hljs-comment">% on the borders, just remove one column and one row before proceeding</span>
+    energy = energyRGB(image);
+    [optSeamMask, seamEnergyRow] = findOptSeam(energy&#x27;);
+    image = reduceImageByMask(image, optSeamMask, <span class="hljs-number">0</span>);
+
+    energy = energyRGB(image);
+    [optSeamMask, seamEnergyColumn] = findOptSeam(energy);
+    image = reduceImageByMask(image, optSeamMask, <span class="hljs-number">1</span>);
+
+    <span class="hljs-comment">% fill in internal part</span>
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = <span class="hljs-number">2</span> : <span class="hljs-built_in">size</span>(T, <span class="hljs-number">1</span>)
+
+        imageWithoutRow = image; <span class="hljs-comment">% copy for deleting columns</span>
+
+        <span class="hljs-keyword">for</span> <span class="hljs-built_in">j</span> = <span class="hljs-number">2</span> : <span class="hljs-built_in">size</span>(T, <span class="hljs-number">2</span>)
+            energy = energyRGB(imageWithoutRow);
+
+            [optSeamMaskRow, seamEnergyRow] = findOptSeam(energy&#x27;);
+            imageNoRow = reduceImageByMask(imageWithoutRow, optSeamMaskRow, <span class="hljs-number">0</span>);
+
+            [optSeamMaskColumn, seamEnergyColumn] = findOptSeam(energy);
+            imageNoColumn = reduceImageByMask(imageWithoutRow, optSeamMaskColumn, <span class="hljs-number">1</span>);
+
+            neighbors = [(T(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, <span class="hljs-built_in">j</span>) + seamEnergyRow) (T(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span> - <span class="hljs-number">1</span>) + seamEnergyColumn)];
+            [val, ind] = <span class="hljs-built_in">min</span>(neighbors);
+
+            T(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>) = val;
+            transBitMask(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>) = ind - <span class="hljs-number">1</span>;
+
+            <span class="hljs-comment">% move from left to right</span>
+            imageWithoutRow = imageNoColumn;
+        <span class="hljs-keyword">end</span>;
+
+        energy = energyRGB(image);
+        [optSeamMaskRow, seamEnergyRow] = findOptSeam(energy&#x27;);
+         <span class="hljs-comment">% move from top to bottom</span>
+        image = reduceImageByMask(image, optSeamMaskRow, <span class="hljs-number">0</span>);
+    <span class="hljs-keyword">end</span>;
+
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">image</span> = <span class="hljs-title">addOrDeleteSeams</span><span class="hljs-params">(transBitMask, sizeReduction, image, operation)</span></span>
+<span class="hljs-comment">% delete seams following optimal way</span>
+    <span class="hljs-built_in">i</span> = <span class="hljs-built_in">size</span>(transBitMask, <span class="hljs-number">1</span>);
+    <span class="hljs-built_in">j</span> = <span class="hljs-built_in">size</span>(transBitMask, <span class="hljs-number">2</span>);
+
+    <span class="hljs-keyword">for</span> it = <span class="hljs-number">1</span> : (sizeReduction(<span class="hljs-number">1</span>) + sizeReduction(<span class="hljs-number">2</span>))
+
+        energy = energyRGB(image);
+        <span class="hljs-keyword">if</span> (transBitMask(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>) == <span class="hljs-number">0</span>)
+            [optSeamMask, seamEnergyRaw] = findOptSeam(energy&#x27;);
+            image = operation(image, optSeamMask, <span class="hljs-number">0</span>);
+            <span class="hljs-built_in">i</span> = <span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">else</span>
+            [optSeamMask, seamEnergyColumn] = findOptSeam(energy);
+            image = operation(image, optSeamMask, <span class="hljs-number">1</span>);
+            <span class="hljs-built_in">j</span> = <span class="hljs-built_in">j</span> - <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">end</span>;
+
+    <span class="hljs-keyword">end</span>;
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-params">[optSeamMask, seamEnergy]</span> = <span class="hljs-title">findOptSeam</span><span class="hljs-params">(energy)</span></span>
+<span class="hljs-comment">% following paper by Avidan and Shamir `07</span>
+<span class="hljs-comment">% finds optimal seam</span>
+<span class="hljs-comment">% returns mask with 0 mean a pixel is in the seam</span>
+
+    <span class="hljs-comment">% find M for vertical seams</span>
+    <span class="hljs-comment">% for vertical - use I`</span>
+    M = padarray(energy, [<span class="hljs-number">0</span> <span class="hljs-number">1</span>], <span class="hljs-built_in">realmax</span>(<span class="hljs-string">&#x27;double&#x27;</span>)); <span class="hljs-comment">% to avoid handling border elements</span>
+
+    sz = <span class="hljs-built_in">size</span>(M);
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = <span class="hljs-number">2</span> : sz(<span class="hljs-number">1</span>)
+        <span class="hljs-keyword">for</span> <span class="hljs-built_in">j</span> = <span class="hljs-number">2</span> : (sz(<span class="hljs-number">2</span>) - <span class="hljs-number">1</span>)
+            neighbors = [M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, <span class="hljs-built_in">j</span> - <span class="hljs-number">1</span>) M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, <span class="hljs-built_in">j</span>) M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, <span class="hljs-built_in">j</span> + <span class="hljs-number">1</span>)];
+            M(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>) = M(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>) + <span class="hljs-built_in">min</span>(neighbors);
+        <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+
+    <span class="hljs-comment">% find the min element in the last raw</span>
+    [val, indJ] = <span class="hljs-built_in">min</span>(M(sz(<span class="hljs-number">1</span>), :));
+    seamEnergy = val;
+    
+    <span class="hljs-comment">%optSeam = zeros(sz(1), 1, &#x27;int32&#x27;);</span>
+    optSeamMask = <span class="hljs-built_in">zeros</span>(<span class="hljs-built_in">size</span>(energy), <span class="hljs-string">&#x27;uint8&#x27;</span>);
+    
+    <span class="hljs-comment">%indJ = indJ - 1; % because of padding on 1 element from left</span>
+ 
+    <span class="hljs-comment">%go backward and save (i, j)</span>
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = sz(<span class="hljs-number">1</span>) : <span class="hljs-number">-1</span> : <span class="hljs-number">2</span>
+        <span class="hljs-comment">%optSeam(i) = indJ - 1;</span>
+        optSeamMask(<span class="hljs-built_in">i</span>, indJ - <span class="hljs-number">1</span>) = <span class="hljs-number">1</span>; <span class="hljs-comment">% -1 because of padding on 1 element from left</span>
+        neighbors = [M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, indJ - <span class="hljs-number">1</span>) M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, indJ) M(<span class="hljs-built_in">i</span> - <span class="hljs-number">1</span>, indJ + <span class="hljs-number">1</span>)];
+        [val, indIncr] = <span class="hljs-built_in">min</span>(neighbors);
+        
+        seamEnergy = seamEnergy + val;
+        
+        indJ = indJ + (indIncr - <span class="hljs-number">2</span>); <span class="hljs-comment">% (x - 2): [1,2]-&gt;[-1,1]]</span>
+    <span class="hljs-keyword">end</span>
+    <span class="hljs-comment">%optSeam(1) = indJ; % to avoid if in loop becuase matlab is slow as hell</span>
+
+    optSeamMask(<span class="hljs-number">1</span>, indJ - <span class="hljs-number">1</span>) = <span class="hljs-number">1</span>; <span class="hljs-comment">% -1 because of padding on 1 element from left</span>
+    optSeamMask = ~optSeamMask;
+    
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">imageReduced</span> = <span class="hljs-title">reduceImageByMask</span><span class="hljs-params">( image, seamMask, isVerical )</span></span>
+<span class="hljs-comment">% removes pixels by input mask</span>
+<span class="hljs-comment">% removes vertical line if isVerical == 1, otherwise horizontal</span>
+    <span class="hljs-keyword">if</span> (isVerical)
+        imageReduced = reduceImageByMaskVertical(image, seamMask);
+    <span class="hljs-keyword">else</span>
+        imageReduced = reduceImageByMaskHorizontal(image, seamMask&#x27;);
+    <span class="hljs-keyword">end</span>;
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-comment">% could not find a more elegant way to do it</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">imageReduced</span> = <span class="hljs-title">reduceImageByMaskVertical</span><span class="hljs-params">(image, seamMask)</span></span>
+    imageReduced = <span class="hljs-built_in">zeros</span>(<span class="hljs-built_in">size</span>(image, <span class="hljs-number">1</span>), <span class="hljs-built_in">size</span>(image, <span class="hljs-number">2</span>) - <span class="hljs-number">1</span>, <span class="hljs-built_in">size</span>(image, <span class="hljs-number">3</span>));
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = <span class="hljs-number">1</span> : <span class="hljs-built_in">size</span>(seamMask, <span class="hljs-number">1</span>)
+        imageReduced(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">1</span>) = image(<span class="hljs-built_in">i</span>, seamMask(<span class="hljs-built_in">i</span>, :), <span class="hljs-number">1</span>);
+        imageReduced(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">2</span>) = image(<span class="hljs-built_in">i</span>, seamMask(<span class="hljs-built_in">i</span>, :), <span class="hljs-number">2</span>);
+        imageReduced(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">3</span>) = image(<span class="hljs-built_in">i</span>, seamMask(<span class="hljs-built_in">i</span>, :), <span class="hljs-number">3</span>);
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">imageReduced</span> = <span class="hljs-title">reduceImageByMaskHorizontal</span><span class="hljs-params">(image, seamMask)</span></span>
+    imageReduced = <span class="hljs-built_in">zeros</span>(<span class="hljs-built_in">size</span>(image, <span class="hljs-number">1</span>) - <span class="hljs-number">1</span>, <span class="hljs-built_in">size</span>(image, <span class="hljs-number">2</span>), <span class="hljs-built_in">size</span>(image, <span class="hljs-number">3</span>));
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">j</span> = <span class="hljs-number">1</span> : <span class="hljs-built_in">size</span>(seamMask, <span class="hljs-number">2</span>)
+        imageReduced(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>) = image(seamMask(:, <span class="hljs-built_in">j</span>), <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>);
+        imageReduced(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>) = image(seamMask(:, <span class="hljs-built_in">j</span>), <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>);
+        imageReduced(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>) = image(seamMask(:, <span class="hljs-built_in">j</span>), <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>);
+    <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">imageEnlarged</span> = <span class="hljs-title">enlargeImageByMask</span><span class="hljs-params">(image, seamMask, isVerical)</span></span>
+<span class="hljs-comment">% removes pixels by input mask</span>
+<span class="hljs-comment">% removes vertical line if isVerical == 1, otherwise horizontal</span>
+    <span class="hljs-keyword">if</span> (isVerical)
+        imageEnlarged = enlargeImageByMaskVertical(image, seamMask);
+    <span class="hljs-keyword">else</span>
+        imageEnlarged = enlargeImageByMaskHorizontal(image, seamMask&#x27;);
+    <span class="hljs-keyword">end</span>;
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">imageEnlarged</span> = <span class="hljs-title">enlargeImageByMaskVertical</span><span class="hljs-params">(image, seamMask)</span></span>
+
+    avg = @(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, k) (image(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span><span class="hljs-number">-1</span>, k) + image(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>+<span class="hljs-number">1</span>, k))/<span class="hljs-number">2</span>;
+
+    imageEnlarged = <span class="hljs-built_in">zeros</span>(<span class="hljs-built_in">size</span>(image, <span class="hljs-number">1</span>), <span class="hljs-built_in">size</span>(image, <span class="hljs-number">2</span>) + <span class="hljs-number">1</span>, <span class="hljs-built_in">size</span>(image, <span class="hljs-number">3</span>));
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">i</span> = <span class="hljs-number">1</span> : <span class="hljs-built_in">size</span>(seamMask, <span class="hljs-number">1</span>)
+        <span class="hljs-built_in">j</span> = <span class="hljs-built_in">find</span>(seamMask(<span class="hljs-built_in">i</span>, :) ~= <span class="hljs-number">1</span>);
+        imageEnlarged(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">1</span>) = [image(<span class="hljs-built_in">i</span>, <span class="hljs-number">1</span>:<span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>), avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>), image(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-number">1</span>)];
+        imageEnlarged(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">2</span>) = [image(<span class="hljs-built_in">i</span>, <span class="hljs-number">1</span>:<span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>), avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>), image(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-number">2</span>)];
+        imageEnlarged(<span class="hljs-built_in">i</span>, :, <span class="hljs-number">3</span>) = [image(<span class="hljs-built_in">i</span>, <span class="hljs-number">1</span>:<span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>), avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>), image(<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-number">3</span>)];
+    <span class="hljs-keyword">end</span>;
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">imageEnlarged</span> = <span class="hljs-title">enlargeImageByMaskHorizontal</span><span class="hljs-params">(image, seamMask)</span></span>
+
+    avg = @(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, k) (image(<span class="hljs-built_in">i</span><span class="hljs-number">-1</span>, <span class="hljs-built_in">j</span>, k) + image(<span class="hljs-built_in">i</span>+<span class="hljs-number">1</span>, <span class="hljs-built_in">j</span>, k))/<span class="hljs-number">2</span>;
+
+    imageEnlarged = <span class="hljs-built_in">zeros</span>(<span class="hljs-built_in">size</span>(image, <span class="hljs-number">1</span>) + <span class="hljs-number">1</span>, <span class="hljs-built_in">size</span>(image, <span class="hljs-number">2</span>), <span class="hljs-built_in">size</span>(image, <span class="hljs-number">3</span>));
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">j</span> = <span class="hljs-number">1</span> : <span class="hljs-built_in">size</span>(seamMask, <span class="hljs-number">2</span>)
+        <span class="hljs-built_in">i</span> = <span class="hljs-built_in">find</span>(seamMask(:, <span class="hljs-built_in">j</span>) ~= <span class="hljs-number">1</span>);
+        imageEnlarged(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>) = [image(<span class="hljs-number">1</span>:<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>); avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>); image(<span class="hljs-built_in">i</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">1</span>)];
+        imageEnlarged(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>) = [image(<span class="hljs-number">1</span>:<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>); avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>); image(<span class="hljs-built_in">i</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">2</span>)];
+        imageEnlarged(:, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>) = [image(<span class="hljs-number">1</span>:<span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>); avg(image, <span class="hljs-built_in">i</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>); image(<span class="hljs-built_in">i</span>+<span class="hljs-number">1</span>:<span class="hljs-keyword">end</span>, <span class="hljs-built_in">j</span>, <span class="hljs-number">3</span>)];
+    <span class="hljs-keyword">end</span>;
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">res</span> = <span class="hljs-title">energyRGB</span><span class="hljs-params">(I)</span></span>
+<span class="hljs-comment">% returns energy of all pixelels</span>
+<span class="hljs-comment">% e = |dI/dx| + |dI/dy|</span>
+    res = energyGrey(I(:, :, <span class="hljs-number">1</span>)) + energyGrey(I(:, :, <span class="hljs-number">2</span>)) + energyGrey(I(:, :, <span class="hljs-number">3</span>));
+<span class="hljs-keyword">end</span>
+
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">res</span> = <span class="hljs-title">energyGrey</span><span class="hljs-params">(I)</span></span>
+<span class="hljs-comment">% returns energy of all pixelels</span>
+<span class="hljs-comment">% e = |dI/dx| + |dI/dy|</span>
+    res = <span class="hljs-built_in">abs</span>(imfilter(I, [<span class="hljs-number">-1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>], <span class="hljs-string">&#x27;replicate&#x27;</span>)) + <span class="hljs-built_in">abs</span>(imfilter(I, [<span class="hljs-number">-1</span>;<span class="hljs-number">0</span>;<span class="hljs-number">1</span>], <span class="hljs-string">&#x27;replicate&#x27;</span>));
+<span class="hljs-keyword">end</span>
+</code></pre></div>
+</div>
+<p>##Tham khảo</p>
+<p><a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Seam_carving">Wikipedia</a></p>
+<p><a class="external-link" data-external="true" href="http://graphics.cs.cmu.edu/courses/15-463/2010_fall/hw/proj2/imret.pdf">Seam Carving for Content-Aware Image Scaling</a></p>
+<p><a class="external-link" data-external="true" href="https://jeremykun.com/2013/03/04/seam-carving-for-content-aware-image-scaling/">https://jeremykun.com/2013/03/04/seam-carving-for-content-aware-image-scaling/</a></p>
+<p><a class="external-link" data-external="true" href="http://kirilllykov.github.io/blog/2013/06/06/seam-carving-algorithm/">http://kirilllykov.github.io/blog/2013/06/06/seam-carving-algorithm/</a></p>
+
+  </article>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Mảng hậu tố (Suffix Array)</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="mang-hau-to-suffix-array">Mảng hậu tố (Suffix Array)</h1>
+<p><strong>Mảng Hậu Tố</strong> là một CTDL giúp <strong>sort</strong> các <strong>hậu tố</strong> theo <strong>thứ tự từ điển</strong>.</p>
+<p>Mảng này chứa các số nguyên, khởi đầu của các hậu tố.</p>
+<p>Có 2 cách để xây dựng một mảng hậu tố:</p>
+<ol>
+<li><strong>Thuật toán không xác định:</strong> Sử dụng thuật toán <strong>Rabin-Karp</strong> và kiểm tra nếu một hậu tố có thứ tự từ điển nhỏ hơn một hậu tố khác,tìm <strong>mảng tiền tố chung lớn nhất</strong> (<strong>LCP</strong>), sau đó sử dụng <strong>Tìm Kiếm Nhị Phân</strong> và <strong>hàm băm</strong> (<strong>Hash</strong>) và kiểm tra ký tự tiếp theo sau <strong>LCP</strong> của chúng.</li>
+</ol>
+<p><em>Code C++:</em></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code>
+<span class="hljs-keyword">namespace</span> HashSuffixArray {
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">21</span>;
+
+<span class="hljs-keyword">typedef</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> <span class="hljs-type">long</span> hash;
+<span class="hljs-type">const</span> hash BASE = <span class="hljs-number">137</span>;
+
+<span class="hljs-type">int</span> N;
+<span class="hljs-type">char</span> *S;
+<span class="hljs-type">int</span> sa[MAXN];
+hash h[MAXN], hPow[MAXN];
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> getHash(lo, size) (h[lo] - h[(lo) + (size)] * hPow[size])</span>
+
+<span class="hljs-function"><span class="hljs-keyword">inline</span> <span class="hljs-type">bool</span> <span class="hljs-title">sufCmp</span><span class="hljs-params">(<span class="hljs-type">int</span> i, <span class="hljs-type">int</span> j)</span> </span>{
+    <span class="hljs-type">int</span> lo = <span class="hljs-number">1</span>, hi = <span class="hljs-built_in">min</span>(N - i, N - j);
+    <span class="hljs-keyword">while</span> (lo &lt;= hi) {
+        <span class="hljs-type">int</span> mid = (lo + hi) &gt;&gt; <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">getHash</span>(i, mid) == <span class="hljs-built_in">getHash</span>(j, mid))
+            lo = mid + <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">else</span>
+            hi = mid - <span class="hljs-number">1</span>;
+    }
+    <span class="hljs-keyword">return</span> S[i + hi] &lt; S[j + hi];
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">buildSA</span><span class="hljs-params">()</span> </span>{
+    N = <span class="hljs-built_in">strlen</span>(S);
+    hPow[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= N; ++i)
+        hPow[i] = hPow[i - <span class="hljs-number">1</span>] * BASE;
+    h[N] = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = N - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; --i)
+        h[i] = h[i + <span class="hljs-number">1</span>] * BASE + S[i], sa[i] = i;
+
+    <span class="hljs-built_in">stable_sort</span>(sa, sa + N, sufCmp);
+}
+
+} <span class="hljs-comment">// end namespace HashSuffixArray</span>
+</code></pre></div>
+</div>
+<ol start="2">
+<li><strong>Thuật toán xác định:</strong> Sort log(Độ dài lớn nhất) bước, với bước thứ i (tính từ 0), sort chúng theo <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8247em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8247em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span></span></span></span></span></span></span></span> ký tự đầu tiên và đưa hậu tố có cùng tiền tố với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8247em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8247em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span></span></span></span></span></span></span></span> ký tự vào cùng một bucket.</li>
+</ol>
+<p><em>Code:</em></p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-cpp"><code>
+<span class="hljs-comment">/*
+Suffix array O(n lg^2 n)
+LCP table O(n)
+*/</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> REP(i, n) for (int i = 0; i &lt; (int)(n); ++i)</span>
+
+<span class="hljs-keyword">namespace</span> SuffixArray {
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">21</span>;
+<span class="hljs-type">char</span> *S;
+<span class="hljs-type">int</span> N, gap;
+<span class="hljs-type">int</span> sa[MAXN], pos[MAXN], tmp[MAXN], lcp[MAXN];
+
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">sufCmp</span><span class="hljs-params">(<span class="hljs-type">int</span> i, <span class="hljs-type">int</span> j)</span> </span>{
+    <span class="hljs-keyword">if</span> (pos[i] != pos[j])
+        <span class="hljs-keyword">return</span> pos[i] &lt; pos[j];
+    i += gap;
+    j += gap;
+    <span class="hljs-keyword">return</span> (i &lt; N &amp;&amp; j &lt; N) ? pos[i] &lt; pos[j] : i &gt; j;
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">buildSA</span><span class="hljs-params">()</span> </span>{
+    N = <span class="hljs-built_in">strlen</span>(S);
+    <span class="hljs-built_in">REP</span>(i, N)
+    sa[i] = i,
+    pos[i] = S[i];
+    <span class="hljs-keyword">for</span> (gap = <span class="hljs-number">1</span>;; gap *= <span class="hljs-number">2</span>) {
+        <span class="hljs-built_in">sort</span>(sa, sa + N, sufCmp);
+        <span class="hljs-built_in">REP</span>(i, N - <span class="hljs-number">1</span>)
+        tmp[i + <span class="hljs-number">1</span>] = tmp[i] + <span class="hljs-built_in">sufCmp</span>(sa[i], sa[i + <span class="hljs-number">1</span>]);
+        <span class="hljs-built_in">REP</span>(i, N)
+        pos[sa[i]] = tmp[i];
+        <span class="hljs-keyword">if</span> (tmp[N - <span class="hljs-number">1</span>] == N - <span class="hljs-number">1</span>)
+            <span class="hljs-keyword">break</span>;
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">buildLCP</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>, k = <span class="hljs-number">0</span>; i &lt; N; ++i)
+        <span class="hljs-keyword">if</span> (pos[i] != N - <span class="hljs-number">1</span>) {
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = sa[pos[i] + <span class="hljs-number">1</span>]; S[i + k] == S[j + k];)
+                ++k;
+            lcp[pos[i]] = k;
+            <span class="hljs-keyword">if</span> (k)
+                --k;
+        }
+}
+} <span class="hljs-comment">// end namespace SuffixArray</span>
+</code></pre></div>
+</div>
+<p>Source: <a class="external-link" data-external="true" href="http://codeforces.com/profile/mukel">mukel</a></p>
+<h1 id="tai-lieu-tham-khao">Tài liệu tham khảo:</h1>
+<ul>
+<li><a class="external-link" data-external="true" href="http://codeforces.com/blog/entry/15729">Codeforces</a></li>
+</ul>
+
+  </article>
+</body>
+</html>

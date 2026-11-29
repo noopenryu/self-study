@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Viết lời giải chiến thắng trong kì thi</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="viet-loi-giai-chien-thang-trong-ki-thi">Viết lời giải chiến thắng trong kì thi</h1>
+<p>Nguồn: <a class="external-link" data-external="true" href="http://train.usaco.org/usacotext2?a=VypAlPqkC1a&amp;S=craft">USACO</a></p>
+<p>Một cách tốt để sẵn sàng cho thi đấu là viết một chiến thuật về những gì bạn sẽ làm trong phòng thi. Điều này giúp bạn biết phải làm gì kể cả khi mọi thứ ổn và không ổn. Bằng cách này bạn có thể tiết kiệm thời gian trong phòng thi cho việc giải bài mà thay vì ngồi bối rối không biết làm gì tiếp theo... việc này có tác dụng như chuẩn bị phản ứng cho mọi tình huống.</p>
+<p>Việc chuẩn bị tâm lý cũng không kém phần quan trọng.</p>
+<h2 id="ke-hoach-tac-chien-trong-phong-thi">Kế hoạch tác chiến trong phòng thi</h2>
+<p><strong>TRƯỚC TIÊN</strong> là đọc qua <strong>TẤT CẢ</strong> các bài; viết nháp thuật toán, độ phức tạp, các số, cấu trúc dữ liệu, các chi tiết hiểm,...</p>
+<ul>
+<li>Brainstorm nhiều thuật toán nhất có thể - sau đó thì chọn cái có vẻ ngu nhất nhưng dùng được!</li>
+<li><strong>LÀM TOÁN!</strong> (độ phức tạp không gian và thời gian, và thế vào đó những trường hợp lớn nhất có thể)</li>
+<li>Cố gắng chia nhỏ thuật toán - sử dụng các trường hợp đặc biệt (suy biến?).</li>
+<li>Sắp xếp các bài toán: việc nhẹ trước, theo độ khó của bài toán đối với bản thân(từ thấp tới cao: đã làm rồi, dễ, không quen, khó).</li>
+</ul>
+<p><em>Code</em> - lần lượt từng bài:</p>
+<ul>
+<li>Quyết định chọn thuật toán.</li>
+<li>Viết test hiểm.</li>
+<li>Viết cấu trúc dữ liệu.</li>
+<li>Code thủ tục input và kiểm tra ( bằng cách viết thêm một thủ tục output để show data?).</li>
+<li>Code thủ tục output và kiểm tra.</li>
+<li><em>Làm rõ trong từng bước</em>: Viết comment miêu tả logic của thuật toán.</li>
+<li>Làm nó chạy được và kiểm tra tính đúng đắn (sử dụng các test cases thông thường).</li>
+<li>Cố gắng chứng minh lời giải của mình là sai - sử dụng các trường hợp đặc biệt.</li>
+<li>Dần dần tối ưu hóa - nhưng chỉ cần vừa đủ, và giữ tất cả các phiên bản (sử dụng các test khó để xác định thời gian chạy thật sự).</li>
+</ul>
+<h2 id="chien-thuat-kiem-soat-thoi-gian-va-kich-ban-khong-che-thiet-hai">Chiến thuật kiểm soát thời gian và kịch bản &quot;khống chế thiệt hại&quot;</h2>
+<p>Có kế hoạch cho việc phải làm gì cho những trường hợp (có thể thấy trước được) mà mọi thứ đi theo hướng không ổn; tưởng tượng những vấn đề bạn có thể gặp phải và tính toán mình sẽ phản ứng thế nào. Câu hỏi chính là <em>&quot;Khi nào nên dành thêm thời gian debug, và khi nào bỏ qua để tiếp tục?&quot;</em>. Xem xét những gợi ý sau:</p>
+<ul>
+<li>Bạn đã dành bao lâu để debug nó rồi?</li>
+<li>Bạn đang mắc phải bug kiểu gì?</li>
+<li>Có phải thuật toán sai không?</li>
+<li>Có cần thay đổi cấu trúc dữ liệu không?</li>
+<li>Bạn có manh mối nào về cái sai này không?</li>
+<li>Một khoảng thời gian ngắn (20 phút) để debug có thể tốt hơn là làm việc gì đó khác; nhưng bạn có thể sẽ giải được một bài khác trong 45 phút.</li>
+<li>Khi nào thì quay lại bài đã bỏ qua trước đó, và khi nào thì đổi bài?</li>
+<li>Xét từ thời điểm này trở đi - quên hết những cố gắng trước đó, tập trung vào những điều phía trước: Làm thế nào bạn có thể lấy được nhiều điểm nhất trong một giờ tiếp theo với những gì bạn đang có?</li>
+</ul>
+<p>Nên có một checklist cho những gì phải làm trước khi nộp bài:</p>
+<pre><code>Ngừng code 5 phút trước khi hết giờ?
+*   Tắt assert.
+*   Tắt debugging output.
+</code></pre>
+<h2 id="tips-tricks">Tips &amp; Tricks</h2>
+<ul>
+<li>Duyệt trâu khi nào còn có thể.</li>
+<li><em>KISS</em> (Keep It Simple, Stupid): Đơn giản đồng nghĩa với thông minh!</li>
+<li>Gợi ý: để ý đến giới hạn dữ liệu ( được viết trong đề).</li>
+<li>Cứ phung phí ít bộ nhớ nếu điều đó giúp đời thanh thản hơn (nếu như có thể làm vậy).</li>
+<li>Đừng xóa kết quả sai khi debug, comment nó ra.</li>
+<li>Tối ưu hóa dần dần, nhưng chỉ vừa đủ là được.</li>
+<li>Giữ lại tất cả phiên bản!</li>
+<li>Code để debug:
+<ul>
+<li>cách khoảng là tốt,</li>
+<li>đặt tên biến có nghĩa,</li>
+<li>làm rõ code ở từng bước,</li>
+<li><strong>VIẾT COMMENT TRƯỚC KHI CODE.</strong></li>
+</ul>
+</li>
+<li>Tránh dùng pointer (con trỏ) nếu có thể.</li>
+<li>Tránh cấp phát bộ nhớ động bừa bãi: cố dùng bộ nhớ tĩnh cho mọi thứ.</li>
+<li>Cố gắng không dùng số thực; nếu như phải dùng, hãy nhắm mắt cho qua (không bao giờ kiểm tra bằng nhau).</li>
+<li>Lời khuyên về comments:
+<ul>
+<li>Không dài dòng, ghi chú ngắn gọn.</li>
+<li>Chỉ dùng giải thích những phép toán ở mức cao: <em>++i; //tăng giá trị i...</em> comment này còn hơn là vô dụng</li>
+<li>Giải thích những chỗ phức tạp của code.</li>
+<li>Phân ranh giới và giải thích những phần có chức năng khác nhau.</li>
+<li>Viết cho một người đủ thông minh để hiểu bài toán nhưng không thể hiểu code.</li>
+<li>Viết tất cả những điều khiến bạn phải suy nghĩ.</li>
+<li>Tất cả những chỗ mà ít nhất một lần khiến bạn tự hỏi <em>&quot;Cái đó để làm gì thế nhỉ?&quot;</em></li>
+<li>Luôn luôn comment thứ tự chỉ số của mảng.</li>
+</ul>
+</li>
+<li>Giữ một bản ghi về biểu hiện của bản thân trong mỗi contest: những thành công, những sai lầm, và bạn đã có thể làm gì để có kết quả tốt hơn; dùng nó để viết lại và cải thiện game plan của bạn!</li>
+</ul>
+<h2 id="do-phuc-tap">Độ phức tạp</h2>
+<h3 id="nhung-dieu-co-ban-va-cac-ki-hieu-khac">Những điều cơ bản và các kí hiệu khác</h3>
+<p>Những khái niệm nền tảng của việc đánh giá độ phức tạp xoay quanh kí hiệu <em>&quot;O lớn&quot;</em>, ví dụ: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span>. Kí hiệu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span> có nghĩa thời gian thực hiện thuật toán hay bộ nhớ sử dụng sẽ gấp đôi khi dữ liệu được gấp đôi. Một thuật toán <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> sẽ chạy chậm hơn bốn lần (hoặc dùng nhiều hơn 4x không gian lưu trữ) khi dữ liệu được gấp đôi. Thuật toán có độ phức tạp hằng số về thời gian hay không gian được kí hiệu là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>. Khái niệm này được áp dụng cho cả bộ nhớ và thời gian; ở đây chúng ta sẽ tập trung bàn luận về thời gian.</p>
+<p>Để tính toán thời gian chạy <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span></span></span></span> của một chương trình, ta đánh giá các vòng lặp của nó. Vòng lặp lồng nhau nhiều nhất (do đó chạy chậm nhất) quyết định thời gian chạy và sẽ là vòng lặp duy nhất được nhắc đến khi bàn về <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span></span></span></span>. Một chương trình có một vòng lặp đơn và một vòng lặp lồng nhau (giả sử mỗi vòng lặp đơn được thực hiện <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> lần) là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, mặc dù còn có một vòng lặp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span>.</p>
+<p>Hiển nhiên, đệ quy cũng được xem là vòng lặp và chương trình đệ quy có độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">!)</span></span></span></span>, hay thậm chí là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</p>
+<h3 id="rules-of-thumb-quy-tac-uoc-luong">Rules of thumb (quy tắc ước lượng)</h3>
+<ul>
+<li>Khi phân tích thuận toán để xác định nó sẽ chạy trong bao lâu với một bộ dữ liệu cho sẵn, điều đầu tiên cần nhớ là: các máy tính hiện đại (từ 2004) có thể xử lí 100 triệu phép tính trên giây. Trong một chương trình có giới hạn thời gian 5 giây, khoảng 500 triệu phép tính có thể được thực hiện. Những chương trình được tối ưu tốt có thể thực hiện gấp đôi hay thậm chí gấp bốn lần con số đó. Những thuật toán phức tạp có thể sẽ chỉ thực hiện được một nửa số đó. Những contest gần đây thường có giới hạn thời gian 1 giây cho những bộ dữ liệu lớn.</li>
+<li>Tối đa 16MB bộ nhớ</li>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span></span></span></span> ~gần bằng~ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></li>
+<li>Nếu bạn có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> vòng lặp lồng nhau, mỗi vòng lặp thực hiện <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> lần thì chương trình có độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</li>
+<li>Nếu chương trình của bạn đệ quy với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> lần gọi đệ quy ở mỗi cấp và có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span> cấp thì chương trình có độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</li>
+<li>Ghi nhớ rằng có <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">!</span></span></span></span> hoán vị, và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8413em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span></span></span></span></span></span></span></span> tập con (hay tổ hợp) của <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> phần tử khi làm việc với những thuật toán kiểu thế.</li>
+<li>Độ phức tạp thời gian tốt nhất để sắp xếp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> phần tử là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span></li>
+<li><strong>PHẢI LÀM TOÁN!</strong> Thế số vào.</li>
+</ul>
+<h4>Ví dụ</h4>
+<p>Một vòng lặp với <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> lần duyệt là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span>:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-plaintext"><code>sum = 0
+for i = sum to n
+    sum = sum + i
+</code></pre></div>
+</div>
+<p>Một vòng lặp kép thường sẽ là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-plaintext"><code>for i = 1 to n-1
+    for j = i + 1 to n
+        if (a[i] &gt; a[j])
+            swap(a[i],a[j])
+</code></pre></div>
+</div>
+<p>Lưu ý rằng mặc dù vòng lặp thực hiện <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.355em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mbin mtight">×</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mbin mtight">+</span><span class="mord mtight">1</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> lần duyệt câu lệnh <code>if</code>, nó vẫn là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> vì gấp đô i <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> vẫn làm gấp bốn lần thời gian thực hiện.</p>
+<p>Xét một cây nhị phân cân bằng 4 levels:</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/translate/usaco/crafting-winning-solutions/8881a15ab475ed5adf771592871565a5.webp" alt="cay-nhi-phan-can-bang-4-cap"></p>
+<p>Một thuật toán tìm kiếm trên một cây nhị phân thông thường sẽ có độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</p>
+<h2 id="cac-phuong-phap-tao-lap-loi-giai">Các phương pháp tạo lập lời giải</h2>
+<h3 id="tao-vs-loc">Tạo vs. Lọc</h3>
+<p>Các chương trình tạo ra nhiều kết quả có thể có và sau đó chọn ra những kết quả đúng (tưởng tượng 1 lời giải bài 8 quân hậu) chính là <em>lọc</em>. Những lời giải mà được tạo ra mà không cần thử sai chính là <em>tạo</em>. Nhìn chung, những bộ lọc dễ code hơn và chạy chậm hơn. Thử làm tính để xem nếu một bộ lọc là đủ tốt hay bạn phải thử tìm ra một bộ tạo.</p>
+<h3 id="tinh-truoc">Tính Trước</h3>
+<p>Đôi khi sẽ thuận tiện nếu tạo một bảng hoặc cấu trúc dữ liệu khác cho phép tìm kiếm kết quả đã tính một cách nhanh nhất. Điều này gọi là <em>tính trước</em> (và sẽ phải đổi bộ nhớ để lấy thời gian). Có thể tính trước dữ liệu rồi đặt vào chương trình, sau đó gọi khi chương trình chạy, hoặc có thể lưu kết quả trong khi tính. <em>Ví dụ:</em>  một chương trình chuyển các kí tự từ chữ in hoa sao chữ thường có thể thực hiện một phép tìm kiếm trên bảng rất nhanh mà không cần điều kiện nào. Các bài toán trong cuộc thi thường sử dụng số nguyên tố - nhiều khi việc tạo ra một danh sách các số nguyên tố để sử dụng sau là một việc làm thực tế.</p>
+<h3 id="chia-nho-dieu-kho-nhat-trong-cac-ki-thi">Chia Nhỏ (Điều Khó Nhất Trong Các Kì Thi)</h3>
+<p>Dù có dưới 20 thuật toán cơ bản dùng trong các kì thì lập trình, thử thách của những bài toán yêu cầu kết hợp hai thuật toán để giải lại cực kì đáng sợ. Thử tách những chỉ dẫn của bài toán thành những phần khác nhau để có thể kết hợp một thuật toán với một vòng lặp hoặc với một thuật toán khác và giải độc lập những phần khác nhau của bài toán. Lưu ý rằng đôi khi bạn có thể sử dụng cùng một thuật toán hai lần để giải những phần khác nhau của dữ liệu (một cách độc lập) nhằm cải tiến thời gian chạy.</p>
+<h3 id="tinh-doi-xung">Tính Đối Xứng</h3>
+<p>Nhiều bài toán có tính đối xứng (ví dụ: khoảng các giữa hai điểm thông thường là như nhau theo hai chiều). Tính đối xứng có thể là 2 chiều, 4 chiều, 8 chiều, và hơn thế nữa. Cố gắng tận dụng tính đối xứng để rút ngắn thời gian chạy.
+Một ví dụ cụ thể, với tính đối xứng 4 chiều, bạn chỉ cần giải <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> bài toán và viết ra 4 kết quả đối xứng từ một đáp án duy nhất (cẩn thận với trường hợp tự đối xứng, hiển nhiên chỉ cần in ra một hay hai lần).</p>
+<h3 id="xuoi-vs-nguoc">Xuôi vs. Ngược</h3>
+<p>Điều bất ngờ là nhiều bài toán khi được giải ngược sẽ tốt hơn nhiều so với kiểu tiếp cận xuôi. Để ý việc xử lý dữ liệu theo thứ tự ngược hay xây dựng một các tiếp cận mà dữ liệu được nhìn theo thứ tự hay kiểu hình khác với điều dễ thấy.</p>
+<h3 id="gian-luoc-hoa">Giản Lược Hóa</h3>
+<p>Một số bài toán có thể được phát biểu lại thành một bài toán mới mà bạn có thể đã gặp rồi hay có thể dễ dàng tìm lời giải hơn so với bài toán gốc; đương nhiên bạn chỉ nên giải bài toán dễ hơn thôi. Một trường hợp khác, tương tự phép quy nạp, một số bài toán chỉ cần thay đổi một chút lời giải của bài toán nhỏ hơn để có thể giải được cả bài toán lớn.</p>
+
+  </article>
+</body>
+</html>

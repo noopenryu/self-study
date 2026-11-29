@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Bảng băm (Hash Table)</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="bang-bam-hash-table">Bảng băm (Hash Table)</h1>
+<h1 id="tu-tuong">Tư tưởng</h1>
+<p>Bảng băm là một CTDL thường được sử dụng như một từ điển: mỗi phần tử trong bảng băm là một cặp (khóa, giá trị). Nếu so sánh với mảng, khóa được xem như chỉ số của mảng, còn giá trị giống như giá trị mà ta lưu tại chỉ số tương ứng. Bảng băm không như các loại từ điển thông thường - ta có thể tìm được giá trị thông qua khóa của nó.</p>
+<p>Không may, không phải tất cả các kiểu dữ liệu đều có thể sắp xếp vào một từ điển đơn giản. Đây chính là lúc mà quá trình băm (hash) ra đời. Hash là quá trình khởi tạo một giá trị khóa (thường là 32 bit hoặc 64 bit) từ một phần dữ liệu. Nó có thể là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> bit đầu tiên của dữ liệu, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> bit cuối cùng, giá trị mod cho một số nguyên tố nào đó. Dựa theo giá trị hash, dữ liệu được chia vào các <strong>bucket</strong>:</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/data-structures-overview/data_structures_hash_table_hash_function.webp" alt=""></p>
+<p>Giải thích hình minh họa:</p>
+<ul>
+<li>Ta cần lưu số điện thoại của 3 người:
+<ul>
+<li>John Smith: 521-1234</li>
+<li>Lisa Smith: 521-8976</li>
+<li>Sandra Dee: 521-9655</li>
+</ul>
+</li>
+<li>Giá trị Hash của 3 người này lần lượt là: 1, 2 và 14.</li>
+<li>Sau khi tính được giá trị Hash của 3 người, ta lưu vào các bucket tương ứng là 1, 2 và 14.</li>
+</ul>
+<p>Nếu các kết quả của hàm hash được phân bố đều, các bucket sẽ có kích thước xấp xỉ nhau. Giả sử số bucket đủ lớn, mỗi buckets sẽ chỉ có một vài phần tử trong chúng. Điều này làm cho việc tìm kiếm rất hiệu quả.</p>
+<h1 id="do-phuc-tap">Độ phức tạp</h1>
+<p>Gọi:</p>
+<ul>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> là số phần tử ta cần lưu trong Hash table</li>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> là số bucket</li>
+</ul>
+<p>Giá trị <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0404em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6954em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> được gọi là <strong>load factor</strong>. Khi load factor nhỏ (xấp xỉ 1), và giá trị của hàm Hash phân bố đều, độ phức tạp của các thao tác trên Hash table là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>.</p>
+<h1 id="hash-collision">Hash collision</h1>
+<h2 id="separate-chaining">Separate chaining</h2>
+<p>Trường hợp một hash bucket chứa nhiều hơn một giá trị ta gọi đó là <strong>Hash collision</strong> (va chạm). Việc xử lý hash collision rất quan trọng đối với độ hiệu quả của bảng băm. Một trong những phương pháp đơn giản nhất là cài đặt các <a href="selfstudy://article/algo/data-structures/array-vs-linked-lists">danh sách liên kết</a> ở các bucket. Kĩ thuật này được gọi là <strong>Separate chaining</strong>:</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/hash-table/data_structures_hash_table_collision_linked_list.webp" alt=""></p>
+<p>Giải thích hình minh họa:</p>
+<ul>
+<li>Mỗi bucket là 1 danh sách liên kết</li>
+<li>John Smith và Sandra Dee cùng có giá trị hàm hash là 152, nên ở bucket 152, ta có 1 danh sách liên kết chứa 2 phần tử.</li>
+</ul>
+<h2 id="open-addressing">Open Addressing</h2>
+<p>Tư tưởng của <strong>Open Addressing</strong> là, khi xảy ra Hash collision, ta lưu vào một vị trí tiếp theo trong bảng băm. Ví dụ:</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/algo/data-structures/hash-table/data_structures_hash_table_collision_open_addressing.webp" alt=""></p>
+<p>Trong hình minh họa:</p>
+<ul>
+<li>John Smith và Sandra Dee đều có giá trị Hash là 152. Vì ta đã lưu John Smith vào bucket 152, nên ta buộc phải lưu Sandra Dee vào bucket 153.</li>
+<li>Ted Baker có giá trị Hash là 153, nhưng lúc này bucket 153 đã lưu thông tin của Sandra Dee, nên ta phải lưu giá trị của Ted Baker vào bucket 154.</li>
+</ul>
+<p><strong>Chú ý</strong>:</p>
+<ul>
+<li>Để cài đặt được cách này, Load factor phải nhỏ hơn 1.</li>
+<li>Khi tìm kiếm 1 phần tử, ta phải kiểm tra tất cả các bucket bắt đầu từ bucket của giá trị Hash, đến khi bucket trống (ví dụ ta tìm Sandra Dee thì phải tìm bucket 152, 153; tìm Ted Baker thì phải tìm bucket 152, 153, 154. Nếu ta tìm 1 người khác có giá trị Hash là 152, thì phải tìm cả bucket 152, 153, 154 và 155 (chỉ khi bucket 155 trống, ta mới chắc chắn người đó không có trong Hash table).</li>
+</ul>
+<h1 id="cai-dat">Cài đặt</h1>
+<p>Dưới đây là cài đặt Hash table đơn giản, hỗ trợ thao tác thêm và tìm kiếm. Hash table này sử dụng separate chaining, và dùng vector thay cho linked list để đơn giản.</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> P = <span class="hljs-number">1e6</span> + <span class="hljs-number">3</span>;
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">HashTable</span> {
+    vector&lt;pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt; h[P];
+
+  <span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> key, <span class="hljs-type">int</span> value)</span> </span>{
+        <span class="hljs-type">int</span> hkey = <span class="hljs-built_in">getHash</span>(key);
+        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> p : h[hkey]) {
+            <span class="hljs-keyword">if</span> (p.first == key) {
+                <span class="hljs-comment">// key da ton tai trong Hash table, ta bo qua</span>
+                <span class="hljs-keyword">return</span>;
+            }
+        }
+        <span class="hljs-comment">// Them (key, value) vao hash table</span>
+        h[hkey].<span class="hljs-built_in">emplace_back</span>(key, value);
+    }
+
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> </span>{
+        <span class="hljs-type">int</span> hkey = <span class="hljs-built_in">getHash</span>(key);
+        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> p : h[hkey]) {
+            <span class="hljs-keyword">if</span> (p.first == key) {
+                <span class="hljs-comment">// ton tai key trong Hash table, return value</span>
+                <span class="hljs-keyword">return</span> p.second;
+            }
+        }
+        <span class="hljs-comment">// Khong tim thay</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    }
+
+  <span class="hljs-keyword">private</span>:
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">getHash</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> </span>{
+        <span class="hljs-comment">// Cho 1 key, tra lai Hash value la key % P</span>
+        <span class="hljs-keyword">return</span> key % P;
+    }
+};
+</code></pre></div>
+</div>
+<h1 id="ket-luan">Kết luận</h1>
+<p>Trong phát triển ứng dụng, bảng hash thuận tiện để lưu trữ dữ liệu tham khảo, chẳng hạn như chữ viết tắt tên đầy đủ của các tổ chức. Trong giải quyết bài toán, bảng hash thật sự hữu ích để tiếp cận hướng giải quyết chia để trị cho bài toán cái túi (knapsack-type).</p>
+<p>Giả sử, chúng ta được yêu cầu tìm một số lượng ống nhỏ nhất để xây dựng một đường ống với chiều dài cố định và chúng ta có 38 ống. Bằng cách chia thành hai tập – 19 và tính toán tất cả trường hợp ghép ống có thể ở mỗi tập, chúng ta tạo ra một bảng hash kết nối giữa độ dài mà các tổ hợp ống tạo thành với số lượng ống ít nhất cần dùng. Sau đó, với mỗi tổ hợp ống được xây dựng trong một tập, chúng ta có thể tra cứu liệu có tồn tại đường ống với độ dài phù hợp ở tập bên kia để cả hai ống tạo nên một đường ống với độ dài yêu cầu với số ống là ít nhất.</p>
+<h1 id="cac-tai-lieu-tham-khao">Các tài liệu tham khảo:</h1>
+<ul>
+<li><a class="external-link" data-external="true" href="https://www.topcoder.com/community/data-science/data-science-tutorials/data-structures/">Topcoder</a></li>
+<li><a class="external-link" data-external="true" href="https://en.wikipedia.org/wiki/Hash_table">Wikipedia</a></li>
+</ul>
+
+  </article>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Tự code, tự chấm, tự sướng - Bí kíp thi offline</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="tu-code-tu-cham-tu-suong-bi-kip-thi-offline">Tự code, tự chấm, tự sướng - Bí kíp thi offline</h1>
+<p><strong>Tác giả</strong>: Vũ <em>chipchip</em> Phúc Hoàng</p>
+<p>Bạn cảm thấy lo sợ trong những kì thi chấm offline? Bạn bình thường làm bài rất tốt nhưng khi chấm offline lại bị điểm kém vì sai những lỗi vớ vẩn? Bạn code sai một bài rất khó và debug mãi không được vì không có test sai? Tất cả những vấn đề đó sẽ được giải quyết đơn giản với một chương trình chấm bài tự động, giúp bạn tự kiểm tra bài mình và phát hiện test sai. Bài viết này sẽ giới thiệu với bạn những bước cơ bản nhất để viết trình chấm - một kĩ thuật mà bạn nên thành thạo trước khi thi HSG.</p>
+<h1 id="trinh-cham-la-gi">Trình chấm là gì?</h1>
+<p>Trình chấm là một bộ chương trình giúp bạn tự động sinh ra các test input ngẫu nhiên và tự động chạy hai chương trình lời giải khác nhau với các input đó để so sánh output. Về cơ bản, trình chấm gồm 4 chương trình là: lời giải 1, lời giải 2, trình sinh test, và trình so test. Thường thì lời giải 1 là cách chuẩn bạn sẽ sử dụng, còn lời giải 2 là một cách có hiệu quả kém hơn nhưng vẫn chính xác.</p>
+<h1 id="tai-sao-nen-viet-trinh-cham">Tại sao nên viết trình chấm?</h1>
+<p>Viết trình chấm là một trong những cách kiểm tra bài của mình đáng tin cậy nhất. Với những kì thi chấm offline, ví dụ như VOI, việc sai sót nhỏ rất khó tránh khỏi khi ta không thể biết kết quả trong khi thi. Vậy thì, nếu như bài của bạn không được chấm với bộ test của ban tổ chức, bạn hãy tự chấm nó với bộ test ngẫu nhiên mà mình sinh. Nếu bài của bạn đúng với các test ngẫu nhiên, bạn có thể tạm yên tâm là bài sẽ được điểm cao và không bị những sai sót &quot;chí mạng&quot; dẫn đến bài bị 0 điểm.</p>
+<p>Trình chấm yêu cầu một trình &quot;chuẩn&quot; và một trình &quot;trâu&quot;, và so sánh hai chương trình này với nhau. Nếu trình chấm của bạn phát hiện được một test mà kết quả hai chương trình không khớp nhau, trình chuẩn hoặc trình trâu của bạn sẽ sai, và bạn hãy sử dụng test đó để debug. Còn nếu tất cả các test đều đúng, bạn có thể tạm yên tâm, vì mặc dù có thể cả hai lời giải cùng sai, nhưng cùng sai giống hệt nhau thì rất khó.</p>
+<p>Đối với những kì thi chấm online, hoặc đơn giản là bạn làm bài online trên mạng, trình chấm cũng rất hữu ích trong việc tìm test sai. Chẳng hạn khi bạn code một bài cấu trúc dữ liệu khó, nộp bài thấy bị 0 điểm, thay vì việc ngồi debug bằng mắt hãy thử code một bộ trình chấm để giúp tìm test sai. Với test sai tìm được bạn sẽ dễ dàng debug hơn rất nhiều.</p>
+<p>Nhiều người ngại viết trình chấm vì cho rằng làm vậy mất thời gian. Tuy nhiên, khi đã thành thạo thì viết một bộ trình chấm cho một bài chỉ mất khoảng 10 phút, nếu như bài đó có thể làm trâu và sinh test ngẫu nhiên một cách dễ dàng. Lợi thế về mặt tâm lí khi đã biết chắc bài làm của mình đúng sẽ giúp bạn làm bài hiệu quả hơn, thực tế sẽ tiết kiệm được thời gian so với khi không kiểm tra bài. Tương tự, viết trình chấm để debug những bài code khó đôi khi hiệu quả hơn nhiều so với việc debug bằng mắt, tiết kiệm được rất nhiều thời gian.</p>
+<h1 id="khi-nao-nen-viet-trinh-cham">Khi nào nên viết trình chấm?</h1>
+<p>Lời khuyên của tác giả là: Hãy viết trình chấm bất cứ lúc nào mà bài có thể làm trâu và sinh test ngẫu nhiên dễ dàng. Có một số bài mà cách trâu còn khó hơn cách chuẩn thì có thể tạm bỏ qua, tuy nhiên nếu có thời gian vẫn nên viết trình chấm sau đấy để đảm bảo chắc chắn.</p>
+<h1 id="thanh-phan-cua-mot-bo-trinh-cham">Thành phần của một bộ trình chấm</h1>
+<p><strong>Lưu ý:</strong> Bài viết này hướng dẫn cho Pascal/C++ trên hệ điều hành Windows. Với các ngôn ngữ khác hoặc chạy trên hệ điều hành khác, một số lệnh sẽ thay đổi, tuy nhiên ý tưởng vẫn tương tự.</p>
+<p>Một bộ trình chấm gồm có 4 thành phần: Lời giải 1, lời giải 2, trình sinh test, trình so test.</p>
+<h2 id="loi-giai-1">Lời giải 1:</h2>
+<p>Thường là code chuẩn của bạn. Dù viết trình chấm hay không thì phần này bắt buộc phải có nên cũng không cần phải nói nhiều. Trong bài viết này, ta sẽ giả sử input của trình lời giải 1 là <code>*.inp</code>, output là <code>*.out</code>.</p>
+<h2 id="loi-giai-2">Lời giải 2:</h2>
+<p>Thường là code trâu, hoặc là một cách giải khác, miễn là ra đúng đáp số. Hãy chọn cách dễ code nhất, dễ đúng nhất có thể, vì thời gian chạy thực ra không quan trọng lắm khi bạn chỉ cần sinh test nhỏ để kiểm tra. Trong bài viết này, ta sẽ giả sử input của trình lời giải 2 là <code>*.inp</code>, output là <code>*.ans</code>.</p>
+<h2 id="trinh-sinh-test">Trình sinh test:</h2>
+<p>Chương trình này có nhiệm vụ sinh input ngẫu nhiên vào file <code>*.inp</code>. Để cho hàm ngẫu nhiên được thay đổi khi chương trình khởi động, sử dụng lệnh <code>randomize</code> trong Pascal và <code>srand(time(NULL))</code> trong C++.</p>
+<p><strong>Lưu ý:</strong> Lệnh <code>srand(time(NULL))</code> trong C++ tính random theo giây, tức là sau 1 giây nó mới thay đổi random seed. Vì vậy nhiều khả năng các test random sinh ra liên tục sẽ bị giống nhau. Để khắc phục điều này, ta có thể lồng trình sinh test vào trình so test chứ không tách ra cho chạy riêng nữa. Với Pascal thì không phải lo về điều này, vì <code>randomize</code> thay đổi random seed theo mili giây.</p>
+<h2 id="trinh-so-test">Trình so test:</h2>
+<p>Chương trình này có nhiệm vụ duyệt N lần, với N là số test cần so, mỗi lần thì chạy trình sinh test trước, xong đến lần lượt lời giải 1 và lời giải 2. Sau khi chạy xong, ta có được file <code>*.out</code> và <code>*.ans</code> tương ứng là kết quả của hai chương trình lời giải, và việc còn lại là so sánh 2 file này với nhau. Nếu kết quả trùng nhau (hoặc thỏa mãn điều kiện đề bài với những bài có nhiều đáp số), ta coi như test đó đúng và chuyển đến test sau. Nếu khác nhau, ta in ra sai và dừng chương trình lại luôn, và ta có 3 file <code>*.inp</code>, <code>*.out</code>, <code>*.ans</code> là dữ liệu của test sai.</p>
+<p>Để chạy file, ta sử dụng <code>exec('*.exe', '')</code> trong Pascal và <code>system(&quot;*.exe&quot;)</code> trong C++.</p>
+<h1 id="vi-du-bai-vmellip">Ví dụ: Bài <a class="external-link" data-external="true" href="https://oj.vnoi.info/problem/vmellip/">VMELLIP</a></h1>
+<p>Đây là một bài cấu trúc dữ liệu rất khó, thuộc đề thi VNOI Marathon 2015. Bài viết xin được lấy code của tanphatls987 được 90 điểm làm ví dụ.</p>
+<h2 id="loi-giai-1-2">Lời giải 1:</h2>
+<p><a class="external-link" data-external="true" href="http://ideone.com/jd2XXQ/">Link code</a></p>
+<p>Đây là code của tanphatls987, được thêm 2 dòng <code>freopen</code> vào để mở file. Code gốc không có 2 dòng này vì nộp trên SPOJ sử dụng Standard Input / Output.</p>
+<h2 id="loi-giai-2-2">Lời giải 2:</h2>
+<p><a class="external-link" data-external="true" href="http://ideone.com/4cIx5a/">Link code</a></p>
+<p>Đây là code trâu với độ phức tạp <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mclose">)</span></span></span></span>, làm y như những gì đề bài bảo.</p>
+<h2 id="trinh-sinh-test-trinh-so-test">Trình sinh test + Trình so test:</h2>
+<p><a class="external-link" data-external="true" href="http://ideone.com/PGDQEN/">Link code</a></p>
+<p>Vì đây là code C++ nên tác giả kết hợp trình sinh test với trình so test để cho hàm random chạy không bị trùng. Code sinh test từ dòng 11 đến dòng 37. Ở đây, ta duyệt 100 lần ứng với 100 test, mỗi lần duyệt ta sinh ngẫu nhiên ra file input <code>vmellip.inp</code>. Sau đó, ta lần lượt chạy hai chương trình ở trên: <code>system(&quot;vmellip.exe&quot;)</code> và <code>system(&quot;vmellip_trau.exe&quot;)</code> (lời giải 2 đặt tên là <code>vmellip_trau</code>). Sau đó ta sử dụng lệnh <code>system(&quot;fc vmellip.out vmellip.ans&quot;)</code>, có nhiệm vụ so hai file text <code>vmellip.out</code> và <code>vmellip.ans</code> với nhau. Nếu hai file hoàn toàn khớp nhau, lệnh <code>system</code> sẽ trả về exit code là 0, còn không sẽ trả về exit code là 1.</p>
+<p>Chạy thử chương trình này, ta có thể sinh được một test sai như sau:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Text</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-plaintext"><code>1 5
+6 6
+3 1 1 8
+1 1 1 1
+6 1 1
+1 1 1 9
+2 1 1 8
+9 8
+</code></pre></div>
+</div>
+<p>Trong đó, lời giải 1 ra output là:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Text</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-plaintext"><code>1
+</code></pre></div>
+</div>
+<p>Lời giải 2 ra output là:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Text</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-plaintext"><code>0
+</code></pre></div>
+</div>
+<p>Giới hạn test (dòng 3) được đặt nhỏ, mục đích là để sinh ra test sai nhỏ dễ debug hơn. Sau khi code đã đúng, có thể tăng giới hạn lên để kiểm tra mạnh hơn.</p>
+<h1 id="lam-sao-de-viet-trinh-cham-mot-cach-hieu-qua">Làm sao để viết trình chấm một cách hiệu quả?</h1>
+<p>Qua ví dụ trên, bạn có thể cảm thấy khá ngại khi code trình so test khá dài, code có thể mất thời gian. Tuy nhiên, ta hoàn toàn có thể viết code so test thành một template để ứng dụng cho tất cả các bài! Với một template so test có sẵn, việc còn lại của ta chỉ là code phần sinh test và trình trâu, nếu như đã làm quen với trình chấm thì chỉ mất khoảng 10 phút để viết.</p>
+<p>Tác giả xin được chia sẻ với các bạn các template trình chấm do chính mình sử dụng.</p>
+<h2 id="template-danh-cho-c">Template dành cho C++:</h2>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">C++</span>
+    <button type="button" class="copy-btn" data-copy-target="code-3">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-3" class="hljs language-cpp"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Tên chương trình</span>
+<span class="hljs-type">const</span> string NAME = <span class="hljs-string">&quot;template&quot;</span>;
+<span class="hljs-comment">// Số test kiểm tra</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> NTEST = <span class="hljs-number">100</span>;
+
+<span class="hljs-function">mt19937_64 <span class="hljs-title">rd</span><span class="hljs-params">(chrono::steady_clock::now().time_since_epoch().count())</span></span>;
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> rand rd</span>
+
+<span class="hljs-comment">// Viết lại hàm random để sử dụng cho thuận tiện.</span>
+<span class="hljs-comment">// Hàm random này sinh ngẫu nhiên số trong phạm vi long long</span>
+<span class="hljs-comment">// Số sinh ra nằm trong [L;R].</span>
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">Rand</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> L, <span class="hljs-type">long</span> <span class="hljs-type">long</span> R)</span> </span>{
+    <span class="hljs-built_in">assert</span>(L &lt;= R);
+    <span class="hljs-keyword">return</span> L + <span class="hljs-built_in">rd</span>() % (R - L + <span class="hljs-number">1</span>);
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-built_in">srand</span>(<span class="hljs-built_in">time</span>(<span class="hljs-literal">NULL</span>));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> iTest = <span class="hljs-number">1</span>; iTest &lt;= NTEST; iTest++) {
+        <span class="hljs-function">ofstream <span class="hljs-title">inp</span><span class="hljs-params">((NAME + <span class="hljs-string">&quot;.inp&quot;</span>).c_str())</span></span>;
+        <span class="hljs-comment">// Code phần sinh test ở đây</span>
+        inp.<span class="hljs-built_in">close</span>();
+        <span class="hljs-comment">// Nếu dùng Linux thì &quot;./&quot; + Tên chương trình</span>
+        <span class="hljs-built_in">system</span>((NAME + <span class="hljs-string">&quot;.exe&quot;</span>).<span class="hljs-built_in">c_str</span>());
+        <span class="hljs-built_in">system</span>((NAME + <span class="hljs-string">&quot;_trau.exe&quot;</span>).<span class="hljs-built_in">c_str</span>());
+        <span class="hljs-comment">// Nếu dùng linux thì thay fc bằng diff</span>
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">system</span>((<span class="hljs-string">&quot;fc &quot;</span> + NAME + <span class="hljs-string">&quot;.out &quot;</span> + NAME + <span class="hljs-string">&quot;.ans&quot;</span>).<span class="hljs-built_in">c_str</span>()) != <span class="hljs-number">0</span>) {
+            cout &lt;&lt; <span class="hljs-string">&quot;Test &quot;</span> &lt;&lt; iTest &lt;&lt; <span class="hljs-string">&quot;: WRONG!\n&quot;</span>;
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        }
+        cout &lt;&lt; <span class="hljs-string">&quot;Test &quot;</span> &lt;&lt; iTest &lt;&lt; <span class="hljs-string">&quot;: CORRECT!\n&quot;</span>;
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre></div>
+</div>
+<h2 id="template-danh-cho-pascal">Template dành cho Pascal:</h2>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Pascal</span>
+    <button type="button" class="copy-btn" data-copy-target="code-4">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-4" class="hljs language-pascal"><code><span class="hljs-meta">{$mode objfpc}</span>
+<span class="hljs-comment">// Thư viện dos chứa lệnh exec</span>
+<span class="hljs-keyword">uses</span> dos;
+<span class="hljs-keyword">const</span>
+    <span class="hljs-comment">// Tên chương trình</span>
+    NAM = <span class="hljs-string">&#x27;template&#x27;</span>;
+    <span class="hljs-comment">// Số test kiểm tra</span>
+    NTEST = <span class="hljs-number">100</span>;
+<span class="hljs-keyword">var</span>
+    iTest: integer;
+
+<span class="hljs-keyword">begin</span>
+    <span class="hljs-keyword">for</span> iTest := <span class="hljs-number">1</span> <span class="hljs-keyword">to</span> NTEST <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">begin</span>
+        <span class="hljs-comment">// Pascal không gặp vấn đề với randomize, vì vậy ta có thể tách trình sinh test riêng ra.</span>
+        Exec(NAM + <span class="hljs-string">&#x27;_sinhtest.exe&#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span>);
+        Exec(NAM + <span class="hljs-string">&#x27;.exe&#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span>);
+        Exec(NAM + <span class="hljs-string">&#x27;_trau.exe&#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span>);
+	    Exec(<span class="hljs-string">&#x27;fc&#x27;</span>, NAM + <span class="hljs-string">&#x27;.out &#x27;</span> + NAM + <span class="hljs-string">&#x27;.ans&#x27;</span>);
+        <span class="hljs-keyword">if</span> DosExitCode &lt;&gt; <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+        <span class="hljs-keyword">begin</span>
+            writeln(<span class="hljs-string">&#x27;Test &#x27;</span>, iTest, <span class="hljs-string">&#x27;: WRONG!&#x27;</span>);
+            <span class="hljs-keyword">exit</span>;
+        <span class="hljs-keyword">end</span>;
+        writeln(<span class="hljs-string">&#x27;Test &#x27;</span>, iTest, <span class="hljs-string">&#x27;: CORRECT!&#x27;</span>);
+    <span class="hljs-keyword">end</span>;
+<span class="hljs-keyword">end</span>.
+</code></pre></div>
+</div>
+<h2 id="template-dung-shell-script">Template dùng Shell script</h2>
+<p>Giả sử bạn có 2 code khác nhau, đã dịch ra 2 file executable là <code>prog1</code> và <code>prog2</code>. Bạn viết thêm 1 trình sinh test và dịch ra file <code>gen</code>, <code>gen</code> nhận 1 argument là randomized seed (VD với C++ bạn dùng <code>srand(atoi(argv[1]))</code>):</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Shell</span>
+    <button type="button" class="copy-btn" data-copy-target="code-5">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-5" class="hljs language-bash"><code><span class="hljs-comment"># Sinh 100 test</span>
+<span class="hljs-keyword">for</span>((i=<span class="hljs-number">1</span>;i&lt;=<span class="hljs-number">100</span>;i++)); <span class="hljs-keyword">do</span>
+  <span class="hljs-comment"># Sinh input với seed $i và lưu vào in_tmp</span>
+  ./gen <span class="hljs-variable">$i</span> &gt; in_tmp
+  <span class="hljs-comment"># So sánh output của 2 code, nếu output khác nhau thì dừng lại.</span>
+  <span class="hljs-comment"># Khi đó ta có file in_tmp chính là input mà 2 code chạy ra kết quả khác nhau.</span>
+  diff &lt;(./prog1 &lt; in_tmp) &lt;(./prog2 &lt; in_tmp) || <span class="hljs-built_in">break</span>
+<span class="hljs-keyword">done</span>
+</code></pre></div>
+</div>
+<h1 id="luyen-tap-viet-trinh-cham">Luyện tập viết trình chấm</h1>
+<p>Để viết trình chấm thành thạo, hãy thử viết trình chấm với tất cả các bài mà bạn luyện tập, cho đến khi không còn ngại viết trình chấm nữa thì lúc đó bạn sẽ thành công. Hãy đặt ra mục tiêu là một sub AC với tất cả các bài mình làm với sự hỗ trợ của trình chấm. Một khi đã thành thạo tuyệt kĩ này, bạn sẽ dễ dàng chinh phục những kì thi chấm offline và không bao giờ phải lo lắng làm sai nữa.</p>
+
+  </article>
+</body>
+</html>

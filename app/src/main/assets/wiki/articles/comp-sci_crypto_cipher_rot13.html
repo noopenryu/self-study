@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>ROT13</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="rot13">ROT13</h1>
+<p>ROT13 (&quot;rotate by 13 places&quot;) là một loại mã hóa thay thế chữ cái, bằng cách thay mỗi chữ cái bằng chữ thứ 13 sau nó trong bảng chữ cái. Đây là một trường hợp đặc biệt của Caesar Cipher, được phát minh từ thời Rome cổ.</p>
+<p>Bởi vì bảng chữ cái Latin có 26 chữ cái, ROT13 là <em>inverse</em> của các chữ cái. Để giải mã, ta làm điều tương tự. Đây <strong>không</strong> phải là một thuật toán mã hóa tốt nhưng cũng đủ để mã hóa một bức thư ngắn.</p>
+<p>##Cách sử dụng</p>
+<p>Để sử dụng ROT13, ta chỉ cần thay chữ cái này bằng chữ cái thứ 13 sau nó trong bảng chữ cái. Để giải mã, chúng ta cũng thay bằng chữ cái thứ 13 sau nó là trở lại được về chữ ban đầu</p>
+<p><img decoding="async" loading="lazy" src="/assets/wiki/media/uploads/comp-sci/crypto/cipher/rot13/320px-rot13_table_with_example.svg.svg" alt="Alt"></p>
+<p>Hay nói cách khác:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-0">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-0" class="hljs language-plaintext"><code>ROT13(ROT13(x)) = x
+</code></pre></div>
+</div>
+<p>Ví dụ:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-1">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-1" class="hljs language-plaintext"><code>The Quick Brown Fox Jumps Over The Lazy Dog
+Gur Dhvpx Oebja Sbk Whzcf Bire Gur Ynml Qbt
+</code></pre></div>
+</div>
+<p>##Các biến thể</p>
+<p>ROT5 cũng được sử dụng y hệt như ROT13 trong bảng chữ số (0 đến 9).
+Ngoài ra ROT13 và ROT5 còn được sử dụng trong cùng một văn bản.
+Mở rộng ROT13, ta còn có ROT47. ROT47 áp dụng đối với chữ cái trong bảng mã ASCII. Ví dụ:</p>
+<div class="code-block">
+  <div class="code-header">
+    <span class="code-lang">Code</span>
+    <button type="button" class="copy-btn" data-copy-target="code-2">Sao chép</button>
+  </div>
+  <div class="code-scroll"><pre id="code-2" class="hljs language-plaintext"><code>The Quick Brown Fox Jumps Over The Lazy Dog.
+%96 &quot;F:4&lt; qC@H? u@I yF&gt;AD ~G6C %96 {2KJ s@8]
+</code></pre></div>
+</div>
+
+  </article>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
+  <title>Suffix Automaton</title>
+  <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
+  <script defer src="/assets/wiki/reader/reader.js"></script>
+</head>
+<body>
+  <article class="vnoi-article">
+<h1 id="suffix-automaton">Suffix Automaton</h1>
+<p>Bài viết vẫn chưa hoàn thiện, mong bạn đọc thông cảm. Để tham khảo thêm, bạn đọc có thể tham khảo bài viết tiếng anh tại <a class="external-link" data-external="true" href="https://cp-algorithms.com/string/suffix-automaton.html">CP-Algorihtms</a>.</p>
+<p><strong>Tác giả</strong>: Cao Xuân Hưng</p>
+<h1 id="gioi-thieu">Giới thiệu</h1>
+<h1 id="dinh-nghia">Định nghĩa</h1>
+<ul>
+<li>
+<p><strong>Suffix automaton</strong> của một chuỗi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> là đồ thị liên thông có hướng không chu trình (DAG) trong đó mỗi nút là một trạng thái của chuỗi và mỗi cạnh nối là một bước chuyển trạng thái được đánh dấu bằng một kí tự trong <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span>.</p>
+</li>
+<li>
+<p>Đồ thị gồm một nút gốc (<strong>initial state</strong>) được đánh dấu i. Từ nút gốc, ta có thể đi đến tất cả các nút trong đồ thị.</p>
+</li>
+<li>
+<p>Một số nút kết thúc (<strong>terminal state</strong>) được đánh dấu (*) với ý nghĩa nếu ta đi từ nút gốc đến một nút kết thúc bất kì, ta sẽ nhận được một hậu tố (suffix) của S.</p>
+</li>
+<li>
+<p>Dưới đây là một ví dụ về suffix automaton của chuỗi &quot;acbcbc&quot;.</p>
+</li>
+</ul>
+<h1 id="bai-tap-ap-dung">Bài tập áp dụng</h1>
+<ul>
+<li><a class="external-link" data-external="true" href="http://codeforces.com/problemset/problem/128/B">CF Round 94 - B</a></li>
+</ul>
+<h1 id="tai-lieu-tham-khao">Tài liệu tham khảo</h1>
+<ul>
+<li><a class="external-link" data-external="true" href="https://saisumit.wordpress.com/2016/01/26/suffix-automaton/">Saisumit - Suffix Automaton</a></li>
+<li><a class="external-link" data-external="true" href="http://codeforces.com/blog/entry/20861">A short guide to suffix automata</a></li>
+</ul>
+
+  </article>
+</body>
+</html>
