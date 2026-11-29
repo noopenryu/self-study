@@ -894,6 +894,57 @@ function createMarkdownRenderer(codeCounterRef) {
     },
   });
 
+  // Math interactive visualization: :::visual <id> | <Title>
+  md.use(markdownItContainer, 'visual', {
+    validate(params) {
+      return /^visual\s+\S+/i.test(params.trim());
+    },
+    render(tokens, idx) {
+      if (tokens[idx].nesting === 1) {
+        const infoRaw = tokens[idx].info.trim().replace(/^visual\s*/i, '');
+        const [idPart, titlePart] = infoRaw.split('|').map((s) => s.trim());
+        const id = (idPart || '').replace(/[^a-z0-9-]/gi, '');
+        codeCounterRef.visuals = codeCounterRef.visuals || [];
+        codeCounterRef.visuals.push(id);
+        const titleHtml = titlePart ? md.renderInline(titlePart) : 'Trực quan hóa tương tác';
+        return (
+          `<section class="math-visual" data-visual-id="${id}">\n` +
+          `  <div class="math-visual-header"><span class="card-kicker">Trực quan hóa tương tác</span>` +
+          `<div class="math-visual-title">${titleHtml}</div></div>\n` +
+          `  <div class="mv-stage"></div>\n  <div class="mv-controls"></div>\n  <div class="mv-desc-wrap">\n`
+        );
+      }
+      return '  </div>\n</section>\n';
+    },
+  });
+
+  // Math example diagram: :::diagram <id> | <Caption>  (inlines content/math/diagrams/<id>.svg)
+  md.use(markdownItContainer, 'diagram', {
+    validate(params) {
+      return /^diagram\s+\S+/i.test(params.trim());
+    },
+    render(tokens, idx) {
+      if (tokens[idx].nesting === 1) {
+        const infoRaw = tokens[idx].info.trim().replace(/^diagram\s*/i, '');
+        const [idPart, capPart] = infoRaw.split('|').map((s) => s.trim());
+        const id = (idPart || '').replace(/[^a-z0-9-]/gi, '');
+        const svgPath = path.join(CONTENT_DIR, 'math/diagrams', `${id}.svg`);
+        let svg = '';
+        if (fs.existsSync(svgPath)) {
+          svg = fs.readFileSync(svgPath, 'utf8').replace(/<\?xml[^>]*\?>/g, '').trim();
+          codeCounterRef.diagrams = (codeCounterRef.diagrams || 0) + 1;
+        } else {
+          codeCounterRef.missingDiagrams = codeCounterRef.missingDiagrams || [];
+          codeCounterRef.missingDiagrams.push(id);
+          svg = `<div class="math-error">Thiếu sơ đồ ${id}</div>`;
+        }
+        const capHtml = capPart ? md.renderInline(capPart) : '';
+        return `<figure class="math-diagram" data-diagram-id="${id}">\n${svg}\n<figcaption>${capHtml}</figcaption>\n</figure>\n<div class="mv-diagram-end">\n`;
+      }
+      return '</div>\n';
+    },
+  });
+
   // Transform Wiki.js trailing blockquote classes {.is-info} etc. and > [!NOTE] alerts
   md.core.ruler.after('block', 'vnoi_blockquote_callouts', (state) => {
     const tokens = state.tokens;
@@ -1110,6 +1161,7 @@ function postProcessHtml(html, mathItems, slug, resolveWikiLink, mediaMap, stats
 
   // 5. Extract plain text & summary before KaTeX HTML injection (with readable rawTex)
   const readableForSearch = result
+    .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
     .replace(/VNOIRENDEREDCODE(\d+)END/g, ' ')
     .replace(/VNOIMATH(?:BLOCK|INLINE)(\d+)END/g, (_, idx) => ` ${mathItems[Number(idx)].rawTex} `);
 
@@ -1321,7 +1373,13 @@ function buildStoryHeroHtml({ title, subtitle, level, era, mathematician, subjec
     `</header>\n`;
 }
 
-function buildHtmlDocument(title, bodyHtml) {
+function buildHtmlDocument(title, bodyHtml, vizInfo = {}) {
+  const usesViz = (vizInfo.visuals && vizInfo.visuals.length > 0) || vizInfo.diagrams > 0;
+  const vizCss = usesViz ? `\n  <link rel="stylesheet" href="/assets/wiki/reader/math-visuals.css">` : '';
+  const vizJs = vizInfo.visuals && vizInfo.visuals.length > 0
+    ? `\n  <script defer src="/assets/wiki/reader/math-visuals-core.js"></script>` +
+      `\n  <script defer src="/assets/wiki/reader/math-visuals-${vizInfo.pack}.js"></script>`
+    : '';
   return `<!DOCTYPE html>
 <html lang="vi" data-theme="light">
 <head>
@@ -1332,8 +1390,8 @@ function buildHtmlDocument(title, bodyHtml) {
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11161f">
   <title>${escapeHtml(title)}</title>
   <link rel="stylesheet" href="/assets/wiki/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">
-  <script defer src="/assets/wiki/reader/reader.js"></script>
+  <link rel="stylesheet" href="/assets/wiki/reader/reader.css">${vizCss}
+  <script defer src="/assets/wiki/reader/reader.js"></script>${vizJs}
 </head>
 <body>
   <article class="vnoi-article">
@@ -1632,7 +1690,9 @@ function main() {
     }
 
     // Render pipeline
-    const codeCounterRef = { count: 0 };
+    const codeCounterRef = { count: 0, visuals: [], diagrams: 0, missingDiagrams: [] };
+    const packMatch = slug.match(/^math\/(thcs|thpt|university)\//);
+    const vizPack = packMatch ? (packMatch[1] === 'university' ? 'uni' : packMatch[1]) : '';
     const md = createMarkdownRenderer(codeCounterRef);
     const { text: preprocessedMd, mathItems } = preprocessLatexAndProtectCode(bodyMd, stats);
     const renderedHtml = md.render(preprocessedMd);
@@ -1647,7 +1707,14 @@ function main() {
     );
 
     const safeFileName = toSafeArticleFilename(slug, usedFilenames);
-    const fullHtml = buildHtmlDocument(title, `${heroHtml}${finalBodyHtml}`);
+    for (const id of codeCounterRef.missingDiagrams) stats.missingMedia.push({ article: slug, src: `diagram:${id}` });
+    stats.visuals = (stats.visuals || 0) + codeCounterRef.visuals.length;
+    stats.diagrams = (stats.diagrams || 0) + codeCounterRef.diagrams;
+    const fullHtml = buildHtmlDocument(title, `${heroHtml}${finalBodyHtml}`, {
+      visuals: codeCounterRef.visuals,
+      diagrams: codeCounterRef.diagrams,
+      pack: vizPack,
+    });
     fs.writeFileSync(path.join(ARTICLES_OUT_DIR, `${safeFileName}.html`), fullHtml, 'utf8');
 
     const { summary, plainTextNormalized: basePlain, wordCount } = extractSummaryAndPlainText(
@@ -1698,7 +1765,7 @@ function main() {
   });
 
   const seed = {
-    seedVersion: 6,
+    seedVersion: 7,
     generatedAt: new Date().toISOString(),
     subjects,
     categories,
@@ -1725,6 +1792,8 @@ function main() {
   console.log(`Broken internal links    : ${stats.brokenLinks.length} (Math: ${mathBrokenLinks.length}, History: ${historyBrokenLinks.length})`);
   console.log(`Missing local media      : ${stats.missingMedia.length}`);
   console.log(`Pruned unreferenced media: ${prunedCount} files (${(prunedBytes / (1024 * 1024)).toFixed(2)} MB)`);
+  console.log(`Interactive visuals      : ${stats.visuals || 0}`);
+  console.log(`Inline example diagrams  : ${stats.diagrams || 0}`);
   console.log(`KaTeX errors             : ${stats.katexErrors}`);
   console.log(`KaTeX warnings           : ${stats.katexWarnings}`);
   console.log(`media/ size              : ${(mediaBytes / (1024 * 1024)).toFixed(2)} MB (${mediaBytes} bytes)`);
