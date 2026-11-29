@@ -47,6 +47,7 @@
       const themeName = String(style.theme);
       root.setAttribute('data-theme', themeName);
       syncThemeMeta(themeName);
+      window.dispatchEvent(new CustomEvent('selfstudy:themechange', { detail: { theme: themeName } }));
     }
     const fontSize = normalizeCssSize(style.fontSize);
     if (fontSize) {
@@ -167,7 +168,7 @@
     }
 
     if (
-      target.closest('a, button, summary, details, img, video, pre, .copy-btn')
+      target.closest('a, button, summary, details, img, video, pre, .copy-btn, .math-visual, .math-diagram, input, select, label, canvas, svg')
     ) {
       return;
     }

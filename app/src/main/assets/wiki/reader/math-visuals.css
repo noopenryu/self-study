@@ -1,0 +1,62 @@
+:root {
+  --viz-bg: #ffffff; --viz-panel: #f6f8fa; --viz-grid: #e3e8ee; --viz-axis: #5a6577; --viz-ink: #1a202c; --viz-muted: #5a6577;
+  --viz-primary: #1a66d9; --viz-secondary: #16a34a; --viz-tertiary: #d97706; --viz-danger: #dc2626;
+  --viz-fill-a: rgba(26,102,217,0.25); --viz-fill-b: rgba(22,163,74,0.25);
+}
+html[data-theme="sepia"] {
+  --viz-bg: #f4ecd8; --viz-panel: #ece2ca; --viz-grid: #d5c6a8; --viz-axis: #6e5c44; --viz-ink: #3b2e1e; --viz-muted: #6e5c44;
+  --viz-primary: #9a4f17; --viz-secondary: #1b7d52; --viz-tertiary: #b45309; --viz-danger: #b91c1c;
+  --viz-fill-a: rgba(154,79,23,0.25); --viz-fill-b: rgba(27,125,82,0.25);
+}
+html[data-theme="dark"] {
+  --viz-bg: #11161f; --viz-panel: #18202c; --viz-grid: #2b3648; --viz-axis: #98a6b8; --viz-ink: #e6edf3; --viz-muted: #98a6b8;
+  --viz-primary: #60a5fa; --viz-secondary: #4ade80; --viz-tertiary: #fbbf24; --viz-danger: #f87171;
+  --viz-fill-a: rgba(96,165,250,0.30); --viz-fill-b: rgba(74,222,128,0.28);
+}
+html[data-theme="amoled"] {
+  --viz-bg: #000000; --viz-panel: #0b0d11; --viz-grid: #222834; --viz-axis: #949ca8; --viz-ink: #ededf0; --viz-muted: #949ca8;
+  --viz-primary: #60a5fa; --viz-secondary: #4ade80; --viz-tertiary: #fbbf24; --viz-danger: #f87171;
+  --viz-fill-a: rgba(96,165,250,0.30); --viz-fill-b: rgba(74,222,128,0.28);
+}
+
+.math-visual, .math-diagram {
+  margin: 1.3em 0; border: 1px solid var(--border); border-radius: 14px; background: var(--viz-panel); overflow: hidden; position: relative;
+}
+.math-visual-header, .math-diagram-caption-head { padding: 11px 44px 6px 16px; color: var(--accent); }
+.math-visual-title { font-weight: 700; color: var(--text); font-size: 1.02em; }
+.mv-stage { padding: 4px 10px 0; }
+.mv-canvas { display: block; width: 100%; border-radius: 8px; background: var(--viz-bg); margin: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mv-controls { display: flex; flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px 4px; align-items: flex-end; }
+.mv-slider { display: flex; flex-direction: column; flex: 1 1 150px; min-width: 130px; font-size: 0.82em; color: var(--text-muted); }
+.mv-slider-top { display: flex; justify-content: space-between; margin-bottom: 2px; }
+.mv-slider-value { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.mv-slider input[type=range] { width: 100%; min-height: 32px; accent-color: var(--accent); touch-action: pan-y; }
+.mv-btn, .mv-seg-btn {
+  appearance: none; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 999px;
+  padding: 8px 14px; min-height: 40px; font: inherit; font-size: 0.86em; font-weight: 600; touch-action: manipulation;
+}
+.mv-btn:active, .mv-seg-btn:active { transform: scale(0.97); }
+.mv-btn-primary, .mv-seg-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.mv-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.mv-readout { padding: 6px 16px 12px; font-size: 0.88em; color: var(--text); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.mv-readout b { color: var(--accent); }
+.mv-expand {
+  position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 1rem; touch-action: manipulation; z-index: 2;
+}
+.math-visual.mv-fullscreen { position: fixed; inset: 0; z-index: 1000; margin: 0; border-radius: 0; overflow-y: auto; padding-top: var(--safe-top); background: var(--viz-panel); }
+
+.math-diagram { padding: 10px 12px 6px; }
+.math-diagram svg { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; background: var(--viz-bg); border-radius: 8px; }
+.math-diagram figcaption { padding: 8px 4px 6px; font-size: 0.86em; color: var(--text-muted); text-align: center; }
+.math-diagram .k-ink { fill: var(--viz-ink); } .math-diagram .s-ink { stroke: var(--viz-ink); }
+.math-diagram .k-muted { fill: var(--viz-muted); } .math-diagram .s-grid { stroke: var(--viz-grid); }
+.math-diagram .s-axis { stroke: var(--viz-axis); }
+.math-diagram .k-a { fill: var(--viz-primary); } .math-diagram .s-a { stroke: var(--viz-primary); }
+.math-diagram .k-b { fill: var(--viz-secondary); } .math-diagram .s-b { stroke: var(--viz-secondary); }
+.math-diagram .k-c { fill: var(--viz-tertiary); } .math-diagram .s-c { stroke: var(--viz-tertiary); }
+.math-diagram .k-d { fill: var(--viz-danger); } .math-diagram .s-d { stroke: var(--viz-danger); }
+.math-diagram .f-a { fill: var(--viz-fill-a); } .math-diagram .f-b { fill: var(--viz-fill-b); }
+.math-diagram .nofill { fill: none; }
+.math-diagram text { font-family: -apple-system, Roboto, sans-serif; font-size: 13px; fill: var(--viz-ink); }
+@media (prefers-reduced-motion: reduce) { .mv-btn:active { transform: none; } }
