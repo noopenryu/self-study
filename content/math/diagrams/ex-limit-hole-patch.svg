@@ -1,0 +1,18 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị có lỗ hổng tại x = 2 được vá bằng k = 4">
+<title>Đồ thị có lỗ hổng tại x = 2 được vá bằng k = 4</title>
+<text x="280" y="26" text-anchor="middle" class="k-ink" font-size="14">Vá lỗ hổng: f(x) = (x² − 4)/(x − 2) = x + 2 khi x ≠ 2</text>
+<line x1="70" y1="270" x2="520" y2="270" class="s-axis" stroke-width="1.5"/>
+<line x1="70" y1="270" x2="70" y2="60" class="s-axis" stroke-width="1.5"/>
+<line x1="70" y1="194" x2="460" y2="-53" class="s-a" stroke-width="3"/>
+<line x1="190" y1="118" x2="70" y2="118" class="s-ink" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="190" y1="118" x2="190" y2="270" class="s-ink" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="190" cy="118" r="6" class="nofill s-ink" stroke-width="2"/>
+<circle cx="190" cy="232" r="5" class="k-d"/>
+<line x1="190" y1="226" x2="190" y2="126" class="s-d" stroke-width="1.5" stroke-dasharray="2 3"/>
+<text x="64" y="122" text-anchor="end" class="k-ink" font-size="13">4</text>
+<text x="190" y="288" text-anchor="middle" class="k-ink" font-size="13">2</text>
+<text x="204" y="236" text-anchor="start" class="k-d" font-size="12">k bất kỳ: hố còn đó</text>
+<text x="182" y="106" text-anchor="end" class="k-ink" font-size="13">lỗ hổng (2; 4)</text>
+<text x="262" y="224" text-anchor="start" class="k-b" font-size="13">Đặt k = 4 → vá kín: lim = f(2) = 4</text>
+<text x="262" y="248" text-anchor="start" class="k-muted" font-size="12">(2 + h) + 2 → 4 khi h → 0</text>
+</svg>

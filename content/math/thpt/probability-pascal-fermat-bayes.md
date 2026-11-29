@@ -42,6 +42,10 @@ Rất nhiều người thấy xác suất khó vì hay nhầm lẫn hai chiều 
 - **Xác suất xuôi (Pascal & Fermat):** Bạn biết trước quy luật của đồng xu hoặc súc sắc (ví dụ: đồng xu cân đối), và bạn dự đoán khả năng xuất hiện mặt ngửa ở các lần tung sắp tới.
 - **Xác suất ngược (Thomas Bayes):** Bạn *không biết chắc* chuyện gì đang xảy ra bên trong (ví dụ: bệnh nhân có thực sự mắc bệnh không, hay email kia có phải thư rác không), nhưng bạn quan sát thấy một **dấu hiệu bên ngoài** (xét nghiệm dương tính, hoặc email chứa chữ "trúng thưởng"). Câu hỏi đặt ra là: *Dấu hiệu mới này làm thay đổi niềm tin ban đầu của ta mạnh đến mức nào?*
 
+:::visual bayes-population-grid | Lưới 1000 người và Định lý Bayes
+Kéo các thanh trượt tỉ lệ mắc bệnh, độ nhạy, độ đặc hiệu để so sánh dương tính thật với dương tính giả.
+:::
+
 Bí mật của **Định lý Bayes** là một nguyên tắc sinh tồn cực kỳ thông minh: **Đừng bao giờ đánh giá bằng chứng mới mà quên mất tỉ lệ nền ban đầu (Base Rate)!**
 
 Hãy tưởng tượng bạn nhìn thấy một người đội mũ bảo hiểm và mặc áo phản quang. Khả năng người đó là công nhân xây dựng khá cao, nhưng nếu bạn đang đứng ngay trong một giải đua xe đạp chuyên nghiệp, tỉ lệ nền nói với bạn rằng họ nhiều khả năng là vận động viên hơn! Định lý Bayes biến trực giác "cân nhắc cả tỉ lệ nền lẫn bằng chứng mới" thành một công thức tính toán chính xác đến từng phần trăm.
@@ -88,6 +92,9 @@ Bạn đi khám ngẫu nhiên và nhận kết quả **Dương tính**. Nhiều 
    $$P(\text{Bệnh} \mid +) = \frac{P(+ \mid \text{Bệnh}) \cdot P(\text{Bệnh})}{P(+)} = \frac{0{,}0099}{0{,}0594} = \frac{1}{6} \approx 16{,}67\%$$
 
 Kết quả gây choáng váng: dù máy chính xác $99\%$, khả năng thực sự bạn mắc bệnh mới chỉ là **$16{,}67\%$**! Lý do là vì số người khỏe mạnh đông gấp $99$ lần số người bệnh, nên $5\%$ sai số trên đám đông khổng lồ ấy tạo ra số ca dương tính giả nhiều gấp $5$ lần số ca bệnh thật. Đó là lý do bác sĩ luôn yêu cầu xét nghiệm lần hai trước khi kết luận!
+:::
+
+:::diagram ex-bayes-tree | Cây Bayes: chỉ khoảng 16,67% dương tính là thật bệnh
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

@@ -40,6 +40,10 @@ Hơn hai nghìn năm trước, trên hòn đảo Rhodes đầy nắng ở Địa
 
 Nhiều học sinh khi mới học lượng giác thường bị ngợp bởi hàng chục công thức $\sin, \cos, \tan$ rời rạc. Thực chất, toàn bộ lượng giác đều bắt nguồn từ một hình ảnh duy nhất cực kỳ sống động: **một điểm chạy vòng quanh chiếc bánh xe có bán kính bằng $1$** (gọi là *đường tròn đơn vị* — Unit Circle).
 
+:::visual unit-circle-wave | Đường tròn đơn vị mở ra thành sóng
+Kéo điểm trên đường tròn hoặc bấm chạy để xem độ cao $\sin\theta$ và độ lệch $\cos\theta$ được trải thành sóng.
+:::
+
 Hãy tưởng tượng bạn gắn một chiếc đèn LED lên vành một bánh xe đu quay khổng lồ có tâm ở gốc tọa độ $(0, 0)$ và bán kính $R = 1$. Khi bánh xe quay một góc $\theta$ tính từ trục ngang bên phải (ngược chiều kim đồng hồ):
 - **$\cos(\theta)$** đơn giản là **độ lệch sang ngang** (tọa độ $x$ — cái bóng của đèn LED chiếu thẳng xuống mặt đất).
 - **$\sin(\theta)$** đơn giản là **độ cao thẳng đứng** (tọa độ $y$ — vị trí cao thấp của đèn LED so với mặt đất).
@@ -87,6 +91,9 @@ Giả sử các kỹ sư muốn đo chiều rộng hoặc khoảng cách giữa 
    $$c = \sqrt{18900} = 30\sqrt{21} \approx 137{,}48\text{ m}$$
 
 Chỉ bằng thước ngắm góc và công thức của các nhà thiên văn cổ đại, kỹ sư đã đo được chính xác khoảng cách qua hẻm núi mà không phải giăng thước dây qua vực thẳm!
+:::
+
+:::diagram ex-trig-canyon | Đo khoảng cách qua hẻm núi bằng Định lý Cosin
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

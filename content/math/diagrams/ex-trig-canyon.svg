@@ -1,0 +1,18 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tam giác đo khoảng cách qua hẻm núi">
+<title>Tam giác đo khoảng cách qua hẻm núi</title>
+<text x="280" y="26" text-anchor="middle" class="k-ink" font-size="15">Định lý Cosin: c² = a² + b² − 2ab·cos C</text>
+<polygon points="80,270 320,270 176,103.723" class="f-a s-a" stroke-width="2"/>
+<path d="M 110 270 A 30 30 0 0 0 95.0 244.0" class="nofill s-ink" stroke-width="1.5"/>
+<text x="125" y="258" text-anchor="start" class="k-ink" font-size="13">60°</text>
+<text x="72" y="288" text-anchor="start" class="k-ink" font-size="13">C(trạm đo)</text>
+<text x="320" y="288" text-anchor="middle" class="k-ink" font-size="13">B</text>
+<text x="168" y="97.7231" text-anchor="end" class="k-ink" font-size="13">A</text>
+<text x="200" y="292" text-anchor="middle" class="k-ink" font-size="13">a = 150 m</text>
+<text x="110" y="160" text-anchor="end" class="k-ink" font-size="13">b = 120 m</text>
+<text x="262" y="150" text-anchor="start" class="k-ink" font-size="15">c = ?</text>
+<text x="300" y="200" text-anchor="start" class="k-ink" font-size="13"></text>
+<text x="340" y="110" text-anchor="start" class="k-ink" font-size="13">c² = 22500 + 14400 − 18000</text>
+<text x="340" y="134" text-anchor="start" class="k-ink" font-size="13">c² = 18900</text>
+<text x="340" y="158" text-anchor="start" class="k-b" font-size="13">c = 30√21 ≈ 137,48 m</text>
+<text x="340" y="200" text-anchor="start" class="k-muted" font-size="12">(hẻm núi nằm giữa A và B)</text>
+</svg>

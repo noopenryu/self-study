@@ -40,6 +40,10 @@ Nhưng Newton vốn kín tiếng và giữ bản thảo trong ngăn kéo suốt 
 
 Trước thế kỷ XVII, toán học giống như một **bức ảnh chụp tĩnh**: bạn có thể đo diện tích hình chữ nhật, độ dốc của một đường thẳng cố định hay vận tốc trung bình của một chiếc xe chạy $100\text{ km}$ trong $2$ giờ. Nhưng ngay khi bạn nhìn vào đồng hồ công-tơ-mét trên xe máy tại *một tích tắc cụ thể*, chiếc kim đang chỉ $47\text{ km/h}$ dù tại đúng tích tắc đó thời gian trôi qua bằng $0$ và quãng đường đi thêm cũng bằng $0$! Làm sao chia $0$ cho $0$ để ra được con số $47$?
 
+:::visual secant-to-tangent-ftc | Từ cát tuyến đến tiếp tuyến và Định lý Cơ bản
+Chuyển giữa hai tab, kéo $h \to 0$ để cát tuyến thành tiếp tuyến, rồi quét diện tích để thấy $A'(x)=f(x)$.
+:::
+
 Giải tích giải quyết nghịch lý này bằng hai ý tưởng đối xứng như hai mặt của một đồng xu:
 1. **Đạo hàm (Derivative) — Phóng đại vô cực:** Nếu bạn phóng to một đường cong bất kỳ dưới kính hiển vi có độ phóng đại càng lúc càng lớn, đoạn cong cực nhỏ đó sẽ duỗi thẳng dần thành một đoạn thẳng! Đạo hàm tại điểm $x$ chính là **độ dốc (hệ số góc) của tiếp tuyến** tại điểm đó — đo **tốc độ thay đổi tức thời**. Trên xe máy, đạo hàm của quãng đường theo thời gian chính là số chỉ trên công-tơ-mét.
 2. **Tích phân (Integral) — Ghép mảnh vô hạn:** Ngược lại, nếu bạn chỉ biết vận tốc thay đổi liên tục trên công-tơ-mét ở mỗi giây, làm sao biết tổng quãng đường xe đã đi? Hãy chia khoảng thời gian thành hàng triệu lát cắt siêu mỏng rộng $dt$. Trong mỗi lát cắt bé xíu ấy, vận tốc gần như không đổi, nên quãng đường đi được là diện tích một hình chữ nhật siêu mảnh $v(t) \cdot dt$. Cộng tất cả các mảnh chữ nhật mảnh mai ấy lại (ký hiệu $\int$ là chữ S cách điệu của *Summa* — tổng), bạn thu được **tổng diện tích tích lũy**.
@@ -83,6 +87,9 @@ Một quả táo rơi tự do có quãng đường tính theo mét sau $t$ giây
 Từ hàm vận tốc $v(t) = 10t$, muốn biết quả táo rơi được bao nhiêu mét từ giây $t = 0$ đến $t = 3$, ta dùng nguyên hàm $F(t) = 5t^2$ (vì $F'(t) = 10t$):
 $$\int_0^3 10t\,dt = F(3) - F(0) = 5(3^2) - 5(0^2) = 45\text{ m}$$
 Đạo hàm biến $5t^2$ thành $10t$, còn tích phân trả $10t$ về đúng $45\text{ m}$ quãng đường rơi!
+:::
+
+:::diagram ex-calculus-apple | Táo rơi: vận tốc 30 m/s và quãng đường 45 m
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng
