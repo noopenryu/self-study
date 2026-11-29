@@ -1,0 +1,10 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+<circle class="f-a s-ink" cx="120" cy="150" r="80" stroke-width="2"/><line class="s-ink" x1="120" y1="150" x2="200" y2="150" stroke-width="1.5"/><circle class="f-b s-ink" cx="380" cy="150" r="120" stroke-width="2"/><line class="s-ink" x1="380" y1="150" x2="500" y2="150" stroke-width="1.5"/>
+<text x="160" y="146" class="k-ink" text-anchor="middle">r = 10</text>
+<text x="440" y="146" class="k-ink" text-anchor="middle">r = 15</text>
+<text x="120" y="258" text-anchor="middle">Cỡ vừa (d = 20 cm)</text>
+<text x="120" y="278" text-anchor="middle" class="k-a">C ≈ 62,8 cm · S ≈ 314 cm²</text>
+<text x="380" y="298" text-anchor="middle">Cỡ lớn (d = 30 cm)</text>
+<text x="380" y="316" text-anchor="middle" class="k-b" style="font-size:12px">C ≈ 94,2 cm · S ≈ 706,5 cm²</text>
+<text x="280" y="24" text-anchor="middle" class="k-c">S₂ / S₁ = 1,5² = 2,25 lần (giá chỉ gấp 2)</text>
+</svg>

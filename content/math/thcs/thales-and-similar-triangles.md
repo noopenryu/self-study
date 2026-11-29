@@ -46,6 +46,10 @@ Trong toán học, hai hình có **hình dáng giống hệt nhau** (các góc t
 1. Các phần đoạn thẳng bị chia trên hai cạnh bên có tỷ lệ y hệt nhau (ví dụ nếu $MN$ cắt ở vị trí $1/3$ từ đỉnh xuống, thì cả $AM/AB$ lẫn $AN/AC$ đều bằng $1/3$).
 2. Nếu tam giác bị thu nhỏ bao nhiêu lần theo chiều dọc cạnh bên, thì cạnh đáy $MN$ cũng bị thu nhỏ bấy nhiêu lần so với đáy $BC$.
 
+:::visual thales-sun-shadow | Bóng nắng và Kim tự tháp
+Kéo thanh trượt góc mặt trời để thấy bóng cây gậy và bóng Kim tự tháp đổi theo, nhưng tỉ số $H/h = S/s$ luôn giữ nguyên.
+:::
+
 :::theorem Định lý Thales & Tam giác đồng dạng (Thales's Theorem & Similar Triangles)
 **1. Định lý Thales (Intercept Theorem):**
 Nếu một đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại, thì nó định ra trên hai cạnh đó những đoạn thẳng tương ứng tỷ lệ. Cụ thể, trong $\triangle ABC$ với $M \in AB$, $N \in AC$ và $MN \parallel BC$:
@@ -88,6 +92,9 @@ AC &= 18 \times \frac{3}{2} = 27\text{ m}
 \end{aligned}$$
 
 Vậy khúc sông rộng $27\text{ m}$ — một phép đo chính xác mà không cần bất kỳ ai phải lội xuống nước!
+:::
+
+:::diagram ex-thales-river | Đo bề rộng sông: $AM=12$ m, $MB=8$ m, $BD=18$ m nên $AC=27$ m.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

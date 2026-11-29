@@ -1,0 +1,20 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+<rect class="f-a" x="40" y="92" width="480" height="108"/>
+<text x="460" y="150" text-anchor="end" class="k-muted">Sông</text>
+<line class="s-ink" x1="40" y1="200" x2="520" y2="200" stroke-width="2"/>
+<line class="s-ink" x1="40" y1="92" x2="520" y2="92" stroke-width="2"/>
+<line class="s-b" x1="80" y1="200" x2="80" y2="92" stroke-width="3"/>
+<line class="s-ink" x1="80" y1="200" x2="360" y2="200" stroke-width="2"/>
+<line class="s-b" x1="360" y1="200" x2="360" y2="272" stroke-width="3"/>
+<line class="s-c" x1="80" y1="92" x2="360" y2="272" stroke-width="2.5" stroke-dasharray="7 4"/>
+<circle class="k-ink" cx="80" cy="200" r="4"/><circle class="k-ink" cx="360" cy="200" r="4"/>
+<circle class="k-d" cx="248" cy="200" r="5"/><circle class="k-ink" cx="80" cy="92" r="4"/><circle class="k-ink" cx="360" cy="272" r="4"/>
+<text x="66" y="216" text-anchor="end">A</text><text x="248" y="190" text-anchor="middle" class="k-d">M</text><text x="374" y="196">B</text>
+<text x="66" y="88" text-anchor="end">C (gốc cây)</text><text x="372" y="280">D</text>
+<text x="164" y="220" text-anchor="middle">AM = 12 m</text><text x="304" y="220" text-anchor="middle">MB = 8 m</text>
+<text x="372" y="240">BD = 18 m</text>
+<text x="66" y="150" text-anchor="end" class="k-b">AC = ?</text>
+<text x="400" y="110" class="k-ink">△MAC ∼ △MBD (g.g)</text>
+<text x="400" y="132" class="k-ink">AC / BD = AM / MB</text>
+<text x="400" y="154" class="k-c">AC = 18 · 12 / 8 = 27 m</text>
+</svg>

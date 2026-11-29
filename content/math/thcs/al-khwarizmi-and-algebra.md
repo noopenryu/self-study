@@ -52,6 +52,10 @@ $$(x + 5)^2 = 39 + 25 = 64$$
 
 Bình phương một cạnh dương bằng $64$, suy ra ngay cạnh hình vuông lớn $x + 5 = 8$, tức $x = 3$! (Trong đại số hiện đại có xét số âm, $(x+5)$ còn có thể bằng $-8$, cho thêm nghiệm $x = -13$). Phương pháp thiên tài này mang tên **hoàn thành bình phương** (*completing the square*), và chỉ cần làm đúng y hệt các bước đó với hệ số tổng quát $a, b, c$, công thức nghiệm huyền thoại sẽ tự động rơi ra!
 
+:::visual completing-the-square | Hoàn thiện hình vuông
+Kéo thanh trượt hệ số để xem phần khuyết của hình vuông được bù lại, và các nghiệm xuất hiện trên parabol.
+:::
+
 :::theorem Phương trình bậc hai & Công thức nghiệm (Quadratic Formula)
 Một phương trình bậc hai một ẩn có dạng chuẩn:
 
@@ -103,6 +107,9 @@ x_2 &= \frac{-(-14) - 4}{2 \cdot 1} = \frac{10}{2} = 5
 
 **Bước 4: Kết luận.**
 Nếu chọn chiều rộng là $5\text{ m}$ thì chiều dài là $14 - 5 = 9\text{ m}$ (nghiệm $x = 9$ ứng với vai trò hoán đổi chiều dài). Vậy mảnh vườn có kích thước **$5\text{ m} \times 9\text{ m}$**.
+:::
+
+:::diagram ex-quadratic-garden | Vườn hoa: x² − 14x + 45 = 0 có Δ = 16, nghiệm x = 5 và x = 9.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng
