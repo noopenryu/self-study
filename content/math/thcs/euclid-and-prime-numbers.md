@@ -50,6 +50,10 @@ $$N = (2 \times 3 \times 5) + 1 = 31$$
 
 Số $31$ vừa tạo ra có chia hết cho $2$ không? Không, nó dư $1$! Có chia hết cho $3$ hay $5$ không? Cũng không, đều dư $1$! Vậy số $N$ này chắc chắn có chứa ít nhất một ước nguyên tố hoàn toàn mới chưa từng nằm trong danh sách cũ (trong trường hợp này, chính $31$ là số nguyên tố mới). Dù danh sách ban đầu của bạn có dài hàng tỷ số, phép nhân tất cả lại rồi $+1$ luôn tạo ra một số từ chối chia hết cho mọi số trong danh sách. Vì vậy, **không bao giờ tồn tại một danh sách hữu hạn chứa hết mọi số nguyên tố!**
 
+:::visual eratosthenes-sieve | Sàng Eratosthenes
+Bấm "Bước tiếp" hoặc "Chạy" để xem từng bội số bị gạch; để ý sàng dừng khi vượt quá $\sqrt{N}$.
+:::
+
 :::theorem Vô hạn số nguyên tố & Định lý cơ bản của Số học
 **1. Định lý Euclid (Euclid's Theorem):**
 Tập hợp các số nguyên tố là **vô hạn**.
@@ -94,6 +98,9 @@ Theo quy tắc kiểm tra nhanh, ta chỉ cần thử chia $97$ cho các số ng
 - $97 = 7 \times 13 + 6$ $\implies$ không chia hết cho $7$.
 
 Không có ước nguyên tố nào $\le \sqrt{97}$, vậy **$97$ là số nguyên tố**.
+:::
+
+:::diagram ex-prime-sieve-97 | Kiểm tra 97: √97 ≈ 9,85, chỉ cần thử 2, 3, 5, 7 nên 97 là số nguyên tố.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

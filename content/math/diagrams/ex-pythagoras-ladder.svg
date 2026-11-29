@@ -1,0 +1,17 @@
+<svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+<line class="s-ink" x1="40" y1="270" x2="520" y2="270" stroke-width="2"/>
+<rect class="f-a s-ink" x="60" y="30" width="60" height="240" stroke-width="2"/>
+<text x="90" y="150" text-anchor="middle">Tường</text>
+<polygon class="f-b s-b" points="120,270 240,270 120,110" stroke-width="2"/>
+<line class="s-c" x1="240" y1="270" x2="120" y2="110" stroke-width="5"/>
+<path class="s-ink nofill" d="M120 250 h20 v20" stroke-width="1.5"/>
+<text x="180" y="292" text-anchor="middle">a = 3 m</text>
+<text x="104" y="195" text-anchor="end">b = 4 m</text>
+<text x="195" y="175" class="k-c">c = 5 m (thang)</text>
+<text x="330" y="120" class="k-ink">b² = c² − a² = 25 − 9 = 16</text>
+<text x="330" y="145" class="k-ink">b = 4 m</text>
+<line class="s-d" x1="120" y1="78" x2="176" y2="270" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="330" y="190" class="k-d">Đỉnh thang ở 4,8 m: chân thang</text>
+<text x="330" y="210" class="k-d">cách tường √(25 − 23,04) = 1,4 m</text>
+<text x="330" y="230" class="k-d">(kéo lại gần 1,6 m)</text>
+</svg>

@@ -47,6 +47,10 @@ Bây giờ, bạn hãy ghép bốn tam giác vuông đó nằm dọc theo bốn 
 
 Vì cả hai cách đều lấp cùng một khung vuông lớn và sử dụng đúng bốn tam giác giống hệt nhau, nên phần diện tích trống còn lại bắt buộc phải bằng nhau! Nói cách khác, tổng diện tích của hai hình vuông dựng trên hai cạnh góc vuông luôn vừa khít bằng diện tích của hình vuông dựng trên cạnh huyền. Không cần phép đo thước, chỉ cần cắt và ghép hình, bản chất hình học của Định lý Pythagoras đã hiện ra rực rỡ ngay trước mắt.
 
+:::visual pythagoras-rearrangement | Ghép hình chứng minh Pythagoras
+Kéo thanh trượt $a$, $b$ hoặc chọn bộ ba có sẵn, rồi bấm chạy để xem bốn tam giác xếp lại: diện tích trống chuyển từ $a^2+b^2$ sang $c^2$.
+:::
+
 :::theorem Định lý Pythagoras (Pythagorean Theorem)
 Trong một tam giác vuông bất kỳ có độ dài hai cạnh góc vuông (legs) là $a, b$ và độ dài cạnh huyền (hypotenuse) là $c$, bình phương độ dài cạnh huyền bằng tổng bình phương độ dài hai cạnh góc vuông:
 
@@ -89,6 +93,9 @@ $$\begin{aligned}
 a' &= \sqrt{1{,}96} = 1{,}4\text{ m}
 \end{aligned}$$
 Khoảng cách cần kéo chân thang lại gần tường là: $3 - 1{,}4 = 1{,}6\text{ m}$.
+:::
+
+:::diagram ex-pythagoras-ladder | Chiếc thang 5 m: chân thang cách tường 3 m thì chạm tường ở độ cao 4 m.
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng

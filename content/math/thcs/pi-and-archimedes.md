@@ -48,6 +48,10 @@ Càng chia lát bánh mỏng bao nhiêu, hình ghép thu được càng giống 
 
 Nhân chiều dài với chiều rộng, ta thu được diện tích hình tròn một cách trực quan tuyệt đẹp: $S = (\pi r) \times r = \pi r^2$.
 
+:::visual archimedes-polygons | Kẹp số π giữa hai đa giác
+Chọn số cạnh $n$ (6, 12, 24, 48, 96) để xem đa giác nội tiếp và ngoại tiếp ép chặt dần giá trị của $\pi$.
+:::
+
 :::theorem Chu vi, Diện tích hình tròn & Bất đẳng thức Archimedes
 Với mọi đường tròn có bán kính (radius) $r$ và đường kính (diameter) $d = 2r$, tỷ số giữa chu vi (circumference) $C$ và đường kính $d$ là hằng số $\pi \approx 3{,}14159265\dots$:
 
@@ -91,6 +95,9 @@ S_2 &= \pi r_2^2 \approx 3{,}14 \times 15^2 = 3{,}14 \times 225 = 706{,}5\text{ 
 $$\frac{S_2}{S_1} = \left(\frac{15}{10}\right)^2 = 1{,}5^2 = 2{,}25\text{ lần!}$$
 
 Trong khi giá tiền chỉ gấp $2$ lần ($200\,000 / 100\,000 = 2$), lượng bánh lại nhiều hơn tới $2{,}25$ lần ($706{,}5\text{ cm}^2$ so với $2 \times 314 = 628\text{ cm}^2$). Vậy mua một chiếc bánh cỡ lớn lợi hơn hẳn so với mua hai chiếc cỡ vừa!
+:::
+
+:::diagram ex-pi-pizza | Pizza cỡ vừa (r = 10 cm) và cỡ lớn (r = 15 cm): diện tích 314 cm² và 706,5 cm².
 :::
 
 ## Ứng dụng ngày nay & Liên kết mở rộng
