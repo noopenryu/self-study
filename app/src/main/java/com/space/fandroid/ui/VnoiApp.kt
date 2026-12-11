@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -84,6 +85,10 @@ fun VnoiApp(
                 SeedLoadingScreen()
             }
 
+            is SeedState.Downloading -> {
+                ContentDownloadingScreen(state = state)
+            }
+
             is SeedState.Error -> {
                 Box(
                     modifier = Modifier
@@ -109,6 +114,74 @@ fun VnoiApp(
             is SeedState.Ready -> {
                 VnoiNavigationShell(container = container)
             }
+        }
+    }
+}
+
+@Composable
+private fun ContentDownloadingScreen(state: SeedState.Downloading) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .safeDrawingPadding()
+            .padding(32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Surface(
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.primary,
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.School,
+                contentDescription = null,
+                modifier = Modifier
+                    .padding(20.dp)
+                    .size(44.dp),
+            )
+        }
+        Spacer(modifier = Modifier.height(20.dp))
+        Text(
+            text = "Self-Study",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = state.phase,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "Nội dung học tập được tải một lần từ GitHub rồi dùng offline. " +
+                "Ứng dụng chỉ chứa giao diện người đọc nên rất nhẹ.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(modifier = Modifier.height(24.dp))
+        val progress = state.progress
+        if (progress != null) {
+            androidx.compose.material3.LinearProgressIndicator(
+                progress = { progress },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp),
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "${(progress * 100).toInt()}% · " +
+                    "${state.bytesDownloaded / (1024 * 1024)} / " +
+                    "${state.totalBytes / (1024 * 1024)} MB",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            CircularProgressIndicator()
         }
     }
 }

@@ -14,6 +14,7 @@
 .cxx
 local.properties
 /vnoi_wiki/
+/dist/
 tools/wiki-builder/node_modules/
 tools/wiki-builder/.cache/
 .kotlin/

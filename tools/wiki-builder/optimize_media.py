@@ -17,7 +17,10 @@ from PIL import Image, ImageOps, ImageSequence
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 WIKI_DIR = ROOT_DIR / "vnoi_wiki"
-OUT_MEDIA_DIR = ROOT_DIR / "app" / "src" / "main" / "assets" / "wiki" / "media"
+# Built media goes to the content-pack output (dist/content/wiki/media by
+# default), NOT the APK assets. build.mjs sets WIKI_OUT_DIR explicitly;
+# the env fallback keeps direct runs consistent with it.
+OUT_MEDIA_DIR = Path(os.environ.get("WIKI_OUT_DIR", str(ROOT_DIR / "dist" / "content" / "wiki"))) / "media"
 CACHE_DIR = ROOT_DIR / "tools" / "wiki-builder" / ".cache"
 MEDIA_MAP_PATH = CACHE_DIR / "media_map.json"
 

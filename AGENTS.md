@@ -2,7 +2,7 @@
 
 ## 1. Project overview
 Building an extensible offline-first Android app (**Self-Study**) for learning Mathematics (Junior High / THCS through University, with storytelling history & timelines) and DSA (VNOI Wiki), designed so additional subjects like History can be added via `content/<subject>/manifest.json`.
-- **No external APIs or runtime web scraping:** All articles, KaTeX math, images, and metadata are bundled or pre-processed offline into `app/src/main/assets/wiki/`.
+- **Remote content pack, offline after first download:** Built articles/media/seed are published as a GitHub Release asset (`content-v<N>` on `noopenryu/self-study`, via `tools/wiki-builder/publish-content.mjs`) and downloaded+sha256-verified+extracted to `filesDir/wiki/` on first run (`RemoteContentManager`). Only the ~0.5 MB reader shell + KaTeX vendor stay in `app/src/main/assets/wiki/`. No runtime web scraping of source sites.
 - **Core Goal:** Provide a fast, distraction-free mobile reading and study experience with full-text search, proper LaTeX math rendering, storytelling historical cards & timelines, syntax-highlighted code blocks, and personal learning progress tracking.
 
 ## 2. Techstack

@@ -2,7 +2,7 @@
 
 An offline-first Android learning app built with Kotlin and Jetpack Compose for distraction-free study across **Algorithms & Data Structures (DSA)**, **Mathematics**, and **History**.
 
-All articles, LaTeX math, syntax-highlighted code blocks, images, and search metadata are pre-processed and bundled offline into the app—requiring **no external APIs, network requests, or runtime web scraping**.
+All articles, LaTeX math, syntax-highlighted code blocks, images, and search metadata are pre-processed offline and published as a **content pack on GitHub Releases** (`content-v<N>`). The app downloads, verifies (sha256), and extracts that pack on first run, then works **fully offline**—no runtime web scraping, and the APK only ships the ~0.5 MB reader shell instead of ~109 MB of content.
 
 ---
 
@@ -18,10 +18,10 @@ The **Algorithms & Data Structures (DSA)** curriculum in this app—covering **2
    - Converts Markdown to self-contained HTML (`markdown-it`, `markdown-it-container`, `markdown-it-footnote`, `gray-matter`).
    - Pre-renders LaTeX math expressions via **KaTeX** and syntax-highlights code blocks via **highlight.js**.
    - Optimizes and prunes referenced images/animations using `tools/wiki-builder/optimize_media.py`.
-3. **App Bundling (`app/src/main/assets/wiki/`)**  
-   Outputs pre-rendered HTML files (`articles/`), optimized media (`media/`), local KaTeX CSS/WOFF2 fonts (`vendor/katex/`), reader styling/scripts (`reader/`), and a compressed Room database seed (`wiki_seed.json.gz`).
+3. **Remote Content Pack (GitHub Releases)**  
+   The builder outputs to `dist/content/wiki/` (pre-rendered `articles/`, optimized `media/`, KaTeX `vendor/katex/`, copied `reader/` shell, and `wiki_seed.json.gz`). `tools/wiki-builder/publish-content.mjs` zips that tree and uploads it—plus a `content-manifest.json` with version/size/sha256—as release `content-v<N>` on this repo. On first run the app fetches `releases/latest/download/content-manifest.json`, downloads the zip, verifies sha256, and extracts it to `filesDir/wiki/` (`RemoteContentManager`); afterwards everything is offline. Newer packs are picked up by a background check on later launches.
 
-> **Note:** The raw `vnoi_wiki/` source clone is excluded via `.gitignore`, while the pre-built offline assets in `app/src/main/assets/wiki/` are committed in this repository so the Android project builds and runs immediately without extra setup.
+> **Note:** The raw `vnoi_wiki/` source clone and the built `dist/` pack are excluded via `.gitignore`. Only the hand-maintained reader shell (`assets/wiki/reader/`, `assets/wiki/vendor/`, ~0.5 MB) is committed in the APK; content lives in the public GitHub Release so the app stays small. First launch needs internet once (~77 MB download) unless a pack is already on device.
 
 ### Bundled Content Overview
 
@@ -36,7 +36,7 @@ The **Algorithms & Data Structures (DSA)** curriculum in this app—covering **2
 
 ## Features
 
-- **100% Offline Reading**: Bundled HTML articles, KaTeX CSS/WOFF2 fonts, diagrams/GIFs/videos, and `wiki_seed.json.gz`.
+- **Offline After First Download**: HTML articles, KaTeX CSS/WOFF2 fonts, diagrams/GIFs/videos, and `wiki_seed.json.gz` are fetched once from the GitHub Release content pack, verified, and stored on-device; reading/search then work 100% offline with automatic background updates.
 - **Rich Article Reader**:
   - Custom offline WebView (`OfflineWikiWebView`, `reader.css`, `reader.js`) with KaTeX math rendering and syntax-highlighted code blocks.
   - **Table of Contents** bottom sheet for quick section jumping.
@@ -68,7 +68,7 @@ The **Algorithms & Data Structures (DSA)** curriculum in this app—covering **2
 ├── app/
 │   ├── build.gradle.kts
 │   └── src/main/
-│       ├── assets/wiki/          # Pre-built offline HTML, media, KaTeX vendor & wiki_seed.json.gz
+│       ├── assets/wiki/          # Reader shell + KaTeX vendor only (~0.5 MB); content pack is remote
 │       └── java/com/space/fandroid/
 │           ├── data/             # Room DB + FTS4, DataStore preferences, seed importer, repository
 │           ├── di/               # AppContainer dependency wiring
@@ -88,7 +88,7 @@ The **Algorithms & Data Structures (DSA)** curriculum in this app—covering **2
 
 ### Build & Run the Android App
 
-Pre-built offline wiki assets are already included in `app/src/main/assets/wiki/`, so you can build directly:
+The APK contains only the reader shell; content is downloaded from the GitHub Release pack on first launch (internet required once):
 
 ```bash
 git clone https://github.com/noopenryu/self-study.git
@@ -96,17 +96,18 @@ cd self-study
 ./gradlew assembleDebug
 ```
 
-Or open the project in **Android Studio** and run the `app` configuration on an Android 17+ (API 37) device or emulator.
+Or open the project in **Android Studio** and run the `app` configuration on an Android 17+ (API 37) device or emulator. Forks can point at their own pack with `./gradlew assembleDebug -PCONTENT_MANIFEST_URL=<url>`.
 
-### Rebuild / Sync Offline Content (Optional)
+### Rebuild & Publish Content (Optional)
 
-If you want to update the VNOI Wiki source or regenerate assets after editing `content/`:
+If you want to update the VNOI Wiki source or regenerate the pack after editing `content/`:
 
 ```bash
 git clone https://github.com/VNOI-Admin/vnoi_wiki.git vnoi_wiki
 cd tools/wiki-builder
 npm install
-npm run build
+npm run build          # outputs dist/content/wiki/
+node publish-content.mjs   # zips + uploads release content-v<N> via gh (--dry-run to preview)
 ```
 
 ---

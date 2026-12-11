@@ -17,7 +17,15 @@ const ROOT_DIR = path.resolve(__dirname, '../..');
 const WIKI_DIR = path.join(ROOT_DIR, 'vnoi_wiki');
 const CONTENT_DIR = path.join(ROOT_DIR, 'content');
 const SUBJECTS_PATH = path.join(CONTENT_DIR, 'subjects.json');
-const ASSETS_WIKI_DIR = path.join(ROOT_DIR, 'app/src/main/assets/wiki');
+// Built content is NOT bundled in the APK anymore: it is published to a
+// GitHub Release (tools/wiki-builder/publish-content.mjs) and downloaded by
+// the app on first run. Only the reader shell + KaTeX vendor stay in
+// app/src/main/assets/wiki/ (hand-maintained, ~0.5 MB).
+// Override with WIKI_OUT_DIR (e.g. point it back at assets for local dev).
+const ASSETS_WIKI_DIR = process.env.WIKI_OUT_DIR
+  ? path.resolve(process.env.WIKI_OUT_DIR)
+  : path.join(ROOT_DIR, 'dist/content/wiki');
+const READER_SHELL_DIR = path.join(ROOT_DIR, 'app/src/main/assets/wiki/reader');
 const ARTICLES_OUT_DIR = path.join(ASSETS_WIKI_DIR, 'articles');
 const VENDOR_KATEX_DIR = path.join(ASSETS_WIKI_DIR, 'vendor/katex');
 const CACHE_DIR = path.join(__dirname, '.cache');
@@ -1538,6 +1546,17 @@ function main() {
 
   // 2. Copy KaTeX vendor CSS & WOFF2 fonts
   copyKatexVendor();
+
+  // 2b. Copy the hand-maintained reader shell into the pack so the
+  // downloaded wiki/ tree is self-contained (no-op when out == assets).
+  if (fs.existsSync(READER_SHELL_DIR)) {
+    const readerDest = path.join(ASSETS_WIKI_DIR, 'reader');
+    if (path.resolve(readerDest) !== path.resolve(READER_SHELL_DIR)) {
+      fs.rmSync(readerDest, { recursive: true, force: true });
+      fs.cpSync(READER_SHELL_DIR, readerDest, { recursive: true });
+      console.log(`Copied reader shell to ${readerDest}.`);
+    }
+  }
 
   // 3. Clean & prepare output articles dir
   fs.rmSync(ARTICLES_OUT_DIR, { recursive: true, force: true });

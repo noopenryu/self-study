@@ -19,6 +19,14 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Content pack manifest on GitHub Releases (latest content-v<N>).
+        // Override with -PCONTENT_MANIFEST_URL=... for forks/staging.
+        buildConfigField(
+            "String",
+            "CONTENT_MANIFEST_URL",
+            "\"${providers.gradleProperty("CONTENT_MANIFEST_URL").orNull ?: "https://github.com/noopenryu/self-study/releases/latest/download/content-manifest.json"}\"",
+        )
     }
 
     buildTypes {
@@ -35,6 +43,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     androidResources {
         noCompress += listOf("gz", "webp", "woff2", "mp4")

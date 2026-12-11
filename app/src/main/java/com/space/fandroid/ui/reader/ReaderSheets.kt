@@ -589,7 +589,13 @@ fun ZoomableImageLightbox(
     val drawableResult by produceState<Result<Drawable>?>(initialValue = null, assetPath) {
         value = withContext(Dispatchers.IO) {
             runCatching {
-                val source = ImageDecoder.createSource(context.assets, assetPath)
+                // Downloaded pack lives in filesDir; bundled assets are fallback.
+                val downloaded = java.io.File(context.filesDir, assetPath)
+                val source = if (downloaded.isFile) {
+                    ImageDecoder.createSource(downloaded)
+                } else {
+                    ImageDecoder.createSource(context.assets, assetPath)
+                }
                 ImageDecoder.decodeDrawable(source)
             }
         }

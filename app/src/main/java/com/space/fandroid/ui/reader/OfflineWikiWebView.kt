@@ -31,6 +31,10 @@ import com.space.fandroid.data.preferences.ReaderTheme
 import com.space.fandroid.data.text.WikiLinkResolver
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
+import java.io.File
+import java.io.FileInputStream
+import java.net.URLDecoder
+import android.webkit.MimeTypeMap
 
 private const val ASSET_ORIGIN_HOST = "appassets.androidplatform.net"
 private const val ASSET_BASE_URL = "https://$ASSET_ORIGIN_HOST/assets/"
@@ -219,7 +223,7 @@ fun OfflineWikiWebView(
 
     val assetLoader = remember(context) {
         WebViewAssetLoader.Builder()
-            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context))
+            .addPathHandler("/assets/", DownloadedOrAssetPathHandler(context))
             .build()
     }
 
@@ -385,6 +389,34 @@ fun OfflineWikiWebView(
         factory = { webView },
         modifier = modifier,
     )
+}
+
+/**
+ * Serves `/assets/wiki/...` from the downloaded content pack
+ * (`filesDir/wiki/...`) when present, falling back to bundled APK assets
+ * (reader shell + KaTeX vendor, and legacy full bundles). Article HTML uses
+ * absolute `/assets/wiki/...` URLs, so no markup changes are needed.
+ */
+private class DownloadedOrAssetPathHandler(context: Context) : WebViewAssetLoader.PathHandler {
+    private val appContext = context.applicationContext
+    private val assetsHandler = WebViewAssetLoader.AssetsPathHandler(appContext)
+
+    override fun handle(path: String): WebResourceResponse? {
+        val relative = runCatching { URLDecoder.decode(path, "UTF-8") }
+            .getOrDefault(path)
+            .trimStart('/')
+        val segments = relative.split('/')
+        if (segments.none { it == ".." || it == "." } && relative.isNotBlank()) {
+            val file = File(appContext.filesDir, relative)
+            if (file.isFile) {
+                val mime = MimeTypeMap.getSingleton()
+                    .getMimeTypeFromExtension(file.extension.lowercase())
+                    ?: "application/octet-stream"
+                return WebResourceResponse(mime, "utf-8", FileInputStream(file))
+            }
+        }
+        return assetsHandler.handle(path)
+    }
 }
 
 private fun offlineForbiddenResponse(): WebResourceResponse = WebResourceResponse(

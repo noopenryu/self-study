@@ -53,6 +53,7 @@ class ReaderPreferencesRepository(
         val USE_DYNAMIC_COLOR = booleanPreferencesKey("use_dynamic_color")
         val RECENT_SEARCHES = stringPreferencesKey("recent_searches_json")
         val SEEDED_VERSION = intPreferencesKey("seeded_version")
+        val REMOTE_CONTENT_VERSION = intPreferencesKey("remote_content_version")
         val SELECTED_SUBJECT_ID = stringPreferencesKey("selected_subject_id")
         val DISMISSED_LATEST_READ_AT = longPreferencesKey("dismissed_latest_read_at")
     }
@@ -103,6 +104,16 @@ class ReaderPreferencesRepository(
     suspend fun setSeededVersion(version: Int) {
         context.readerDataStore.edit { prefs ->
             prefs[Keys.SEEDED_VERSION] = version
+        }
+    }
+
+    suspend fun getRemoteContentVersion(): Int {
+        return context.readerDataStore.data.first()[Keys.REMOTE_CONTENT_VERSION] ?: 0
+    }
+
+    suspend fun setRemoteContentVersion(version: Int) {
+        context.readerDataStore.edit { prefs ->
+            prefs[Keys.REMOTE_CONTENT_VERSION] = version
         }
     }
 
